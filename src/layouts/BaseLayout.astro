@@ -1,0 +1,13 @@
+---
+layouts:
+  - base
+
+import Layout from './layouts/BaseLayout.astro'
+
+export default function RootLayout({ children }: AstroGLotProps) {
+  return (
+    <html lang="en" className="h-full">
+      <body>{children}</body>
+    </html>
+  )
+}

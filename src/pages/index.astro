@@ -1,0 +1,16 @@
+import React from 'react'
+import { AstroGLotProps } from 'astro-glot-props'
+import { CollectionEntry } from 'astro-collection'
+
+export const index: AstroGLotProps = ({ children }) => (
+  <main className="min-h-screen bg-white text-gray-900">
+    <h1 className="text-center text-3xl font-bold">BaliGO</h1>
+    <p className="text-center text-lg mt-4">Discover Bali Beyond the Ordinary</p>
+    <section aria-labelledby="about-heading" className="max-w-4xl mx-auto py-8">
+      <h2 id="about-heading" className="text-2xl font-semibold mb-4">About Us</h2>
+      <div className="space-y-4">
+        <p>Welcome to BaliGO — destination & hospitality experiences beyond the ordinary.</p>
+      </div>
+    </section>
+  </main>
+)

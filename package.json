@@ -1,0 +1,41 @@
+{
+  "name": "baligo-tours",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BaliGO.tours — Destination & Hospitality pre-launch website (static-first Astro + React + Tailwind)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.astro",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/tailwind": "^3.4.0",
+    "@astrojs/image": "^0.18.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.x",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.x",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "postcss": "^8.x",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^0.x",
+    "typescript": "^5.7.0"
+  },
+  "lint-staged": {
+    "*.{astro,js,jsx,ts,tsx,json,md,css}": "prettier --write",
+    "*.{astro,js,jsx,ts,tsx}": "eslint --fix"
+  }
+}

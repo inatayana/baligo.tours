@@ -1,0 +1,12 @@
+---
+type Props = {
+  title: string
+  slug?: string
+}
+export const props: Props = {}
+---
+
+<article className="bg-white p-4 rounded shadow-sm border">
+  <h3 className="font-bold text-lg mb-2">{title}</h3>
+  <p className="text-gray-600 text-sm mb-3">{slug}</p>
+</article>

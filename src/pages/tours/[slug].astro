@@ -1,0 +1,10 @@
+import React from 'react'
+
+export function TourDetail({ slug }: { slug: string }) {
+  return (
+    <article className="bg-white p-6 rounded shadow-sm">
+      <h2 className="text-xl font-bold mb-4">{slug}</h2>
+      <p className="text-gray-700">Details about the tour.</p>
+    </article>
+  )
+}
