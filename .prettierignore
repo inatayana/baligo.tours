@@ -1,0 +1,8 @@
+# Prettier ignore — BaliGO.tours
+node_modules/
+dist/
+.astro/
+docs/
+mockups/
+layout-ide/
+*.lock
