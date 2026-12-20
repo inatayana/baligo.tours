@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Curated Bali tours & authentic experiences. Explore nature, experiences, culinary, retreats & more. Verified by BaliGO Curated Standard.">
+  <title>BaliGO — Discover Bali Beyond the Ordinary</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Page-specific styles */
+    .hero-bg {
+      background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1920&q=80');
+    }
+    .category-img-1 { background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80'); }
+    .category-img-2 { background-image: url('https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=800&q=80'); }
+    .category-img-3 { background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80'); }
+    .category-img-4 { background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&q=80'); }
+    .category-img-5 { background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80'); }
+    .category-img-6 { background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80'); }
+    .category-img-7 { background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80'); }
+    .category-img-8 { background-image: url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80'); }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Nav Top (Desktop) -->
+  <nav class="nav-top" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="BaliGO Home">BaliGO</a>
+    <ul class="nav-links">
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('places')">Places to See</button>
+      </li>
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('things')">Things to Do</button>
+      </li>
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('trip')">Trip Inspiration</button>
+      </li>
+      <li><a href="/contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to Dark Mode" aria-pressed="false" onclick="toggleTheme()">
+        <span id="theme-icon">☾</span>
+      </button>
+      <a href="/contact" class="btn btn-primary">Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- Mega Menu (Desktop) -->
+  <div class="mega-menu" id="mega-menu" role="menu" aria-label="Main navigation dropdown" hidden>
+    <div class="mega-menu-inner">
+      <div class="mega-menu-left" role="menu">
+        <button class="mega-menu-group active" role="menuitem" onclick="selectMegaMenuGroup('places')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🏝️</span>
+          Places to See
+        </button>
+        <button class="mega-menu-group" role="menuitem" onclick="selectMegaMenuGroup('things')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🍜</span>
+          Things to Do
+        </button>
+        <button class="mega-menu-group" role="menuitem" onclick="selectMegaMenuGroup('trip')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🗺️</span>
+          Trip Inspiration
+        </button>
+      </div>
+      <div class="mega-menu-right" id="mega-menu-content" role="menu">
+        <!-- Content rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Mobile (48px height with compact Search Pill) -->
+  <header class="header-mobile" role="banner">
+    <span class="header-logo">BaliGO</span>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to Dark Mode" aria-pressed="false" onclick="toggleTheme()">
+        <span id="theme-icon">☾</span>
+      </button>
+      <button class="search-trigger" aria-label="Open search filters" aria-expanded="false" aria-controls="search-pill-sheet" onclick="toggleSearchPill()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Search Pill (Collapsed) -->
+  <div class="search-pill-mobile" role="button" aria-expanded="false" aria-controls="search-pill-sheet" aria-label="Open search filters" tabindex="0" onclick="toggleSearchPill()" onkeydown="handleSearchPillKeydown(event)">
+    <div class="search-pill-mobile-content">
+      <span class="search-pill-mobile-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </span>
+      <span class="search-pill-mobile-text">Search tours...</span>
+    </div>
+    <span class="search-pill-mobile-chevron">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </span>
+  </div>
+
+  <!-- Mobile Search Pill Sheet (Expanded) -->
+  <div class="search-pill-sheet" id="search-pill-sheet" role="dialog" aria-modal="true" aria-labelledby="search-pill-title" aria-describedby="search-pill-desc" hidden>
+    <div class="search-pill-handle"></div>
+    <div class="search-pill-label-row">
+      <span id="search-pill-title" class="text-h4">Search Tours</span>
+    </div>
+    <p id="search-pill-desc" class="text-body-sm text-muted" style="padding: 0 var(--space-4); margin-bottom: var(--space-4);">Filter by location, date, activity, and group size</p>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-where);">📍</span>
+        <span>WHERE</span>
+      </div>
+      <select class="input select select-segment" data-segment="where" aria-label="Location">
+        <option value="">All locations</option>
+        <option value="ubud">Ubud</option>
+        <option value="canggu">Canggu</option>
+        <option value="seminyak">Seminyak</option>
+        <option value="uluwatu">Uluwatu</option>
+        <option value="nusa-penida">Nusa Penida</option>
+        <option value="mount-batur">Mount Batur</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-when);">📅</span>
+        <span>WHEN</span>
+      </div>
+      <select class="input select select-segment" data-segment="when" aria-label="Date">
+        <option value="">Any date</option>
+        <option value="this-weekend">This weekend</option>
+        <option value="next-week">Next week</option>
+        <option value="next-month">Next month</option>
+        <option value="custom">Custom range…</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-what);">🏄</span>
+        <span>WHAT</span>
+      </div>
+      <select class="input select select-segment" data-segment="what" aria-label="Activity">
+        <option value="">All activities</option>
+        <option value="tours">Tours & Sightseeing</option>
+        <option value="activities">Activities & Adventures</option>
+        <option value="culinary">Food & Culinary Experiences</option>
+        <option value="retreats">Retreats & Wellness</option>
+        <option value="mobility">Transfers & Private Transport</option>
+        <option value="experiences">Culture & Local Experiences</option>
+        <option value="crafted">Workshops & Classes</option>
+        <option value="hospitality">In-Villa & Hotel Services</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-who);">👥</span>
+        <span>WHO</span>
+      </div>
+      <select class="input select select-segment" data-segment="who" aria-label="Group size">
+        <option value="">Any group size</option>
+        <option value="solo">Solo</option>
+        <option value="couple">Couple</option>
+        <option value="family">Family (3-4)</option>
+        <option value="group">Group (5-8)</option>
+        <option value="large">Large group (9+)</option>
+      </select>
+    </div>
+
+    <div class="search-pill-sheet-actions">
+      <button class="btn btn-secondary btn-full" onclick="clearAllFilters()">Clear all</button>
+      <button class="btn btn-primary btn-full" onclick="submitSearch()">Search tours</button>
+    </div>
+  </div>
+
+  <!-- Backdrop for Search Pill Sheet -->
+  <div class="search-pill-backdrop" hidden onclick="closeSearchPill()"></div>
+
+  <!-- Search Panels (Desktop Dropdown / Mobile Bottom Sheet) -->
+  <!-- WHERE Panel -->
+  <div class="search-panel" id="panel-where" role="dialog" aria-modal="true" aria-labelledby="panel-where-title" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-where-title" class="search-panel-title">WHERE</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('where')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <input type="search" class="search-panel-search-input" placeholder="Search destinations..." aria-label="Search destinations" oninput="filterDestinations(this.value)">
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">Popular in Bali</h3>
+        <ul class="search-panel-options" role="listbox" aria-label="Popular destinations">
+          <li class="search-panel-option" role="option" data-value="ubud" onclick="selectDestination('ubud', 'Ubud')"><span>Ubud</span><span class="search-panel-option-count">42 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="canggu" onclick="selectDestination('canggu', 'Canggu')"><span>Canggu</span><span class="search-panel-option-count">28 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="seminyak" onclick="selectDestination('seminyak', 'Seminyak')"><span>Seminyak</span><span class="search-panel-option-count">19 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="uluwatu" onclick="selectDestination('uluwatu', 'Uluwatu')"><span>Uluwatu</span><span class="search-panel-option-count">15 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="nusa-penida" onclick="selectDestination('nusa-penida', 'Nusa Penida')"><span>Nusa Penida</span><span class="search-panel-option-count">12 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="mount-batur" onclick="selectDestination('mount-batur', 'Mount Batur')"><span>Mount Batur</span><span class="search-panel-option-count">8 tours</span></li>
+        </ul>
+      </div>
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">All Locations</h3>
+        <ul class="search-panel-options" role="listbox" aria-label="All destinations">
+          <li class="search-panel-option" role="option" data-value="ubud" onclick="selectDestination('ubud', 'Ubud')"><span>Ubud</span><span class="search-panel-option-count">42</span></li>
+          <li class="search-panel-option" role="option" data-value="canggu" onclick="selectDestination('canggu', 'Canggu')"><span>Canggu</span><span class="search-panel-option-count">28</span></li>
+          <li class="search-panel-option" role="option" data-value="seminyak" onclick="selectDestination('seminyak', 'Seminyak')"><span>Seminyak</span><span class="search-panel-option-count">19</span></li>
+          <li class="search-panel-option" role="option" data-value="uluwatu" onclick="selectDestination('uluwatu', 'Uluwatu')"><span>Uluwatu</span><span class="search-panel-option-count">15</span></li>
+          <li class="search-panel-option" role="option" data-value="nusa-penida" onclick="selectDestination('nusa-penida', 'Nusa Penida')"><span>Nusa Penida</span><span class="search-panel-option-count">12</span></li>
+          <li class="search-panel-option" role="option" data-value="mount-batur" onclick="selectDestination('mount-batur', 'Mount Batur')"><span>Mount Batur</span><span class="search-panel-option-count">8</span></li>
+          <li class="search-panel-option" role="option" data-value="sidemen" onclick="selectDestination('sidemen', 'Sidemen')"><span>Sidemen</span><span class="search-panel-option-count">6</span></li>
+          <li class="search-panel-option" role="option" data-value="kintamani" onclick="selectDestination('kintamani', 'Kintamani')"><span>Kintamani</span><span class="search-panel-option-count">5</span></li>
+          <li class="search-panel-option" role="option" data-value="tampaksiring" onclick="selectDestination('tampaksiring', 'Tampaksiring')"><span>Tampaksiring</span><span class="search-panel-option-count">4</span></li>
+          <li class="search-panel-option" role="option" data-value="ayung-river" onclick="selectDestination('ayung-river', 'Ayung River')"><span>Ayung River</span><span class="search-panel-option-count">3</span></li>
+        </ul>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('where')">Clear location</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHERE Panel Mobile (Bottom Sheet) -->
+  <div class="search-panel search-panel-mobile" id="panel-where-mobile" role="dialog" aria-modal="true" aria-labelledby="panel-where-title-mobile" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-where-title-mobile" class="search-panel-title">WHERE</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('where')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <input type="search" class="search-panel-search-input" placeholder="Search destinations..." aria-label="Search destinations" oninput="filterDestinations(this.value)">
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">Popular in Bali</h3>
+        <ul class="search-panel-options" role="listbox" aria-label="Popular destinations">
+          <li class="search-panel-option" role="option" data-value="ubud" onclick="selectDestination('ubud', 'Ubud')"><span>Ubud</span><span class="search-panel-option-count">42 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="canggu" onclick="selectDestination('canggu', 'Canggu')"><span>Canggu</span><span class="search-panel-option-count">28 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="seminyak" onclick="selectDestination('seminyak', 'Seminyak')"><span>Seminyak</span><span class="search-panel-option-count">19 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="uluwatu" onclick="selectDestination('uluwatu', 'Uluwatu')"><span>Uluwatu</span><span class="search-panel-option-count">15 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="nusa-penida" onclick="selectDestination('nusa-penida', 'Nusa Penida')"><span>Nusa Penida</span><span class="search-panel-option-count">12 tours</span></li>
+          <li class="search-panel-option" role="option" data-value="mount-batur" onclick="selectDestination('mount-batur', 'Mount Batur')"><span>Mount Batur</span><span class="search-panel-option-count">8 tours</span></li>
+        </ul>
+      </div>
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">All Locations</h3>
+        <ul class="search-panel-options" role="listbox" aria-label="All destinations">
+          <li class="search-panel-option" role="option" data-value="ubud" onclick="selectDestination('ubud', 'Ubud')"><span>Ubud</span><span class="search-panel-option-count">42</span></li>
+          <li class="search-panel-option" role="option" data-value="canggu" onclick="selectDestination('canggu', 'Canggu')"><span>Canggu</span><span class="search-panel-option-count">28</span></li>
+          <li class="search-panel-option" role="option" data-value="seminyak" onclick="selectDestination('seminyak', 'Seminyak')"><span>Seminyak</span><span class="search-panel-option-count">19</span></li>
+          <li class="search-panel-option" role="option" data-value="uluwatu" onclick="selectDestination('uluwatu', 'Uluwatu')"><span>Uluwatu</span><span class="search-panel-option-count">15</span></li>
+          <li class="search-panel-option" role="option" data-value="nusa-penida" onclick="selectDestination('nusa-penida', 'Nusa Penida')"><span>Nusa Penida</span><span class="search-panel-option-count">12</span></li>
+          <li class="search-panel-option" role="option" data-value="mount-batur" onclick="selectDestination('mount-batur', 'Mount Batur')"><span>Mount Batur</span><span class="search-panel-option-count">8</span></li>
+          <li class="search-panel-option" role="option" data-value="sidemen" onclick="selectDestination('sidemen', 'Sidemen')"><span>Sidemen</span><span class="search-panel-option-count">6</span></li>
+          <li class="search-panel-option" role="option" data-value="kintamani" onclick="selectDestination('kintamani', 'Kintamani')"><span>Kintamani</span><span class="search-panel-option-count">5</span></li>
+          <li class="search-panel-option" role="option" data-value="tampaksiring" onclick="selectDestination('tampaksiring', 'Tampaksiring')"><span>Tampaksiring</span><span class="search-panel-option-count">4</span></li>
+          <li class="search-panel-option" role="option" data-value="ayung-river" onclick="selectDestination('ayung-river', 'Ayung River')"><span>Ayung River</span><span class="search-panel-option-count">3</span></li>
+        </ul>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('where')">Clear location</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHEN Panel -->
+  <div class="search-panel" id="panel-when" role="dialog" aria-modal="true" aria-labelledby="panel-when-title" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-when-title" class="search-panel-title">WHEN</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('when')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <div class="search-panel-quick-selects" role="group" aria-label="Quick date selections">
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('today')">Today</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('tomorrow')">Tomorrow</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('weekend')">This Weekend</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('next-week')">Next Week</button>
+      </div>
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">Or pick a date</h3>
+        <input type="date" class="search-panel-search-input" id="when-date-picker" aria-label="Select date" onchange="selectDate(this.value)">
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('when')">Clear dates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHEN Panel Mobile -->
+  <div class="search-panel search-panel-mobile" id="panel-when-mobile" role="dialog" aria-modal="true" aria-labelledby="panel-when-title-mobile" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-when-title-mobile" class="search-panel-title">WHEN</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('when')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <div class="search-panel-quick-selects" role="group" aria-label="Quick date selections">
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('today')">Today</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('tomorrow')">Tomorrow</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('weekend')">This Weekend</button>
+        <button class="search-panel-quick-chip" aria-pressed="false" onclick="selectQuickDate('next-week')">Next Week</button>
+      </div>
+      <div class="search-panel-section">
+        <h3 class="search-panel-section-title">Or pick a date</h3>
+        <input type="date" class="search-panel-search-input" id="when-date-picker-mobile" aria-label="Select date" onchange="selectDate(this.value)">
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('when')">Clear dates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT Panel -->
+  <div class="search-panel" id="panel-what" role="dialog" aria-modal="true" aria-labelledby="panel-what-title" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-what-title" class="search-panel-title">WHAT</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('what')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <p class="search-panel-section-title" style="margin-bottom: var(--space-3); color: var(--color-text-secondary);">Select up to 3 interests</p>
+      <div class="search-panel-category-grid" role="group" aria-label="Experience categories">
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="culinary" onclick="toggleCategory('culinary')">
+          <span class="search-panel-category-icon">🍜</span>
+          <span class="search-panel-category-name">Food & Culinary Experiences</span>
+          <span class="search-panel-category-count">28 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="retreats" onclick="toggleCategory('retreats')">
+          <span class="search-panel-category-icon">🧘</span>
+          <span class="search-panel-category-name">Retreats</span>
+          <span class="search-panel-category-count">15 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="mobility" onclick="toggleCategory('mobility')">
+          <span class="search-panel-category-icon">🚗</span>
+          <span class="search-panel-category-name">Mobility</span>
+          <span class="search-panel-category-count">12 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="experiences" onclick="toggleCategory('experiences')">
+          <span class="search-panel-category-icon">🏛️</span>
+          <span class="search-panel-category-name">Experiences</span>
+          <span class="search-panel-category-count">19 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="crafted" onclick="toggleCategory('crafted')">
+          <span class="search-panel-category-icon">🎨</span>
+          <span class="search-panel-category-name">Workshops & Classes</span>
+          <span class="search-panel-category-count">8 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="activities" onclick="toggleCategory('activities')">
+          <span class="search-panel-category-icon">🌊</span>
+          <span class="search-panel-category-name">Activities & Adventures</span>
+          <span class="search-panel-category-count">22 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="hospitality" onclick="toggleCategory('hospitality')">
+          <span class="search-panel-category-icon">🏨</span>
+          <span class="search-panel-category-name">Hospitality</span>
+          <span class="search-panel-category-count">11 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="tours" onclick="toggleCategory('tours')">
+          <span class="search-panel-category-icon">🗺️</span>
+          <span class="search-panel-category-name">Tours</span>
+          <span class="search-panel-category-count">35 tours</span>
+        </button>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('what')">Clear all</button>
+        <button class="search-panel-action-btn search-panel-apply-btn" onclick="applyCategories()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT Panel Mobile -->
+  <div class="search-panel search-panel-mobile" id="panel-what-mobile" role="dialog" aria-modal="true" aria-labelledby="panel-what-title-mobile" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-what-title-mobile" class="search-panel-title">WHAT</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('what')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <p class="search-panel-section-title" style="margin-bottom: var(--space-3); color: var(--color-text-secondary);">Select up to 3 interests</p>
+      <div class="search-panel-category-grid" role="group" aria-label="Experience categories">
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="culinary" onclick="toggleCategory('culinary')">
+          <span class="search-panel-category-icon">🍜</span>
+          <span class="search-panel-category-name">Food & Culinary Experiences</span>
+          <span class="search-panel-category-count">28 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="retreats" onclick="toggleCategory('retreats')">
+          <span class="search-panel-category-icon">🧘</span>
+          <span class="search-panel-category-name">Retreats</span>
+          <span class="search-panel-category-count">15 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="mobility" onclick="toggleCategory('mobility')">
+          <span class="search-panel-category-icon">🚗</span>
+          <span class="search-panel-category-name">Mobility</span>
+          <span class="search-panel-category-count">12 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="experiences" onclick="toggleCategory('experiences')">
+          <span class="search-panel-category-icon">🏛️</span>
+          <span class="search-panel-category-name">Experiences</span>
+          <span class="search-panel-category-count">19 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="crafted" onclick="toggleCategory('crafted')">
+          <span class="search-panel-category-icon">🎨</span>
+          <span class="search-panel-category-name">Workshops & Classes</span>
+          <span class="search-panel-category-count">8 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="activities" onclick="toggleCategory('activities')">
+          <span class="search-panel-category-icon">🌊</span>
+          <span class="search-panel-category-name">Activities & Adventures</span>
+          <span class="search-panel-category-count">22 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="hospitality" onclick="toggleCategory('hospitality')">
+          <span class="search-panel-category-icon">🏨</span>
+          <span class="search-panel-category-name">Hospitality</span>
+          <span class="search-panel-category-count">11 tours</span>
+        </button>
+        <button class="search-panel-category-item" role="checkbox" aria-checked="false" data-category="tours" onclick="toggleCategory('tours')">
+          <span class="search-panel-category-icon">🗺️</span>
+          <span class="search-panel-category-name">Tours</span>
+          <span class="search-panel-category-count">35 tours</span>
+        </button>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="clearSegment('what')">Clear all</button>
+        <button class="search-panel-action-btn search-panel-apply-btn" onclick="applyCategories()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO Panel -->
+  <div class="search-panel" id="panel-who" role="dialog" aria-modal="true" aria-labelledby="panel-who-title" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-who-title" class="search-panel-title">WHO</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('who')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <div class="search-panel-counter-row">
+        <span class="search-panel-counter-label">Adults (ages 12+)</span>
+        <div class="search-panel-counter-controls">
+          <button class="search-panel-counter-btn" aria-label="Decrease adults" onclick="adjustGuest('adults', -1)">−</button>
+          <span class="search-panel-counter-value" id="adults-count">1</span>
+          <button class="search-panel-counter-btn" aria-label="Increase adults" onclick="adjustGuest('adults', 1)">+</button>
+        </div>
+      </div>
+      <div class="search-panel-counter-row">
+        <span class="search-panel-counter-label">Children (ages 2-11)</span>
+        <div class="search-panel-counter-controls">
+          <button class="search-panel-counter-btn" aria-label="Decrease children" onclick="adjustGuest('children', -1)">−</button>
+          <span class="search-panel-counter-value" id="children-count">0</span>
+          <button class="search-panel-counter-btn" aria-label="Increase children" onclick="adjustGuest('children', 1)">+</button>
+        </div>
+      </div>
+      <div class="search-panel-presets" role="group" aria-label="Guest presets">
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('solo')">Solo</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('couple')">Couple</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('family')">Family (3-4)</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('group')">Group (5-8)</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('large')">Large (9+)</button>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="resetGuests()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO Panel Mobile -->
+  <div class="search-panel search-panel-mobile" id="panel-who-mobile" role="dialog" aria-modal="true" aria-labelledby="panel-who-title-mobile" hidden>
+    <div class="search-panel-header">
+      <h2 id="panel-who-title-mobile" class="search-panel-title">WHO</h2>
+      <button class="search-panel-close" aria-label="Close" onclick="closeSearchPanel('who')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-panel-body">
+      <div class="search-panel-counter-row">
+        <span class="search-panel-counter-label">Adults (ages 12+)</span>
+        <div class="search-panel-counter-controls">
+          <button class="search-panel-counter-btn" aria-label="Decrease adults" onclick="adjustGuest('adults', -1)">−</button>
+          <span class="search-panel-counter-value" id="adults-count-mobile">1</span>
+          <button class="search-panel-counter-btn" aria-label="Increase adults" onclick="adjustGuest('adults', 1)">+</button>
+        </div>
+      </div>
+      <div class="search-panel-counter-row">
+        <span class="search-panel-counter-label">Children (ages 2-11)</span>
+        <div class="search-panel-counter-controls">
+          <button class="search-panel-counter-btn" aria-label="Decrease children" onclick="adjustGuest('children', -1)">−</button>
+          <span class="search-panel-counter-value" id="children-count-mobile">0</span>
+          <button class="search-panel-counter-btn" aria-label="Increase children" onclick="adjustGuest('children', 1)">+</button>
+        </div>
+      </div>
+      <div class="search-panel-presets" role="group" aria-label="Guest presets">
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('solo')">Solo</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('couple')">Couple</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('family')">Family (3-4)</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('group')">Group (5-8)</button>
+        <button class="search-panel-preset-chip" aria-pressed="false" onclick="applyPreset('large')">Large (9+)</button>
+      </div>
+      <div class="search-panel-actions">
+        <button class="search-panel-action-btn search-panel-clear-btn" onclick="resetGuests()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop for Search Panels -->
+  <div class="search-pill-backdrop" hidden onclick="closeAllSearchPanels()"></div>
+
+  <main id="main-content" class="page-main" role="main">
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-tagline">Destination &amp; Hospitality</p>
+        <h1 id="hero-headline" class="hero-headline text-display">Discover Bali Beyond the Ordinary</h1>
+        <p class="hero-subheadline">Curated tours, authentic experiences, local connections</p>
+        <div class="hero-cta-group">
+          <a href="/explore" class="btn btn-primary">Start Exploring</a>
+          <a href="/explore" class="btn btn-secondary">View All Tours</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Search Pill (Compact Single-Line) -->
+    <div class="search-pill" role="search" aria-label="Global tour search">
+      <button class="search-pill-segment" data-segment="where" aria-expanded="false" aria-haspopup="dialog" aria-controls="panel-where" aria-label="WHERE, All locations" onclick="openSearchPanel('where')">
+        <span class="search-pill-segment-icon" style="color: var(--color-pill-where);" aria-hidden="true">📍</span>
+        <div class="search-pill-segment-content">
+          <span class="search-pill-segment-label">WHERE</span>
+          <span class="search-pill-segment-value empty">All locations</span>
+        </div>
+        <button class="search-pill-segment-clear" aria-label="Clear location" onclick="event.stopPropagation(); clearSegment('where')">×</button>
+      </button>
+      <button class="search-pill-segment" data-segment="when" aria-expanded="false" aria-haspopup="dialog" aria-controls="panel-when" aria-label="WHEN, Any date" onclick="openSearchPanel('when')">
+        <span class="search-pill-segment-icon" style="color: var(--color-pill-when);" aria-hidden="true">📅</span>
+        <div class="search-pill-segment-content">
+          <span class="search-pill-segment-label">WHEN</span>
+          <span class="search-pill-segment-value empty">Any date</span>
+        </div>
+        <button class="search-pill-segment-clear" aria-label="Clear date" onclick="event.stopPropagation(); clearSegment('when')">×</button>
+      </button>
+      <button class="search-pill-segment" data-segment="what" aria-expanded="false" aria-haspopup="dialog" aria-controls="panel-what" aria-label="WHAT, All Experiences" onclick="openSearchPanel('what')">
+        <span class="search-pill-segment-icon" style="color: var(--color-pill-what);" aria-hidden="true">🏄</span>
+        <div class="search-pill-segment-content">
+          <span class="search-pill-segment-label">WHAT</span>
+          <span class="search-pill-segment-value empty">All Experiences</span>
+        </div>
+        <button class="search-pill-segment-clear" aria-label="Clear activity" onclick="event.stopPropagation(); clearSegment('what')">×</button>
+      </button>
+      <button class="search-pill-segment" data-segment="who" aria-expanded="false" aria-haspopup="dialog" aria-controls="panel-who" aria-label="WHO, 1 Adult" onclick="openSearchPanel('who')">
+        <span class="search-pill-segment-icon" style="color: var(--color-pill-who);" aria-hidden="true">👥</span>
+        <div class="search-pill-segment-content">
+          <span class="search-pill-segment-label">WHO</span>
+          <span class="search-pill-segment-value empty">1 Adult</span>
+        </div>
+        <button class="search-pill-segment-clear" aria-label="Clear guests" onclick="event.stopPropagation(); clearSegment('who')">×</button>
+      </button>
+      <button class="search-pill-search-btn" aria-label="Search tours" onclick="submitSearch()">
+        <span class="search-pill-search-btn-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <span class="search-pill-search-btn-text">SEARCH</span>
+      </button>
+    </div>
+
+    <!-- Discovery Section -->
+    <section class="section" aria-labelledby="discovery-heading">
+      <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: var(--space-8);">
+          <h2 id="discovery-heading" class="text-h2" style="margin-bottom: var(--space-3);">Explore by Category</h2>
+          <p class="text-body-lg" style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">Discover Bali's diverse experiences across nine carefully curated categories</p>
+        </div>
+        <div class="grid-4" id="discovery-grid" role="list">
+          <!-- Category cards will be rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Signals -->
+    <section class="trust-signals" aria-labelledby="trust-heading">
+      <h2 id="trust-heading" class="sr-only">Why Choose BaliGO</h2>
+      <div class="trust-signal">
+        <span class="trust-icon" aria-hidden="true">⭐</span>
+        <h3 class="trust-title">Guest Reviews</h3>
+        <p class="trust-desc">Read authentic reviews from past guests</p>
+      </div>
+      <div class="trust-signal">
+        <span class="trust-icon" aria-hidden="true">🛡️</span>
+        <h3 class="trust-title">BaliGO Curated Standard</h3>
+        <p class="trust-desc">Experiences curated for authenticity and quality</p>
+      </div>
+      <div class="trust-signal">
+        <span class="trust-icon" aria-hidden="true">🌱</span>
+        <h3 class="trust-title">Responsible Tourism</h3>
+        <p class="trust-desc">Supporting local communities and culture</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Nav Bottom (Mobile) -->
+  <nav class="nav-bottom" aria-label="Bottom navigation">
+    <a href="/" class="nav-bottom-item" aria-current="page">
+      <span class="nav-bottom-icon" aria-hidden="true">🏠</span>
+      <span class="nav-bottom-label">Discover</span>
+    </a>
+    <a href="/explore" class="nav-bottom-item">
+      <span class="nav-bottom-icon" aria-hidden="true">🔍</span>
+      <span class="nav-bottom-label">Explore</span>
+    </a>
+    <a href="/saved" class="nav-bottom-item" aria-disabled="true" aria-label="Saved - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">💔</span>
+      <span class="nav-bottom-label">Saved</span>
+    </a>
+    <a href="/trips" class="nav-bottom-item" aria-disabled="true" aria-label="Trips - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">🗺️</span>
+      <span class="nav-bottom-label">Trips</span>
+    </a>
+    <a href="/profile" class="nav-bottom-item" aria-disabled="true" aria-label="Profile - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">👤</span>
+      <span class="nav-bottom-label">Profile</span>
+    </a>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    // Category data for discovery section
+    const categories = [
+      { id: 'tours', name: 'Tours', desc: 'Guided Day Trips &amp; Multi-Day Tours', icon: '🗺️', imgClass: 'category-img-0', slug: 'tours' },
+      { id: 'nature', name: 'Nature', desc: 'Explore Bali\'s Landscapes', icon: '🏝️', imgClass: 'category-img-1', slug: 'nature' },
+      { id: 'culinary', name: 'Culinary', desc: 'Discover Flavors of Bali', icon: '🍜', imgClass: 'category-img-2', slug: 'culinary' },
+      { id: 'retreats', name: 'Retreats', desc: 'Unwind &amp; Recharge', icon: '🧘', imgClass: 'category-img-3', slug: 'retreats' },
+      { id: 'mobility', name: 'Mobility', desc: 'Travel Easy', icon: '🚗', imgClass: 'category-img-4', slug: 'mobility' },
+      { id: 'experiences', name: 'Experiences', desc: 'Local Traditions &amp; Cultural Immersion', icon: '🏛️', imgClass: 'category-img-5', slug: 'experiences' },
+      { id: 'crafted', name: 'Workshops & Classes', desc: 'Artisan Workshops', icon: '🎨', imgClass: 'category-img-6', slug: 'crafted' },
+      { id: 'activities', name: 'Activities', desc: 'Adventure &amp; Water Sports', icon: '🌊', imgClass: 'category-img-7', slug: 'activities' },
+      { id: 'hospitality', name: 'Hospitality', desc: 'Curated Stays', icon: '🏨', imgClass: 'category-img-8', slug: 'hospitality' }
+    ];
+
+    // Search Pill State
+    const searchState = {
+      where: { value: '', label: 'All locations' },
+      when: { value: '', label: 'Any date' },
+      what: { values: [], labels: [] },
+      who: { adults: 1, children: 0 }
+    };
+
+    const selectedCategories = new Set();
+    let openPanel = null;
+
+    // Render discovery cards
+    function renderDiscoveryCards() {
+      const grid = document.getElementById('discovery-grid');
+      grid.innerHTML = categories.map(cat => `
+        <article class="feature-card" role="listitem">
+          <div class="feature-icon" aria-hidden="true">${cat.icon}</div>
+          <h3 class="feature-title">${cat.name}</h3>
+          <p class="feature-desc">${cat.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    // Search Panel Management
+    function openSearchPanel(segment) {
+      closeAllSearchPanels();
+      openPanel = segment;
+      const isMobile = window.innerWidth < 768;
+      
+      if (isMobile) {
+        document.getElementById(`panel-${segment}-mobile`).hidden = false;
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.getElementById(`panel-${segment}`).hidden = false;
+        // Position dropdown below segment
+        const segmentBtn = document.querySelector(`.search-pill [data-segment="${segment}"]`);
+        if (segmentBtn) {
+          const panel = document.getElementById(`panel-${segment}`);
+          const rect = segmentBtn.getBoundingClientRect();
+          panel.style.top = (rect.bottom + 4) + 'px';
+          panel.style.left = rect.left + 'px';
+        }
+      }
+      
+      document.querySelector(`.search-pill [data-segment="${segment}"]`).setAttribute('aria-expanded', 'true');
+      document.querySelector('.search-pill-backdrop').hidden = false;
+      
+      // Focus first focusable element
+      setTimeout(() => {
+        const panel = document.getElementById(isMobile ? `panel-${segment}-mobile` : `panel-${segment}`);
+        const firstInput = panel.querySelector('input, button, [role="option"], [role="checkbox"]');
+        firstInput?.focus();
+      }, 100);
+    }
+
+    function closeSearchPanel(segment) {
+      const isMobile = window.innerWidth < 768;
+      const panelId = isMobile ? `panel-${segment}-mobile` : `panel-${segment}`;
+      document.getElementById(panelId).hidden = true;
+      document.querySelector(`.search-pill [data-segment="${segment}"]`).setAttribute('aria-expanded', 'false');
+      if (openPanel === segment) openPanel = null;
+      if (!document.querySelector('.search-pill [aria-expanded="true"]')) {
+        document.querySelector('.search-pill-backdrop').hidden = true;
+      }
+      document.body.style.overflow = '';
+    }
+
+    function closeAllSearchPanels() {
+      ['where', 'when', 'what', 'who'].forEach(s => closeSearchPanel(s));
+    }
+
+    // Segment Value Management
+    function updateSegmentDisplay(segment) {
+      const segmentBtn = document.querySelector(`.search-pill [data-segment="${segment}"]`);
+      const valueEl = segmentBtn.querySelector('.search-pill-segment-value');
+      const clearBtn = segmentBtn.querySelector('.search-pill-segment-clear');
+      
+      if (segment === 'where' && searchState.where.value) {
+        valueEl.textContent = searchState.where.label;
+        valueEl.classList.remove('empty');
+        segmentBtn.setAttribute('aria-has-value', 'true');
+        segmentBtn.setAttribute('aria-label', `WHERE, ${searchState.where.label}`);
+      } else if (segment === 'when' && searchState.when.value) {
+        valueEl.textContent = searchState.when.label;
+        valueEl.classList.remove('empty');
+        segmentBtn.setAttribute('aria-has-value', 'true');
+        segmentBtn.setAttribute('aria-label', `WHEN, ${searchState.when.label}`);
+      } else if (segment === 'what' && searchState.what.values.length > 0) {
+        valueEl.textContent = searchState.what.labels.join(', ');
+        valueEl.classList.remove('empty');
+        segmentBtn.setAttribute('aria-has-value', 'true');
+        segmentBtn.setAttribute('aria-label', `WHAT, ${searchState.what.labels.join(', ')}`);
+      } else if (segment === 'who' && (searchState.who.adults > 1 || searchState.who.children > 0)) {
+        const parts = [];
+        if (searchState.who.adults === 1) parts.push('1 Adult');
+        else parts.push(`${searchState.who.adults} Adults`);
+        if (searchState.who.children > 0) {
+          parts.push(searchState.who.children === 1 ? '1 Child' : `${searchState.who.children} Children`);
+        }
+        valueEl.textContent = parts.join(', ');
+        valueEl.classList.remove('empty');
+        segmentBtn.setAttribute('aria-has-value', 'true');
+        segmentBtn.setAttribute('aria-label', `WHO, ${parts.join(', ')}`);
+      } else {
+        // Reset to default
+        const defaults = {
+          where: 'All locations',
+          when: 'Any date',
+          what: 'All Experiences',
+          who: '1 Adult'
+        };
+        valueEl.textContent = defaults[segment];
+        valueEl.classList.add('empty');
+        segmentBtn.removeAttribute('aria-has-value');
+        const defaultLabels = {
+          where: 'All locations',
+          when: 'Any date',
+          what: 'All Experiences',
+          who: '1 Adult'
+        };
+        segmentBtn.setAttribute('aria-label', `${segment.toUpperCase()}, ${defaults[segment]}`);
+      }
+    }
+
+    // WHERE: Destination Selection
+    function selectDestination(value, label) {
+      searchState.where = { value, label };
+      updateSegmentDisplay('where');
+      closeAllSearchPanels();
+      showToast(`Location set to ${label}`, 'success');
+    }
+
+    function filterDestinations(query) {
+      const options = document.querySelectorAll('#panel-where .search-panel-option, #panel-where-mobile .search-panel-option');
+      options.forEach(opt => {
+        const label = opt.querySelector('span').textContent.toLowerCase();
+        opt.style.display = label.includes(query.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    // WHEN: Date Selection
+    function selectQuickDate(preset) {
+      const today = new Date();
+      let date, label;
+      
+      switch (preset) {
+        case 'today':
+          date = today.toISOString().split('T')[0];
+          label = 'Today';
+          break;
+        case 'tomorrow':
+          const tomorrow = new Date(today);
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          date = tomorrow.toISOString().split('T')[0];
+          label = 'Tomorrow';
+          break;
+        case 'weekend':
+          const saturday = new Date(today);
+          saturday.setDate(today.getDate() + ((6 - today.getDay()) % 7) || 7);
+          date = saturday.toISOString().split('T')[0];
+          label = 'This Weekend';
+          break;
+        case 'next-week':
+          const nextMonday = new Date(today);
+          nextMonday.setDate(today.getDate() + ((1 - today.getDay()) % 7) || 7);
+          date = nextMonday.toISOString().split('T')[0];
+          label = 'Next Week';
+          break;
+      }
+      
+      document.getElementById('when-date-picker').value = date;
+      document.getElementById('when-date-picker-mobile').value = date;
+      searchState.when = { value: date, label };
+      updateSegmentDisplay('when');
+      closeAllSearchPanels();
+      showToast(`Date set to ${label}`, 'success');
+    }
+
+    function selectDate(dateStr) {
+      if (!dateStr) return;
+      const date = new Date(dateStr);
+      const label = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      searchState.when = { value: dateStr, label };
+      updateSegmentDisplay('when');
+      closeAllSearchPanels();
+      showToast(`Date set to ${label}`, 'success');
+    }
+
+    // WHAT: Category Multi-Select
+    function toggleCategory(category) {
+      if (selectedCategories.has(category)) {
+        selectedCategories.delete(category);
+      } else {
+        if (selectedCategories.size >= 3) {
+          showToast('Maximum 3 categories', 'warning');
+          return;
+        }
+        selectedCategories.add(category);
+      }
+      
+      // Update UI
+      const catItem = document.querySelector(`.search-panel-category-item[data-category="${category}"]`);
+      if (catItem) {
+        const isSelected = selectedCategories.has(category);
+        catItem.setAttribute('aria-checked', isSelected);
+        catItem.setAttribute('aria-pressed', isSelected);
+      }
+      
+      // Update mobile panel too
+      const catItemMobile = document.querySelector(`#panel-what-mobile .search-panel-category-item[data-category="${category}"]`);
+      if (catItemMobile) {
+        catItemMobile.setAttribute('aria-checked', selectedCategories.has(category));
+        catItemMobile.setAttribute('aria-pressed', selectedCategories.has(category));
+      }
+      
+      // Update chips
+      updateCategoryChips();
+    }
+
+    function updateCategoryChips() {
+      searchState.what.values = Array.from(selectedCategories);
+      searchState.what.labels = Array.from(selectedCategories).map(c => {
+        const cat = categories.find(cat => cat.id === c);
+        return cat ? cat.name : c;
+      });
+      updateSegmentDisplay('what');
+    }
+
+    function applyCategories() {
+      closeAllSearchPanels();
+      showToast(`${selectedCategories.size} categor${selectedCategories.size === 1 ? 'y' : 'ies'} selected`, 'success');
+    }
+
+    // WHO: Guest Counters
+    function adjustGuest(type, delta) {
+      const minMax = {
+        adults: { min: 1, max: 10 },
+        children: { min: 0, max: 8 }
+      };
+      
+      const newValue = searchState.who[type] + delta;
+      if (newValue < minMax[type].min || newValue > minMax[type].max) return;
+      
+      // Validate total guests
+      const totalAdults = type === 'adults' ? newValue : searchState.who.adults;
+      const totalChildren = type === 'children' ? newValue : searchState.who.children;
+      if (totalAdults + totalChildren > 12) {
+        showToast('Maximum 12 guests total', 'warning');
+        return;
+      }
+      
+      searchState.who[type] = newValue;
+      
+      // Update both desktop and mobile displays
+      document.getElementById(`${type}-count`).textContent = newValue;
+      document.getElementById(`${type}-count-mobile`).textContent = newValue;
+      
+      updateSegmentDisplay('who');
+    }
+
+    function applyPreset(preset) {
+      const presets = {
+        solo: { adults: 1, children: 0 },
+        couple: { adults: 2, children: 0 },
+        family: { adults: 2, children: 2 },
+        group: { adults: 4, children: 4 },
+        large: { adults: 6, children: 4 }
+      };
+      
+      const p = presets[preset];
+      searchState.who.adults = p.adults;
+      searchState.who.children = p.children;
+      
+      document.getElementById('adults-count').textContent = p.adults;
+      document.getElementById('children-count').textContent = p.children;
+      document.getElementById('adults-count-mobile').textContent = p.adults;
+      document.getElementById('children-count-mobile').textContent = p.children;
+      
+      updateSegmentDisplay('who');
+      closeAllSearchPanels();
+      showToast(`Preset applied: ${preset}`, 'success');
+    }
+
+    function resetGuests() {
+      searchState.who = { adults: 1, children: 0 };
+      document.getElementById('adults-count').textContent = 1;
+      document.getElementById('children-count').textContent = 0;
+      document.getElementById('adults-count-mobile').textContent = 1;
+      document.getElementById('children-count-mobile').textContent = 0;
+      updateSegmentDisplay('who');
+    }
+
+    // Clear Segment
+    function clearSegment(segment) {
+      if (segment === 'where') searchState.where = { value: '', label: 'All locations' };
+      else if (segment === 'when') searchState.when = { value: '', label: 'Any date' };
+      else if (segment === 'what') {
+        selectedCategories.clear();
+        searchState.what = { values: [], labels: [] };
+      }
+      else if (segment === 'who') {
+        searchState.who = { adults: 1, children: 0 };
+        document.getElementById('adults-count').textContent = 1;
+        document.getElementById('children-count').textContent = 0;
+        document.getElementById('adults-count-mobile').textContent = 1;
+        document.getElementById('children-count-mobile').textContent = 0;
+      }
+      
+      updateSegmentDisplay(segment);
+      closeAllSearchPanels();
+      showToast(`${segment.toUpperCase()} cleared`, 'info');
+    }
+
+    // Search Submit
+    function submitSearch() {
+      const params = new URLSearchParams();
+      if (searchState.where.value) params.set('where', searchState.where.value);
+      if (searchState.when.value) params.set('when', searchState.when.value);
+      if (searchState.what.values.length > 0) params.set('what', searchState.what.values.join(','));
+      if (searchState.who.adults > 1 || searchState.who.children > 0) {
+        params.set('adults', searchState.who.adults);
+        if (searchState.who.children > 0) params.set('children', searchState.who.children);
+      }
+      
+      closeAllSearchPanels();
+      const paramStr = params.toString();
+      showToast(`Searching${paramStr ? ' with filters' : ''}`, 'info');
+      // In real app: window.location.href = '/explore?' + params.toString();
+    }
+
+    // Toast notifications
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      const icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+      toast.innerHTML = `
+        <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
+        <div class="toast-content">${message}</div>
+        <button class="toast-close" aria-label="Dismiss" onclick="this.parentElement.remove()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), type === 'error' ? 8000 : 5000);
+    }
+
+    // Backdrop click handler
+    document.querySelector('.search-pill-backdrop').addEventListener('click', closeAllSearchPanels);
+    
+    // Escape key handler
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllSearchPanels();
+    });
+
+    // Prevent backdrop scroll
+    document.querySelector('.search-pill-backdrop').addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+    // Click outside handler for desktop dropdowns
+    document.addEventListener('click', e => {
+      if (window.innerWidth >= 768 && openPanel) {
+        const panel = document.getElementById(`panel-${openPanel}`);
+        const segmentBtn = document.querySelector(`.search-pill [data-segment="${openPanel}"]`);
+        if (!panel.contains(e.target) && !segmentBtn.contains(e.target)) {
+          closeSearchPanel(openPanel);
+        }
+      }
+    });
+
+    // Initialize
+    renderDiscoveryCards();
+
+    // Search Pill Sheet Functions (Mobile)
+    let searchPillOpen = false;
+
+    function toggleSearchPill() {
+      const sheet = document.getElementById('search-pill-sheet');
+      const mobilePill = document.querySelector('.search-pill-mobile');
+      const backdrop = document.querySelector('.search-pill-backdrop');
+      
+      if (searchPillOpen) {
+        closeSearchPill();
+      } else {
+        sheet.hidden = false;
+        backdrop.hidden = false;
+        searchPillOpen = true;
+        mobilePill?.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        
+        // Focus first element in sheet
+        setTimeout(() => {
+          const firstSelect = sheet.querySelector('select');
+          firstSelect?.focus();
+        }, 100);
+      }
+    }
+
+    function closeSearchPill() {
+      const sheet = document.getElementById('search-pill-sheet');
+      const mobilePill = document.querySelector('.search-pill-mobile');
+      const backdrop = document.querySelector('.search-pill-backdrop');
+      
+      sheet.hidden = true;
+      backdrop.hidden = true;
+      searchPillOpen = false;
+      mobilePill?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      mobilePill?.focus();
+    }
+
+    function handleSearchPillKeydown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSearchPill();
+      }
+      if (e.key === 'Escape' && searchPillOpen) {
+        closeSearchPill();
+      }
+    }
+
+    function clearAllFilters() {
+      searchState.where = { value: '', label: 'All locations' };
+      searchState.when = { value: '', label: 'Any date' };
+      searchState.what = { values: [], labels: [] };
+      searchState.who = { adults: 1, children: 0 };
+      selectedCategories.clear();
+      
+      ['where', 'when', 'what', 'who'].forEach(s => updateSegmentDisplay(s));
+      
+      document.getElementById('adults-count').textContent = 1;
+      document.getElementById('children-count').textContent = 0;
+      document.getElementById('adults-count-mobile').textContent = 1;
+      document.getElementById('children-count-mobile').textContent = 0;
+      
+      document.querySelectorAll('.search-panel-option.selected').forEach(opt => opt.classList.remove('selected'));
+      document.querySelectorAll('.search-panel-category-item[aria-pressed="true"]').forEach(item => {
+        item.setAttribute('aria-pressed', 'false');
+        item.setAttribute('aria-checked', 'false');
+      });
+      
+      showToast('All filters cleared', 'info');
+      closeAllSearchPanels();
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        // Close mobile panels when resizing to desktop
+        ['where', 'when', 'what', 'who'].forEach(s => {
+          document.getElementById(`panel-${s}-mobile`).hidden = true;
+        });
+        document.querySelector('.search-pill-backdrop').hidden = true;
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Mega Menu Data
+    const megaMenuData = {
+      places: [
+        { title: 'Nature & Landscapes', desc: 'Explore Bali\'s stunning natural beauty', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80', count: '42 tours' },
+        { title: 'Temples & Heritage', desc: 'Discover ancient temples and traditions', img: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=400&q=80', count: '19 tours' },
+        { title: 'Adventure & Water Sports', desc: 'Thrilling activities and water sports', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80', count: '22 tours' },
+        { title: 'Artisan Workshops', desc: 'Experience local craftsmanship', img: 'https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=400&q=80', count: '8 tours' }
+      ],
+      things: [
+        { title: 'Flavors of Bali', desc: 'Culinary tours and cooking classes', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80', count: '28 tours' },
+        { title: 'Wellness & Retreats', desc: 'Rejuvenate your body and mind', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80', count: '15 tours' },
+        { title: 'Artisan Workshops', desc: 'Learn traditional crafts', img: 'https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=400&q=80', count: '8 tours' },
+        { title: 'Guided Journeys', desc: 'Expert-led tours and experiences', img: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80', count: '35 tours' }
+      ],
+      trip: [
+        { title: 'Travel & Transport', desc: 'Easy transportation options', img: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&q=80', count: '12 tours' },
+        { title: 'Curated Stays', desc: 'Handpicked accommodations', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80', count: '11 tours' },
+        { title: 'Guided Journeys', desc: 'Complete tour packages', img: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80', count: '35 tours' },
+        { title: 'Editorial Inspiration', desc: 'Travel stories and guides', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80', count: '24 articles' }
+      ]
+    };
+
+    let currentMegaMenuGroup = 'places';
+    let megaMenuOpen = false;
+
+    function toggleMegaMenu(group) {
+      if (megaMenuOpen && currentMegaMenuGroup === group) {
+        closeMegaMenu();
+      } else {
+        openMegaMenu(group);
+      }
+    }
+
+    function openMegaMenu(group) {
+      currentMegaMenuGroup = group;
+      megaMenuOpen = true;
+      const menu = document.getElementById('mega-menu');
+      menu.hidden = false;
+      menu.classList.add('open');
+      
+      // Update trigger aria-expanded
+      document.querySelectorAll('.nav-link[aria-controls="mega-menu"]').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      const activeBtn = document.querySelector(`.nav-link[onclick*="${group}"]`);
+      if (activeBtn) activeBtn.setAttribute('aria-expanded', 'true');
+      
+      // Update active group
+      document.querySelectorAll('.mega-menu-group').forEach(g => g.classList.remove('active'));
+      document.querySelector(`.mega-menu-group[onclick*="${group}"]`).classList.add('active');
+      
+      // Render content
+      renderMegaMenuContent(group);
+    }
+
+    function closeMegaMenu() {
+      megaMenuOpen = false;
+      const menu = document.getElementById('mega-menu');
+      menu.hidden = true;
+      menu.classList.remove('open');
+      document.querySelectorAll('.nav-link[aria-controls="mega-menu"]').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function selectMegaMenuGroup(group) {
+      currentMegaMenuGroup = group;
+      document.querySelectorAll('.mega-menu-group').forEach(g => g.classList.remove('active'));
+      document.querySelector(`.mega-menu-group[onclick*="${group}"]`).classList.add('active');
+      renderMegaMenuContent(group);
+    }
+
+    function renderMegaMenuContent(group) {
+      const content = document.getElementById('mega-menu-content');
+      const items = megaMenuData[group];
+      content.innerHTML = items.map(item => `
+        <a href="/explore" class="mega-menu-card" role="menuitem">
+          <div class="mega-menu-card-image">
+            <img src="${item.img}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+          </div>
+          <div class="mega-menu-card-title">${item.title}</div>
+          <div class="mega-menu-card-meta">${item.desc} • ${item.count}</div>
+        </a>
+      `).join('');
+    }
+
+    // Close mega menu on click outside
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('mega-menu');
+      const navTop = document.querySelector('.nav-top');
+      if (megaMenuOpen && !menu.contains(e.target) && !navTop.contains(e.target)) {
+        closeMegaMenu();
+      }
+    });
+
+    // Close mega menu on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && megaMenuOpen) {
+        closeMegaMenu();
+      }
+    });
+
+    // Initialize mega menu
+    renderMegaMenuContent('places');
+
+    // Theme Toggle (Bali-time auto-switch + manual override)
+    const THEME_KEY = 'baligo-theme-preference';
+
+    function getBaliTime() {
+      const now = new Date();
+      const baliTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Makassar' }));
+      return baliTime.getHours();
+    }
+
+    function getAutoTheme() {
+      const hour = getBaliTime();
+      // Light: 06:00-17:59, Dark: 18:00-05:59
+      return (hour >= 6 && hour < 18) ? 'light' : 'dark';
+    }
+
+    function getThemePreference() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+      return getAutoTheme();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'dark') {
+        icon.textContent = '☀';
+        toggle.setAttribute('aria-label', 'Switch to Light Mode');
+        toggle.setAttribute('aria-pressed', 'true');
+      } else {
+        icon.textContent = '☾';
+        toggle.setAttribute('aria-label', 'Switch to Dark Mode');
+        toggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function toggleTheme() {
+      const current = getThemePreference();
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    // Initialize theme
+    applyTheme(getThemePreference());
+
+    // Auto-switch check every minute
+    setInterval(() => {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (!saved || saved === 'auto') {
+        applyTheme(getAutoTheme());
+      }
+    }, 60000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "BaliGO category definitions. Slugs must match the AD-10 approved enum. Data to be supplied by Product Owner.",
+  "categories": [
+    {
+      "slug": "tours",
+      "name": "Tours & Sightseeing",
+      "displayLabel": "Tours & Sightseeing",
+      "description": "Guided day trips and multi-day tours",
+      "filterChipLabel": "Tours & Sightseeing",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "experiences",
+      "name": "Culture & Local Experiences",
+      "displayLabel": "Culture & Local Experiences",
+      "description": "Immersive cultural and local experiences",
+      "filterChipLabel": "Culture & Local Experiences",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "activities",
+      "name": "Activities & Adventures",
+      "displayLabel": "Activities & Adventures",
+      "description": "Adventure, sports, and outdoor activities",
+      "filterChipLabel": "Activities & Adventures",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "culinary",
+      "name": "Food & Culinary Experiences",
+      "displayLabel": "Food & Culinary Experiences",
+      "description": "Food tours, cooking classes, dining",
+      "filterChipLabel": "Food & Culinary Experiences",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "crafted",
+      "name": "Workshops & Classes",
+      "displayLabel": "Workshops & Classes",
+      "description": "Workshops, artisan visits, handmade goods",
+      "filterChipLabel": "Workshops & Classes",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "retreats",
+      "name": "Retreats & Wellness",
+      "displayLabel": "Retreats & Wellness",
+      "description": "Wellness, yoga, meditation retreats",
+      "filterChipLabel": "Retreats & Wellness",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "mobility",
+      "name": "Transfers & Private Transport",
+      "displayLabel": "Transfers & Private Transport",
+      "description": "Transport, transfers, mobility services",
+      "filterChipLabel": "Transfers & Private Transport",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "hospitality",
+      "name": "In-Villa & Hotel Services",
+      "displayLabel": "In-Villa & Hotel Services",
+      "description": "Accommodation, stays, hospitality services",
+      "filterChipLabel": "In-Villa & Hotel Services",
+      "icon": "icon-placeholder"
+    }
+  ]
+}

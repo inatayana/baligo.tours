@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sunrise Trek Mount Batur — Witness a breathtaking sunrise from an active volcano. Professional guide, light breakfast, and hotel transport included. Contact for pricing.">
+  <title>Sunrise Trek Mount Batur — BaliGO Tours</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Gallery images */
+    .gallery-img-1 { background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80'); }
+    .gallery-img-2 { background-image: url('https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=1200&q=80'); }
+    .gallery-img-3 { background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80'); }
+    .gallery-img-4 { background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&q=80'); }
+    .gallery-img-5 { background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80'); }
+
+    /* Related tour images */
+    .related-img-1 { background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=400&q=80'); }
+    .related-img-2 { background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80'); }
+    .related-img-3 { background-image: url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&q=80'); }
+    .related-img-4 { background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80'); }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Nav Top (Desktop) -->
+  <nav class="nav-top" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="BaliGO Home">BaliGO</a>
+    <ul class="nav-links">
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('places')">Places to See</button>
+      </li>
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('things')">Things to Do</button>
+      </li>
+      <li>
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu" onclick="toggleMegaMenu('trip')">Trip Inspiration</button>
+      </li>
+      <li><a href="/contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to Dark Mode" aria-pressed="false" onclick="toggleTheme()">
+        <span id="theme-icon">☾</span>
+      </button>
+      <a href="/contact" class="btn btn-primary">Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- Mega Menu (Desktop) -->
+  <div class="mega-menu" id="mega-menu" role="menu" aria-label="Main navigation dropdown" hidden>
+    <div class="mega-menu-inner">
+      <div class="mega-menu-left" role="menu">
+        <button class="mega-menu-group active" role="menuitem" onclick="selectMegaMenuGroup('places')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🏝️</span>
+          Places to See
+        </button>
+        <button class="mega-menu-group" role="menuitem" onclick="selectMegaMenuGroup('things')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🍜</span>
+          Things to Do
+        </button>
+        <button class="mega-menu-group" role="menuitem" onclick="selectMegaMenuGroup('trip')">
+          <span class="mega-menu-group-icon" aria-hidden="true">🗺️</span>
+          Trip Inspiration
+        </button>
+      </div>
+      <div class="mega-menu-right" id="mega-menu-content" role="menu">
+        <!-- Content rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Mobile -->
+  <header class="header-mobile" role="banner">
+    <span class="header-logo">BaliGO</span>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to Dark Mode" aria-pressed="false" onclick="toggleTheme()">
+        <span id="theme-icon">☾</span>
+      </button>
+      <button class="search-trigger" aria-label="Open search filters" aria-expanded="false" aria-controls="search-pill-sheet" onclick="toggleSearchPill()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Search Pill (Collapsed) -->
+  <div class="search-pill-mobile" role="button" aria-expanded="false" aria-controls="search-pill-sheet" aria-label="Open search filters" tabindex="0" onclick="toggleSearchPill()" onkeydown="handleSearchPillKeydown(event)">
+    <div class="search-pill-mobile-content">
+      <span class="search-pill-mobile-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </span>
+      <span class="search-pill-mobile-text">Search tours...</span>
+    </div>
+    <span class="search-pill-mobile-chevron">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </span>
+  </div>
+
+  <!-- Mobile Search Pill Sheet (Expanded) -->
+  <div class="search-pill-sheet" id="search-pill-sheet" role="dialog" aria-modal="true" aria-labelledby="search-pill-title" aria-describedby="search-pill-desc" hidden>
+    <div class="search-pill-handle"></div>
+    <div class="search-pill-label-row">
+      <span id="search-pill-title" class="text-h4">Search Tours</span>
+    </div>
+    <p id="search-pill-desc" class="text-body-sm text-muted" style="padding: 0 var(--space-4); margin-bottom: var(--space-4);">Filter by location, date, activity, and group size</p>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-where);">📍</span>
+        <span>WHERE</span>
+      </div>
+      <select class="input select select-segment" data-segment="where" aria-label="Location">
+        <option value="">All locations</option>
+        <option value="ubud">Ubud</option>
+        <option value="canggu">Canggu</option>
+        <option value="seminyak">Seminyak</option>
+        <option value="uluwatu">Uluwatu</option>
+        <option value="nusa-penida">Nusa Penida</option>
+        <option value="mount-batur">Mount Batur</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-when);">📅</span>
+        <span>WHEN</span>
+      </div>
+      <select class="input select select-segment" data-segment="when" aria-label="Date">
+        <option value="">Any date</option>
+        <option value="this-weekend">This weekend</option>
+        <option value="next-week">Next week</option>
+        <option value="next-month">Next month</option>
+        <option value="custom">Custom range…</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-what);">🏄</span>
+        <span>WHAT</span>
+      </div>
+      <select class="input select select-segment" data-segment="what" aria-label="Activity">
+        <option value="">All activities</option>
+        <option value="tours">Tours & Sightseeing</option>
+        <option value="activities">Activities & Adventures</option>
+        <option value="culinary">Food & Culinary Experiences</option>
+        <option value="retreats">Retreats & Wellness</option>
+        <option value="mobility">Transfers & Private Transport</option>
+        <option value="experiences">Culture & Local Experiences</option>
+        <option value="crafted">Workshops & Classes</option>
+        <option value="hospitality">In-Villa & Hotel Services</option>
+      </select>
+    </div>
+
+    <div class="search-pill-segment">
+      <div class="search-pill-label-row">
+        <span class="search-pill-icon" style="color: var(--color-pill-who);">👥</span>
+        <span>WHO</span>
+      </div>
+      <select class="input select select-segment" data-segment="who" aria-label="Group size">
+        <option value="">Any group size</option>
+        <option value="solo">Solo</option>
+        <option value="couple">Couple</option>
+        <option value="family">Family (3-4)</option>
+        <option value="group">Group (5-8)</option>
+        <option value="large">Large group (9+)</option>
+      </select>
+    </div>
+
+    <div class="search-pill-sheet-actions">
+      <button class="btn btn-secondary btn-full" onclick="clearAllFilters()">Clear all</button>
+      <button class="btn btn-primary btn-full" onclick="submitSearch()">Search tours</button>
+    </div>
+  </div>
+
+  <!-- Backdrop for Search Pill Sheet -->
+  <div class="search-pill-backdrop" hidden onclick="closeSearchPill()"></div>
+
+  <main id="main-content" class="page-main" role="main">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol style="display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none;">
+        <li class="breadcrumb-item"><a href="/" class="breadcrumb-link">Home</a></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li>
+        <li class="breadcrumb-item"><a href="/explore" class="breadcrumb-link">Explore</a></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li>
+        <li class="breadcrumb-item"><a href="/explore?what=activities" class="breadcrumb-link">Activities</a></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Sunrise Trek Mount Batur</span></li>
+      </ol>
+    </nav>
+
+    <!-- Anchor Navigation (Sticky) -->
+    <nav class="anchor-nav" aria-label="Tour sections">
+      <button class="anchor-nav-tab" role="tab" aria-selected="true" aria-controls="section-overview" onclick="scrollToSection('overview')">Overview</button>
+      <button class="anchor-nav-tab" role="tab" aria-selected="false" aria-controls="section-details" onclick="scrollToSection('details')">Experience Details</button>
+      <button class="anchor-nav-tab" role="tab" aria-selected="false" aria-controls="section-included" onclick="scrollToSection('included')">What's Included</button>
+      <button class="anchor-nav-tab" role="tab" aria-selected="false" aria-controls="section-expect" onclick="scrollToSection('expect')">What to Expect</button>
+      <button class="anchor-nav-tab" role="tab" aria-selected="false" aria-controls="section-location" onclick="scrollToSection('location')">Location</button>
+    </nav>
+
+    <!-- Content Layout: Main + Sidebar (Desktop) -->
+    <div class="content-grid" style="padding: var(--space-6) var(--space-container-x); max-width: var(--container-wide); margin: 0 auto;">
+
+      <!-- Main Content Column -->
+      <div class="main-content">
+
+        <!-- Hero Image Gallery -->
+        <section aria-labelledby="gallery-heading" class="gallery" style="margin-bottom: var(--space-6);">
+          <h2 id="gallery-heading" class="sr-only">Tour Image Gallery</h2>
+          <div class="gallery-main" role="img" aria-label="Sunrise Trek Mount Batur - Image 1 of 5: Volcano summit at sunrise" aria-live="polite">
+            <div class="gallery-image gallery-img-1" style="width: 100%; height: 100%; background-size: cover; background-position: center;" aria-hidden="true"></div>
+            <button class="gallery-nav gallery-prev" aria-label="Previous image" onclick="changeGalleryImage(-1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="gallery-nav gallery-next" aria-label="Next image" onclick="changeGalleryImage(1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="gallery-counter" style="position: absolute; bottom: var(--space-3); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6); color: white; padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); font-size: var(--text-caption); font-weight: 500;" aria-live="polite">
+              <span id="gallery-counter">1 / 5</span>
+            </div>
+          </div>
+          <div class="gallery-thumbs" role="tablist" aria-label="Image thumbnails">
+            <button class="gallery-thumb active" role="tab" aria-selected="true" aria-label="Image 1: Volcano summit at sunrise" onclick="setGalleryImage(0)">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=160&q=80" alt="" loading="lazy">
+            </button>
+            <button class="gallery-thumb" role="tab" aria-selected="false" aria-label="Image 2: Trekking path through forest" onclick="setGalleryImage(1)">
+              <img src="https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=160&q=80" alt="" loading="lazy">
+            </button>
+            <button class="gallery-thumb" role="tab" aria-selected="false" aria-label="Image 3: Group at crater rim" onclick="setGalleryImage(2)">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=160&q=80" alt="" loading="lazy">
+            </button>
+            <button class="gallery-thumb" role="tab" aria-selected="false" aria-label="Image 4: Breakfast with view" onclick="setGalleryImage(3)">
+              <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=160&q=80" alt="" loading="lazy">
+            </button>
+            <button class="gallery-thumb" role="tab" aria-selected="false" aria-label="Image 5: Descent through volcanic landscape" onclick="setGalleryImage(4)">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=160&q=80" alt="" loading="lazy">
+            </button>
+          </div>
+        </section>
+
+        <!-- Title & Meta -->
+        <header style="margin-bottom: var(--space-6);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3);">
+            <span class="card-badge">Featured</span>
+          </div>
+          <h1 style="font-size: var(--text-h1); margin-bottom: var(--space-3);">Sunrise Trek Mount Batur</h1>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-body-sm); color: var(--color-text-secondary);">
+            <span style="display: flex; align-items: center; gap: var(--space-1);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Ubud, Bali
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-1);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              2-8 people
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-1);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Moderate
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-1); color: var(--color-brand-primary); font-weight: 500;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="6" x2="12" y2="18"></line><line x1="6" y1="12" x2="18" y2="12"></line></svg>
+              Contact for pricing
+            </span>
+          </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="section-overview" style="margin-bottom: var(--space-8);">
+          <h2 style="font-size: var(--text-h3); color: var(--color-text-primary); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle);">Overview</h2>
+          <div style="line-height: 1.8;">
+            <p>Experience the magic of a Balinese sunrise from the summit of Mount Batur, an active volcano rising 1,717 meters above sea level. This unforgettable pre-dawn trek takes you through volcanic landscapes to witness the first light of day painting the sky in brilliant hues of orange, pink, and gold.</p>
+            <p>Your adventure begins with a 3:30 AM hotel pickup in a comfortable air-conditioned vehicle. After a scenic drive through traditional villages, you'll arrive at the base camp where your experienced local guide will provide a safety briefing and walking sticks.</p>
+            <p>The ascent takes approximately 2 hours at a moderate pace, suitable for anyone with reasonable fitness. The well-marked trail winds through volcanic sand and rocky terrain, with occasional rest stops to catch your breath and admire the star-filled sky.</p>
+            <p>At the summit, enjoy a light breakfast (banana sandwich, boiled egg, and hot coffee/tea) while watching the sunrise over Lake Batur and the surrounding mountains. On clear days, you can see Mount Agung, Mount Rinjani (Lombok), and even the coastline.</p>
+            <p>The descent offers a different perspective of the volcanic landscape, with opportunities to explore steam vents and learn about the volcano's geology and cultural significance from your guide.</p>
+          </div>
+        </section>
+
+        <!-- Experience Details Section -->
+        <section id="section-details" style="margin-bottom: var(--space-8);">
+          <h2 style="font-size: var(--text-h3); color: var(--color-text-primary); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle);">Experience Details</h2>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-3);">
+            <li style="display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md);">
+              <span style="font-size: var(--icon-lg); flex-shrink: 0;">🌅</span>
+              <div>
+                <strong style="color: var(--color-text-primary);">Witness sunrise from an active volcano summit</strong>
+                <p style="color: var(--color-text-secondary); margin-top: var(--space-1);">360° panoramic views over Lake Batur, Mount Agung, and Lombok</p>
+              </div>
+            </li>
+            <li style="display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md);">
+              <span style="font-size: var(--icon-lg); flex-shrink: 0;">🍳</span>
+              <div>
+                <strong style="color: var(--color-text-primary);">Light breakfast at the summit</strong>
+                <p style="color: var(--color-text-secondary); margin-top: var(--space-1);">Banana sandwich, boiled egg, hot coffee or tea included</p>
+              </div>
+            </li>
+            <li style="display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md);">
+              <span style="font-size: var(--icon-lg); flex-shrink: 0;">👨‍🏫</span>
+              <div>
+                <strong style="color: var(--color-text-primary);">Professional local guide</strong>
+                <p style="color: var(--color-text-secondary); margin-top: var(--space-1);">Certified volcano guide with safety training and cultural knowledge</p>
+              </div>
+            </li>
+            <li style="display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md);">
+              <span style="font-size: var(--icon-lg); flex-shrink: 0;">🚗</span>
+              <div>
+                <strong style="color: var(--color-text-primary);">Hotel pickup & drop-off</strong>
+                <p style="color: var(--color-text-secondary); margin-top: var(--space-1);">Air-conditioned transport from Ubud, Seminyak, Canggu, Sanur areas</p>
+              </div>
+            </li>
+            <li style="display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md);">
+              <span style="font-size: var(--icon-lg); flex-shrink: 0;">🏔️</span>
+              <div>
+                <strong style="color: var(--color-text-primary);">Explore volcanic steam vents</strong>
+                <p style="color: var(--color-text-secondary); margin-top: var(--space-1);">See active fumaroles and learn about volcanic geology on descent</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- What's Included Section -->
+        <section id="section-included" style="margin-bottom: var(--space-8);">
+          <h2 style="font-size: var(--text-h3); color: var(--color-text-primary); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle);">What's Included</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+            <div>
+              <h3 style="font-size: var(--text-h4); color: var(--color-success); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Includes
+              </h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-2);">
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Professional English/Indonesian speaking guide</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Hotel pickup & drop-off (selected areas)</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Air-conditioned vehicle transport</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Light breakfast (sandwich, egg, coffee/tea)</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Walking stick & headlamp/flashlight</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Bottled water</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Government entrance fees</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Insurance coverage during tour</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-size: var(--text-h4); color: var(--color-error); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                Excludes
+              </h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-2);">
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Personal expenses (souvenirs, extra snacks)</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Guide & driver tips (optional, appreciated)</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Travel insurance (recommended)</li>
+                <li style="display: flex; gap: var(--space-2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Additional meals & drinks</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- What to Expect Section -->
+        <section id="section-expect" style="margin-bottom: var(--space-8);">
+          <h2 style="font-size: var(--text-h3); color: var(--color-text-primary); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle);">What to Expect</h2>
+          <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-brand-primary);">
+              <div style="font-weight: 600; color: var(--color-brand-primary); min-width: 80px; text-align: right;">03:30 AM</div>
+              <div>Hotel pickup in Ubud/Seminyak/Canggu/Sanur areas</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-border-subtle);">
+              <div style="font-weight: 600; color: var(--color-text-secondary); min-width: 80px; text-align: right;">04:30 AM</div>
+              <div>Arrive at Mount Batur base camp, safety briefing, gear check</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-border-subtle);">
+              <div style="font-weight: 600; color: var(--color-text-secondary); min-width: 80px; text-align: right;">04:45 AM</div>
+              <div>Begin ascent with guide — moderate pace, regular rest stops</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-brand-primary);">
+              <div style="font-weight: 600; color: var(--color-brand-primary); min-width: 80px; text-align: right;">06:00 AM</div>
+              <div>Reach summit (1,717m) — watch sunrise over Lake Batur & Mount Agung</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-brand-primary);">
+              <div style="font-weight: 600; color: var(--color-brand-primary); min-width: 80px; text-align: right;">06:30 AM</div>
+              <div>Light breakfast at summit with panoramic views</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-border-subtle);">
+              <div style="font-weight: 600; color: var(--color-text-secondary); min-width: 80px; text-align: right;">07:00 AM</div>
+              <div>Begin descent — explore steam vents, learn about volcanic geology</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-border-subtle);">
+              <div style="font-weight: 600; color: var(--color-text-secondary); min-width: 80px; text-align: right;">08:30 AM</div>
+              <div>Return to base camp, board vehicle for return journey</div>
+            </div>
+            <div style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--color-surface-secondary); border-radius: var(--radius-md); border-left: 3px solid var(--color-border-subtle);">
+              <div style="font-weight: 600; color: var(--color-text-secondary); min-width: 80px; text-align: right;">09:30 AM</div>
+              <div>Hotel drop-off</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="section-location" style="margin-bottom: var(--space-8);">
+          <h2 style="font-size: var(--text-h3); color: var(--color-text-primary); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle);">Location</h2>
+          <div style="background: var(--color-surface-secondary); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center;">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Mount Batur, Kintamani, Bali, Indonesia</p>
+            <div style="background: var(--color-surface-tertiary); border-radius: var(--radius-md); height: 200px; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary);">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <p style="font-size: var(--text-body-sm); color: var(--color-text-muted); margin-top: var(--space-3);">Map integration planned for Sprint 4</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar (Desktop) / Sticky CTA Bar (Mobile) -->
+      <aside class="sidebar" aria-label="Booking information and actions">
+        <!-- Key Facts -->
+        <div class="sidebar-section">
+          <h3 style="font-size: var(--text-h4); margin-bottom: var(--space-3);">Key Details</h3>
+          <dl class="key-facts" style="display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); font-size: var(--text-body-sm);">
+            <dt class="key-fact-label">Location</dt><dd class="key-fact-value">Ubud, Bali</dd>
+            <dt class="key-fact-label">Group Size</dt><dd class="key-fact-value">2-8 people</dd>
+            <dt class="key-fact-label">Difficulty</dt><dd class="key-fact-value">Moderate</dd>
+            <dt class="key-fact-label">Price</dt><dd class="key-fact-value" style="color: var(--color-brand-primary); font-weight: 500;">Contact for pricing</dd>
+            <dt class="key-fact-label">Duration</dt><dd class="key-fact-value">6 hours</dd>
+            <dt class="key-fact-label">Start Time</dt><dd class="key-fact-value">3:30 AM</dd>
+            <dt class="key-fact-label">Languages</dt><dd class="key-fact-value">English, Indonesian</dd>
+            <dt class="key-fact-label">Cancellation</dt><dd class="key-fact-value">Free 24h before</dd>
+          </dl>
+        </div>
+
+        <!-- Primary CTA: Contact for Inquiry -->
+        <div class="sidebar-section">
+          <a href="/contact?tours=sunrise-trek-mount-batur" class="btn btn-primary btn-full" style="font-size: var(--text-button); padding: var(--space-4) var(--space-6);">
+            Contact for Inquiry
+          </a>
+          <p class="text-caption text-muted" style="text-align: center; margin-top: var(--space-2);">We'll respond within 24 hours</p>
+        </div>
+
+        <!-- Disabled CTA: Book This Tour -->
+        <div class="sidebar-section">
+          <button class="btn btn-disabled btn-full" aria-disabled="true" tabindex="-1" title="Coming soon — booking engine launching soon">
+            Book This Tour (Coming soon)
+          </button>
+          <p class="text-caption text-muted" style="text-align: center; margin-top: var(--space-2);">Booking engine launching soon</p>
+        </div>
+
+        <!-- Share & Save Actions -->
+        <div class="sidebar-section share-actions">
+          <button class="btn btn-ghost btn-full share-btn" onclick="shareTour()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            Share
+          </button>
+          <button class="btn btn-ghost btn-full share-btn" aria-disabled="true" aria-label="Save - Coming soon" title="Coming soon — sign in to save">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            Save
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Sticky CTA Bar -->
+      <div class="sticky-cta-bar" aria-label="Booking actions">
+        <a href="/contact?tours=sunrise-trek-mount-batur" class="btn btn-primary btn-full" style="font-size: var(--text-button); padding: var(--space-4) var(--space-6);">
+          Contact for Inquiry
+        </a>
+        <button class="btn btn-disabled btn-full" aria-disabled="true" tabindex="-1" title="Coming soon — booking engine launching soon">
+          Book This Tour (Coming soon)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Related Tours -->
+    <section class="related-tours" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="text-h2">You Might Also Like</h2>
+        <div class="scroll-x" role="list">
+          <article class="card" role="listitem" style="width: 280px; flex-shrink: 0;">
+            <div class="card-image placeholder-img related-img-1" style="aspect-ratio: 16/9;" aria-hidden="true">[Tour Image]</div>
+            <div class="card-content">
+              <p class="card-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Kintamani</p>
+              <h3 class="card-title">Kintamani Volcano View Lunch</h3>
+              <div class="card-meta">
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2-12 people</span>
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Easy</span>
+              </div>
+              <a href="/tours/kintamani-volcano-view" class="btn btn-primary btn-full" style="margin-top: var(--space-3);">View Details</a>
+            </div>
+          </article>
+          <article class="card" role="listitem" style="width: 280px; flex-shrink: 0;">
+            <div class="card-image placeholder-img related-img-2" style="aspect-ratio: 16/9;" aria-hidden="true">[Tour Image]</div>
+            <div class="card-content">
+              <p class="card-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Sidemen</p>
+              <h3 class="card-title">Sidemen Valley Cultural Hike</h3>
+              <div class="card-meta">
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2-8 people</span>
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Moderate</span>
+              </div>
+              <a href="/tours/sidemen-valley-hike" class="btn btn-primary btn-full" style="margin-top: var(--space-3);">View Details</a>
+            </div>
+          </article>
+          <article class="card" role="listitem" style="width: 280px; flex-shrink: 0;">
+            <div class="card-image placeholder-img related-img-3" style="aspect-ratio: 16/9;" aria-hidden="true">[Tour Image]</div>
+            <div class="card-content">
+              <p class="card-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Tampaksiring</p>
+              <h3 class="card-title">Tirta Empul Purification</h3>
+              <div class="card-meta">
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2-8 people</span>
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Easy</span>
+              </div>
+              <a href="/tours/tirta-empul-purification" class="btn btn-primary btn-full" style="margin-top: var(--space-3);">View Details</a>
+            </div>
+          </article>
+          <article class="card" role="listitem" style="width: 280px; flex-shrink: 0;">
+            <div class="card-image placeholder-img related-img-4" style="aspect-ratio: 16/9;" aria-hidden="true">[Tour Image]</div>
+            <div class="card-content">
+              <p class="card-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Ubud</p>
+              <h3 class="card-title">Balinese Cooking Class</h3>
+              <div class="card-meta">
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4-10 people</span>
+                <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Easy</span>
+              </div>
+              <a href="/tours/balinese-cooking-class" class="btn btn-primary btn-full" style="margin-top: var(--space-3);">View Details</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Nav Bottom (Mobile) -->
+  <nav class="nav-bottom" aria-label="Bottom navigation">
+    <a href="/" class="nav-bottom-item">
+      <span class="nav-bottom-icon" aria-hidden="true">🏠</span>
+      <span class="nav-bottom-label">Discover</span>
+    </a>
+    <a href="/explore" class="nav-bottom-item">
+      <span class="nav-bottom-icon" aria-hidden="true">🔍</span>
+      <span class="nav-bottom-label">Explore</span>
+    </a>
+    <a href="/saved" class="nav-bottom-item" aria-disabled="true" aria-label="Saved - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">💔</span>
+      <span class="nav-bottom-label">Saved</span>
+    </a>
+    <a href="/trips" class="nav-bottom-item" aria-disabled="true" aria-label="Trips - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">🗺️</span>
+      <span class="nav-bottom-label">Trips</span>
+    </a>
+    <a href="/profile" class="nav-bottom-item" aria-disabled="true" aria-label="Profile - Coming soon">
+      <span class="nav-bottom-icon" aria-hidden="true">👤</span>
+      <span class="nav-bottom-label">Profile</span>
+    </a>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    // Gallery
+    const galleryImages = [
+      { class: 'gallery-img-1', alt: 'Volcano summit at sunrise with crater lake view' },
+      { class: 'gallery-img-2', alt: 'Trekking path through volcanic forest terrain' },
+      { class: 'gallery-img-3', alt: 'Group of hikers at crater rim watching sunrise' },
+      { class: 'gallery-img-4', alt: 'Light breakfast served at summit with panoramic view' },
+      { class: 'gallery-img-5', alt: 'Descent through volcanic landscape with steam vents' }
+    ];
+    let currentImage = 0;
+    const mainImage = document.querySelector('.gallery-main .gallery-image');
+    const counter = document.getElementById('gallery-counter');
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+
+    function setGalleryImage(index) {
+      currentImage = index;
+      mainImage.className = 'gallery-image placeholder-img ' + galleryImages[index].class;
+      mainImage.setAttribute('aria-label', galleryImages[index].alt);
+      mainImage.textContent = '[Main Image: ' + galleryImages[index].alt + ']';
+      counter.textContent = `${index + 1} / ${galleryImages.length}`;
+      thumbs.forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+        thumb.setAttribute('aria-selected', i === index);
+      });
+    }
+
+    function changeGalleryImage(direction) {
+      currentImage = (currentImage + direction + galleryImages.length) % galleryImages.length;
+      setGalleryImage(currentImage);
+    }
+
+    // Keyboard navigation for gallery
+    document.querySelector('.gallery-main').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') changeGalleryImage(-1);
+      else if (e.key === 'ArrowRight') changeGalleryImage(1);
+    });
+
+    // Search Pill Mobile Toggle
+    let searchPillOpen = false;
+    const sheet = document.getElementById('search-pill-sheet');
+    const backdrop = document.querySelector('.search-pill-backdrop');
+    const mobilePill = document.querySelector('.search-pill-mobile');
+    const segmentSelects = document.querySelectorAll('.select-segment');
+
+    function toggleSearchPill() {
+      searchPillOpen = !searchPillOpen;
+      sheet.hidden = !searchPillOpen;
+      backdrop.hidden = !searchPillOpen;
+      mobilePill.setAttribute('aria-expanded', searchPillOpen);
+      if (searchPillOpen) {
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => sheet.querySelector('select')?.focus(), 100);
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeSearchPill() {
+      searchPillOpen = false;
+      sheet.hidden = true;
+      backdrop.hidden = true;
+      mobilePill.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function handleSearchPillKeydown(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSearchPill(); }
+      else if (e.key === 'Escape') closeSearchPill();
+    }
+
+    function clearAllFilters() {
+      segmentSelects.forEach(select => select.value = '');
+      showToast('All filters cleared', 'info');
+    }
+
+    function submitSearch() {
+      const params = new URLSearchParams();
+      segmentSelects.forEach(select => { if (select.value) params.set(select.dataset.segment, select.value); });
+      closeSearchPill();
+      showToast(`Searching with ${params.toString() ? 'filters' : 'no filters'}`, 'info');
+    }
+
+    // Share
+    function shareTour() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Sunrise Trek Mount Batur — BaliGO Tours',
+          text: 'Experience a breathtaking sunrise from an active volcano summit in Bali!',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard', 'success');
+      }
+    }
+
+    // Toast
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      const icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+      toast.innerHTML = `<span class="toast-icon" aria-hidden="true">${icons[type]}</span><div class="toast-content">${message}</div><button class="toast-close" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), type === 'error' ? 8000 : 5000);
+    }
+
+    // Initialize
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && searchPillOpen) closeSearchPill(); });
+    backdrop.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+    // Mega Menu Data
+    const megaMenuData = {
+      places: [
+        { title: 'Nature & Landscapes', desc: 'Explore Bali\'s stunning natural beauty', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80', count: '42 tours' },
+        { title: 'Temples & Heritage', desc: 'Discover ancient temples and traditions', img: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=400&q=80', count: '19 tours' },
+        { title: 'Adventure & Water Sports', desc: 'Thrilling activities and water sports', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80', count: '22 tours' },
+        { title: 'Artisan Workshops', desc: 'Experience local craftsmanship', img: 'https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=400&q=80', count: '8 tours' }
+      ],
+      things: [
+        { title: 'Flavors of Bali', desc: 'Culinary tours and cooking classes', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80', count: '28 tours' },
+        { title: 'Wellness & Retreats', desc: 'Rejuvenate your body and mind', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80', count: '15 tours' },
+        { title: 'Artisan Workshops', desc: 'Learn traditional crafts', img: 'https://images.unsplash.com/photo-1515443961219-7423e4f339ef?w=400&q=80', count: '8 tours' },
+        { title: 'Guided Journeys', desc: 'Expert-led tours and experiences', img: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80', count: '35 tours' }
+      ],
+      trip: [
+        { title: 'Travel & Transport', desc: 'Easy transportation options', img: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&q=80', count: '12 tours' },
+        { title: 'Curated Stays', desc: 'Handpicked accommodations', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80', count: '11 tours' },
+        { title: 'Guided Journeys', desc: 'Complete tour packages', img: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80', count: '35 tours' },
+        { title: 'Editorial Inspiration', desc: 'Travel stories and guides', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80', count: '24 articles' }
+      ]
+    };
+
+    let currentMegaMenuGroup = 'places';
+    let megaMenuOpen = false;
+
+    function toggleMegaMenu(group) {
+      if (megaMenuOpen && currentMegaMenuGroup === group) {
+        closeMegaMenu();
+      } else {
+        openMegaMenu(group);
+      }
+    }
+
+    function openMegaMenu(group) {
+      currentMegaMenuGroup = group;
+      megaMenuOpen = true;
+      const menu = document.getElementById('mega-menu');
+      menu.hidden = false;
+      menu.classList.add('open');
+      
+      // Update trigger aria-expanded
+      document.querySelectorAll('.nav-link[aria-controls="mega-menu"]').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      const activeBtn = document.querySelector(`.nav-link[onclick*="${group}"]`);
+      if (activeBtn) activeBtn.setAttribute('aria-expanded', 'true');
+      
+      // Update active group
+      document.querySelectorAll('.mega-menu-group').forEach(g => g.classList.remove('active'));
+      document.querySelector(`.mega-menu-group[onclick*="${group}"]`).classList.add('active');
+      
+      // Render content
+      renderMegaMenuContent(group);
+    }
+
+    function closeMegaMenu() {
+      megaMenuOpen = false;
+      const menu = document.getElementById('mega-menu');
+      menu.hidden = true;
+      menu.classList.remove('open');
+      document.querySelectorAll('.nav-link[aria-controls="mega-menu"]').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function selectMegaMenuGroup(group) {
+      currentMegaMenuGroup = group;
+      document.querySelectorAll('.mega-menu-group').forEach(g => g.classList.remove('active'));
+      document.querySelector(`.mega-menu-group[onclick*="${group}"]`).classList.add('active');
+      renderMegaMenuContent(group);
+    }
+
+    function renderMegaMenuContent(group) {
+      const content = document.getElementById('mega-menu-content');
+      const items = megaMenuData[group];
+      content.innerHTML = items.map(item => `
+        <a href="/explore" class="mega-menu-card" role="menuitem">
+          <div class="mega-menu-card-image">
+            <img src="${item.img}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+          </div>
+          <div class="mega-menu-card-title">${item.title}</div>
+          <div class="mega-menu-card-meta">${item.desc} • ${item.count}</div>
+        </a>
+      `).join('');
+    }
+
+    // Close mega menu on click outside
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('mega-menu');
+      const navTop = document.querySelector('.nav-top');
+      if (megaMenuOpen && !menu.contains(e.target) && !navTop.contains(e.target)) {
+        closeMegaMenu();
+      }
+    });
+
+    // Close mega menu on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && megaMenuOpen) {
+        closeMegaMenu();
+      }
+    });
+
+    // Initialize mega menu
+    renderMegaMenuContent('places');
+
+    // Anchor Navigation
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(`section-${sectionId}`);
+      if (section) {
+        // Update active tab
+        document.querySelectorAll('.anchor-nav-tab').forEach(tab => tab.setAttribute('aria-selected', 'false'));
+        event.currentTarget.setAttribute('aria-selected', 'true');
+        
+        // Scroll to section with offset for sticky elements
+        const offset = 120; // nav + breadcrumb + anchor nav
+        const top = section.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    // Theme Toggle (Bali-time auto-switch + manual override)
+    const THEME_KEY = 'baligo-theme-preference';
+
+    function getBaliTime() {
+      const now = new Date();
+      const baliTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Makassar' }));
+      return baliTime.getHours();
+    }
+
+    function getAutoTheme() {
+      const hour = getBaliTime();
+      // Light: 06:00-17:59, Dark: 18:00-05:59
+      return (hour >= 6 && hour < 18) ? 'light' : 'dark';
+    }
+
+    function getThemePreference() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+      return getAutoTheme();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'dark') {
+        icon.textContent = '☀';
+        toggle.setAttribute('aria-label', 'Switch to Light Mode');
+        toggle.setAttribute('aria-pressed', 'true');
+      } else {
+        icon.textContent = '☾';
+        toggle.setAttribute('aria-label', 'Switch to Dark Mode');
+        toggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function toggleTheme() {
+      const current = getThemePreference();
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    // Initialize theme
+    applyTheme(getThemePreference());
+
+    // Auto-switch check every minute
+    setInterval(() => {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (!saved || saved === 'auto') {
+        applyTheme(getAutoTheme());
+      }
+    }, 60000);
+  </script>
+</body>
+</html>
