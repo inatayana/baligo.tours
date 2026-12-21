@@ -359,7 +359,7 @@ This standard is complete when:
 - [ ] `docs/TITLE_ENGINEERING_STANDARD.md` created and reviewed
 - [ ] All related documentation consistency-checked and updated
 - [ ] Owner reviews and signs off on the standard (or documents pending items)
-- [ ] No baseline lock or Sprint 2 authorization performed without explicit PO approval
+- [x] Documentation Baseline: LOCKED (Owner authorized 2026-12-20) — no baseline lock or Sprint 2 authorization performed without explicit PO approval
 - [ ] All agent role definitions documented and traceable
 - [ ] Title formula, scoring model, and category patterns established
 - [ ] QA and audit trail requirements documented
@@ -383,7 +383,7 @@ This standard is complete when:
 | VISUAL_DIRECTION nature reference | ✅ RESOLVED — documentation complete | Nature row removed from color/accent table |
 | TITLE_ENGINEERING_STANDARD PO sign-off | PENDING | Product Owner approval of standard |
 
-**No baseline lock** is performed. **Sprint 2** is not authorized. **Production coding/deployment** is not started. This is a documentation and architecture task only, within Sprint 0 (Documentation-Only BUILD phase).
+**Documentation Baseline: LOCKED** (per DECISION_LOG.md Section 6, 2026-12-20). **Sprint 2** is not authorized. **Production coding/deployment** is not started. This remains a documentation and architecture task only, within Sprint 0 (Documentation-Only BUILD phase).
 
 ---
 
@@ -426,4 +426,4 @@ Every title change must maintain traceability to:
 
 *Document Status: Draft for Product Owner review. All specifications align with AD-1..AD-12, D16..D19, and D17 BaliGO Curated Standard. Pending items marked per above table. Governance: Any conflict with approved Product Owner decisions must be escalated. Agents must consult PRD.md and PPS.md before proposing or implementing product features.*
 
-*Sprint Phase: Sprint 0 — Documentation-Only BUILD. No production coding, baseline lock, or Sprint 2 authorization without explicit Owner approval.*
+*Sprint Phase: Sprint 0 — Documentation-Only BUILD. Documentation Baseline: LOCKED. No production coding, Sprint 2 execution, or deployment without explicit Owner approval.*

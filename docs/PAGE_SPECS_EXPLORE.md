@@ -270,7 +270,7 @@
 |---------|---------|--------|
 | WHERE | All locations + `[PLACEHOLDER: location list]` | `content/locations.json` — **PO to provide** |
 | WHEN | "Any date", "This weekend", "Next week", "Next month", "Custom range" | Hardcoded presets + date picker |
-| WHAT | 9 BaliGO categories (AD-10) | `content/categories.json` — **PO to provide** |
+| WHAT | 8 BaliGO categories (AD-10) | `content/categories.json` — **PO to provide** |
 | WHO | "Any group size", "Solo", "Couple", "Family (3-4)", "Group (5-8)", "Large group (9+)" | Hardcoded |
 
 ---

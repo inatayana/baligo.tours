@@ -132,7 +132,7 @@ This Design Handoff Package contains **10 specification documents** providing co
 | **Tourism License** | License number for footer | `DESIGN_TOKENS.md`, `PAGE_SPECS_CONTACT.md` | **PENDING — PO to provide** |
 | **Social Handles** | Instagram, Facebook, etc. | `DESIGN_TOKENS.md`, `PAGE_SPECS_HOMEPAGE.md`, `PAGE_SPECS_CONTACT.md` | **PENDING — PO to provide** |
 | **Location List** | WHERE segment options | `COMPONENT_SPECS.md`, `PAGE_SPECS_EXPLORE.md` | **PENDING — PO to provide** |
-| **Category Data** | 9 BaliGO categories with slugs, descriptions | `COMPONENT_SPECS.md`, `PAGE_SPECS_HOMEPAGE.md`, `PAGE_SPECS_EXPLORE.md` | **PENDING — PO to provide** |
+| **Category Data** | 8 BaliGO categories with slugs, descriptions | `COMPONENT_SPECS.md`, `PAGE_SPECS_HOMEPAGE.md`, `PAGE_SPECS_EXPLORE.md` | **PENDING — PO to provide** |
 | **Tour Data** | Verified tour content (all fields) | `PAGE_SPECS_EXPLORE.md`, `PAGE_SPECS_PRODUCT_DETAIL.md` | **PENDING — PO to provide** |
 | **Partner Email** | For FAQ partner question | `PAGE_SPECS_CONTACT.md` | **PENDING — PO to provide** |
 | **Office Hours** | Verified business hours | `PAGE_SPECS_CONTACT.md` | **PENDING — PO to provide** |

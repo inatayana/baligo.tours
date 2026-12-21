@@ -1,6 +1,6 @@
 # BALIGO.tours — Baseline Lock & Sprint 2 Owner Approval Package
 
-*(Plan Mode / Documentation & Engineering Readiness — no baseline lock performed, no Git init, no production coding, no deployment)*
+*(Plan Mode / Documentation & Engineering Readiness — documentation baseline **LOCKED** by Owner directive (2026-12-20); no Git init, no production coding, no deployment)*
 
 ---
 
@@ -197,4 +197,4 @@ Establish Git baseline, Astro project scaffold, and technical foundation ready f
 - `COMPONENT_SPECS.md` — L546 corrected to 8 categories (AD-10).
 - `SPRINT_PLAN.md` — L56 category count wording corrected to "eight strategic categories (AD-10)" from "nine".
 
-**Stop condition reached.** Package submitted for Owner approval. Await explicit Owner authorization for Baseline Lock → Sprint 2 Authorization. No baseline lock, Git init, Sprint 2 start, production coding, dependency installation, or deployment initiated.
+**Stop condition reached.** Package submitted for Owner approval. The documentation baseline lock is recorded in `docs/DECISION_LOG.md` Section 6 (Owner authorized 2026-12-20). Sprint 2 execution pending M12 resolution and Owner authorization. Git init, production coding, dependency installation, or deployment pending explicit Owner authorization.

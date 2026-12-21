@@ -543,7 +543,7 @@
 |----------|---------------|
 | **Layout** | Category grid with icons + labels + tour counts |
 | **Default** | `var(--what-default-label)` ("All Experiences") |
-| **Categories** | 9 BaliGO categories (AD-10): Nature, Culinary, Retreats, Mobility, **Experiences**, **Workshops & Classes**, Activities, Hospitality, Tours |
+| **Categories** | 8 BaliGO categories (AD-10): Tours & Sightseeing, Culture & Local Experiences, Activities & Adventures, Food & Culinary Experiences, Workshops & Classes, Retreats & Wellness, Transfers & Private Transport, In-Villa & Hotel Services |
 | **Multi-Select** | `var(--what-multi-select)` (true) — checkboxes, max `var(--what-max-selections)` (3) |
 | **Selection** | Toggle categories. "Apply" button confirms, closes panel |
 | **Clear** | "Clear all" when any selected |

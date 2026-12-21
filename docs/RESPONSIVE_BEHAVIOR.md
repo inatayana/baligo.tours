@@ -148,7 +148,7 @@
 |---------|-----------------|---------------------|-------------------|
 | **Search Pill** | In HeaderMobile (sticky `top: 0`) | Sticky `top: 56px` | Sticky `top: 64px` |
 | **Category Filters** | Sticky bar below Search Pill (`top: 48px`), horizontal scroll | Sticky bar below Search Pill (`top: 104px`), horizontal scroll | Sticky bar below Search Pill (`top: 112px`), horizontal scroll |
-| **Filter Chips** | 9 BaliGO categories, scrollable, 44px touch targets | Same, larger touch targets | Same, hover states |
+| **Filter Chips** | 8 BaliGO categories, scrollable, 44px touch targets | Same, larger touch targets | Same, hover states |
 | **Active Indicators** | Highlighted chips + Search Pill segment values | Highlighted chips + Search Pill segment values | Highlighted chips + Search Pill segment values |
 | **Clear All** | Button at end of filter bar | Button at end of filter bar | Button at end of filter bar |
 | **Viewport Protection** | Combined height ≤ 96px (48 + 48) | Combined height ≤ 120px (56 + 64) | Combined height ≤ 112px (64 + 48) |
