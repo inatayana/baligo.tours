@@ -2,6 +2,12 @@
 
 **Purpose:** Assess MCP (Model‑Context‑Protocol) capabilities that are available locally versus those that would require an external server.
 
+### Feasibility Rating Definitions
+- **Technical Feasibility:** The capability can be realized using existing OpenCode tools with thin wrapper scripts; may still require implementation and testing.
+- **Implemented:** The capability is already coded and operational in the current audit environment.
+- **Security‑Validated:** The capability has been reviewed against the security boundary (no sandbox, procedural allowlists only) and no violations found.
+- **Operationally Tested:** The capability has been exercised end‑to‑end (e.g., via a test task) and verified.
+
 ## 1. Official GitHub Model Context Protocol (MCP) Server
 | Capability | Current Status | Evidence |
 |------------|----------------|----------|

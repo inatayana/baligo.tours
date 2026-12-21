@@ -12,6 +12,19 @@
 | Timeout (30 s) | **Not implemented** – default command timeout unknown. | Must be coded in wrapper scripts. |
 | Cancellation (bounded) | **Supported** – `tools.opencode.session.interrupt({sessionID})`. | Available but must be invoked correctly. |
 
+### 1.5 JWT Authentication Details (Planned – Not Implemented)
+
+| Item | Detail | Status / Assumption |
+|------|--------|---------------------|
+| **JWT issuer** | Planned Bridge auth service (separate from OpenCode). OpenCode itself does not issue JWTs for AI‑EOS tools today. | Unsupported assumption until Bridge auth service is built. |
+| **Authentication flow** | ChatGPT obtains short‑lived JWT from its own auth service; Bridge validates JWT signature against OpenCode session public key; Bridge checks requested scopes ⊆ JWT `scope` array. | Planned; not coded. |
+| **Token expiry** | Planned default 15 min; refresh via refresh token flow. | Not implemented. |
+| **Scope validation** | Bridge enforces that each requested scope is a subset of the JWT `scope` array (e.g., `ai_eos.status`, `ai_eos.create_task`). | Not implemented. |
+| **Revocation** | Planned in‑memory revocation list on Bridge; requests with revoked tokens rejected. | Not implemented. |
+| **Credential handling** | No credentials stored by Bridge; tokens not written to logs; secrets redacted in audit log. | Not implemented. |
+
+**Unsupported assumption marked:** Direct JWT issuance by OpenCode session is not available today; the Bridge would need its own auth service to issue/validate JWTs. This is flagged as a pending Owner decision.
+
 ## 2. Repository & Filesystem Allowlists
 
 | Requirement | Current State | Evidence / Gap |
@@ -38,6 +51,19 @@
 | Dispatching an authorized task | Owner approval of gate pass (self‑verify + QA) | Integration merge blocked if `owner_approved=false`. |
 | Integrating into develop/main | Owner approval after self‑verify, independent QA, and verification gates | Gate script checks `state.json.owner_approved === true`. |
 | Production deployment | Separate decision (explicitly NOT authorized by this plan) | Deployment blocked until Owner explicitly authorizes. |
+
+### 4.1 Owner Approval Record Design
+
+An auditable Owner approval record binds each protected operation to:
+- **Task ID** – unique identifier (`S3-TASK-001`, etc.).
+- **Scope** – description of work and risk classification.
+- **Target Commit SHA** – commit SHA at which integration is merged (e.g., `30dec38…`).
+- **Verification Results** – build, `tsc --noEmit`, `eslint src`, self‑verify status, QA PASS/FAIL evidence.
+- **Approver** – name and role of the approving owner.
+- **Timestamp** – ISO‑8601 date/time of approval.
+- **Protected Operation Flag** – boolean; `true` for creating, dispatching, or integrating into develop/main; `false` otherwise.
+
+The record must be written via the `ai_eos_approve_gate` endpoint and checked in state files (`state.json.owner_approved === true`) before any merge to main/develop.
 
 ## 5. Secret Handling
 

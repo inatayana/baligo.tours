@@ -72,3 +72,25 @@
 - The Bridge must never expose unrestricted shell execution.
 - Worktrees are not a security sandbox; procedural enforcement (allowed/prohibited files) is mandatory.
 - All operations must go through validated JSON‑RPC tool calls; no arbitrary command execution from an external model.
+
+## Execution Semantics (Separate Request vs Task Timeouts)
+
+| Semantic | Definition | Evidence / Requirement |
+|----------|------------|------------------------|
+| **Request timeout** | Maximum time the Bridge waits for a response to a client request (e.g., `ai_eos_status`). | 30 s (configurable). |
+| **Task execution timeout** | Maximum time for a dispatched task (e.g., `ai_eos_create_task`, agent run) to complete before failure. | 30 s per phase; overall task timeout configurable (e.g., 5 min). |
+| **Cancellation** | Explicit termination of a running task via `tools.opencode.session.interrupt` or Bridge cancel API. | Must preserve task state and worktree changes; no data loss beyond checkpoint. |
+| **Heartbeat** | Periodic keep‑alive from the Bridge to the client (e.g., every 10 s) to detect connectivity; used to abort requests exceeding the request timeout. | Recommended. |
+| **Retry** | Bounded retries for transient failures (e.g., network jitter). | Maximum retry count configurable (e.g., 2); retries for read‑only queries only. |
+| **Recovery** | After a crash or worktree loss, the Bridge reloads the latest state from `.ai-eos/state/tasks/<id>.json`, recreates the worktree from the recorded branch, and resumes from the last checkpoint. | Documented in Phase 1D. |
+
+## Security Boundary of OpenCode Agents, Subprocesses, Git Worktrees, and the Bridge
+
+- **OpenCode agents** run inside disposable worktrees but share OS user permissions; they are **not** OS‑level sandboxed.
+- **Subprocesses** (build, tsc, eslint) run with the OS user permissions of the agent; path allowlists (`allowed_files`/`prohibited_files`) are enforced only procedurally (pre‑commit/dispatch checks).
+- **Git worktrees** isolate Git operations (branch, commits) but do not restrict file system access outside the worktree.
+- **The Bridge** is the only component that must enforce:
+  - Path canonicalisation and `..` rejection.
+  - Allowed/prohibited file checks before any dispatch.
+  - Audit logging.
+  - Least‑privilege scope validation for JWT tokens.

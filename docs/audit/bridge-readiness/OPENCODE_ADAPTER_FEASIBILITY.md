@@ -2,6 +2,12 @@
 
 **Purpose:** Assess whether the required OpenCode Adapter can be implemented by wrapping existing OpenCode tools.
 
+### Feasibility Rating Definitions
+- **Technical Feasibility:** Capability can be realized using existing OpenCode tools with thin wrapper scripts; may still require implementation and testing.
+- **Implemented:** Capability is already coded and operational in the current audit environment.
+- **Security‑Validated:** Capability has been reviewed against the security boundary (worktrees are not OS‑level sandboxes) and no violations found.
+- **Operationally Tested:** Capability has been exercised end‑to‑end (e.g., via a test task).
+
 ## 1. Existing OpenCode Toolset (Verified)
 
 | Tool | Signature | Capability Relevant to Adapter |
@@ -17,6 +23,17 @@
 | `models({query, provider})` | Returns matching models. | Identify agents/model IDs. |
 | `list_mcp_resources({})` | Lists MCP resources. | Currently empty. |
 | `list_mcp_events({server})` | Lists MCP server events. | Not currently used. |
+
+## 3. Feasibility Score
+
+| Criterion | Score | Notes |
+|-----------|-------|-------|
+| Technical feasibility | HIGH | Uses existing tools; thin wrappers suffice. |
+| Operational risk | MEDIUM | Requires careful path validation and timeout handling. |
+| Security risk | MEDIUM | Worktrees are not sandboxes; procedural enforcement required. |
+| Owner approval required | YES | Phase 1A must be approved before implementation. |
+
+---
 
 ## 2. Adapter Requirements Mapping
 

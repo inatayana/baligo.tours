@@ -2,7 +2,10 @@
 
 **Repository:** D:\_Project\baligo.tours  
 **Branch:** audit/full-repository-governance-2026-12-21  
-**Git HEAD:** 7c0fd541347dd147649af07ca5105b7f746ff99c  
+**Git HEAD:** 30dec380590a05e64f1e425cdd6cd022c6de717b  
+**Audit Commit (pre‑bridge‑readiness correction):** 0d3c5fe7bc30a07391cf4d3046129289625e9b3f  
+**Inspection Timestamp:** 2026-12-21 (UTC)  
+**Inventory Scope:** Post‑audit (reflects all files under `docs/audit/`, including the bridge‑readiness deliverables).  
 
 ## 1. OpenCode Environment
 
@@ -14,7 +17,7 @@
 | **API / SDK** | RESTful HTTP at `http://127.0.0.1:28894/api` (authenticated). Tools exposed via `tools.opencode.<name>` functions (see below). No public SDK package. |
 | **Existing MCP server configurations** | None. `opencode mcp list` returns *No MCP servers configured*. `tools.opencode.list_mcp_resources({})` returns empty array. |
 | **Agents / commands / skills** | Available via `tools.opencode.session.*` (create, move, interrupt, prompt, rename). Skills/plugins listed in `tools.opencode.models` (search across all providers). Automation workflows exist through `.github/workflows/ci.yml` and CI triggers. |
-| **Git version / repository status** | `git rev-parse HEAD` → `7c0fd541347dd147649af07ca5105b7f746ff99c`. Branch `main`; remote `origin https://github.com/inatayana/baligo.tours.git`. Working tree clean except untracked docx blueprint. |
+| **Git version / repository status** | Current branch: `audit/full-repository-governance-2026-12-21`; `git rev-parse HEAD` → `30dec380590a05e64f1e425cdd6cd022c6de717b`. Remote: `https://github.com/inatayana/baligo.tours.git`. Working tree clean except untracked docx blueprint. |
 | **Worktree support** | Yes. `tools.opencode.worktree_create({name})`, `worktree_list()`, `worktree_remove({directory, force})`. Branches added via `git worktree add <path> <branch>`. Isolation is Git‑level only; OS permissions shared. |
 | **AI‑EOS orchestration components** | None found. Search for `ai_eos` returned zero matches. No existing task registry, state files, or AI‑EOS tool wrappers. |
 | **Models available** | Many (e.g., `openrouter/openai/gpt-4o`, `openrouter/openai/gpt-6.1-sol`, `openrouter/openrouter/free`, `nvidia/nemotron-3-nano-omni...`). Free chat model `openrouter/free` is listed. Use `tools.opencode.models({query:"openrouter/free", provider:"openrouter"})` to retrieve details. |
@@ -94,12 +97,20 @@ ChatGPT (external, e.g., browser tab)
 +----------+-----------------------------+
 ```
 
-### 3.2 ChatGPT Connectivity
-- **Can ChatGPT reach the proposed Bridge from its actual execution environment?**
-  - ChatGPT runs in browsers/web apps; it does **not** have direct outbound HTTPS to `127.0.0.1:28894` unless a tunnel or proxy is established.  
-  - To enable connectivity, deploy the Bridge on the same host or via a trusted internal network, exposing only `127.0.0.1`.  
-  - Least‑privilege: JWT issued by OpenCode session; scope restricts to `ai_eos.*` tools.  
-  - **Conclusion:** Direct connection from ChatGPT to the local bridge is **not currently feasible** without additional network configuration. Recommend establishing a controlled internal network or a dedicated VPN tunnel.
+### 3.2 ChatGPT Connectivity Model
+- **Assumption:** ChatGPT operates as an external orchestrator (browser‑based or API client) and does **not** have direct localhost/stdin access from its runtime environment.
+- **Connectivity Requirement:** Any Bridge must be reachable via a configured transport (e.g., internal network tunnel, VPN, or a dedicated gateway). The Bridge cannot rely on browser‑based ChatGPT reaching `127.0.0.1` directly.
+- **JWT Auth Flow (planned):**
+  1. ChatGPT obtains a short‑lived JWT from its own auth service (not from OpenCode).
+  2. JWT includes `scope: ["ai_eos.status", "ai_eos.create_task", ...]` and `exp` (expiry, e.g., 15 min).
+  3. Bridge validates JWT signature against the OpenCode session public key.
+  2. Bridge checks that requested scopes are a subset of the JWT's `scope` array.
+  3. On revocation, the Bridge maintains a revocation list (in‑memory or Redis) and rejects requests with revoked tokens.
+- **Unsupported assumptions marked:** 
+  - Direct localhost connection from ChatGPT is **not supported** without a tunnel/proxy.
+  - Token issuance by OpenCode is **not implemented** – the Bridge would need its own auth service.
+- **Conclusion:** A controlled transport (internal network, VPN, or gateway) is required for ChatGPT‑to‑Bridge communication.
+
 
 ### 3.3 GitHub ↔ Local Repository ↔ OpenCode Linkage
 - **GitHub** holds the project repo (`baligo.tours`), branches, commits, and PRs.  
