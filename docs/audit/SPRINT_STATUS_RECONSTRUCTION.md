@@ -9,7 +9,7 @@
 | Sprint | Planned Scope | Status |
 |--------|---------------|--------|
 | Sprint 0 | Documentation, architecture, planning | COMPLETED — OWNER ACCEPTED |
-| Sprint 1 | Product & Design Readiness | NOT STARTED — PENDING OWNER SIGN‑OFF |
+| Sprint 1 | Product & Design Readiness | NOT STARTED — PENDING OWNER SIGN‑OFF (see AR‑01; `SPRINT_1_EXECUTION_SUMMARY.md` claims COMPLETED but no Owner verification) |
 | Sprint 2 | Engineering Foundation | COMPLETED — OWNER ACCEPTED |
 | Sprint 3 | Core UI & Navigation | NOT STARTED — PENDING OWNER APPROVAL |
 | Sprint 4 | Product Catalogue, Search & PWA | NOT STARTED |

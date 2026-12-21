@@ -15,7 +15,7 @@ The repository is a **static‑first, islands‑architecture** project (Astro 
 - **AI‑EOS governance** is documented only; no task registry, state, verification, or QA mechanisms exist.
 - **Local Bridge / MCP Server** is not ready; no MCP server is configured.
 
-**Overall maturity:** MEDIUM. The project is well‑documented but lacks the orchestration foundation required for Sprint 1‑6 work.
+**Overall maturity:** MEDIUM — this reflects *overall repository health* (well‑documented baseline, conflicts resolved, partial sprint status). For *AI‑EOS multi‑agent governance*, maturity is **LOW** because no task schema, persistent state, verification/QA gates, audit log, or Owner‑approval mechanism exist. Both ratings are intentional and distinct.
 
 ## 2. Authoritative Baseline
 
