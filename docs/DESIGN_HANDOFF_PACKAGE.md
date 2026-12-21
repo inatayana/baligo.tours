@@ -87,7 +87,7 @@ This Design Handoff Package contains **10 specification documents** providing co
 | **AD-7** | Hosting: Cloudflare Pages | Performance budgets |
 | **AD-8** | Architecture: Static-first, islands | Component specs |
 | **AD-9** | MVP Exclusions: No Supabase/Auth/Midtrans/Booking | Contact for pricing, disabled booking CTA, demo form |
-| **AD-10** | 9 BaliGO Categories | Discovery, Search Pill WHAT, TourCard mapping |
+| **AD-10** | 8 BaliGO Categories | Discovery, Search Pill WHAT, TourCard mapping |
 | **AD-11** | PWA Approved | Service worker notes in tokens |
 | **AD-12** | Mobile-first UX: Search Pill, Bottom Nav, 44px touch, safe areas | All specs |
 | **D5** | System Fonts | Typography tokens |

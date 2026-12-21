@@ -245,7 +245,7 @@
 | **Segment Panels** | Desktop/Tablet: Dropdown anchored to segment. Mobile: Full-width bottom sheet. |
 | **WHERE Panel** | Search input + Popular destinations (6) + All locations list. Single select. |
 | **WHEN Panel** | Calendar + Quick selects (Today, Tomorrow, This Weekend, Next Week). Date/range. |
-| **WHAT Panel** | 9 BaliGO category grid with checkboxes. Multi-select (max 3). "All Experiences" default. |
+| **WHAT Panel** | 8 BaliGO category grid with checkboxes. Multi-select (max 3). "All Experiences" default. |
 | **WHO Panel** | Adults/Children counters with +/- buttons. Limits: Adults 1-10, Children 0-8. Quick presets. |
 | **Search Action** | Navigate to `/explore` with query params: `?where=&when=&what=&who=` |
 | **Analytics** | Track: `search_pill_segment_opened`, `search_pill_segment_changed`, `search_submitted` |
