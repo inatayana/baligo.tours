@@ -21,7 +21,7 @@
 - **Unresolved:** No capability yet operationally tested.
 
 ## AR‑05: Git snapshot metadata correction
-- **Evidence:** `ENVIRONMENT_INVENTORY.md` now reports `Git HEAD: 30dec380590a05e64f1e425cdd6cd022c6de717b`, `Audit Commit (pre‑bridge‑readiness correction): 0d3c5fe7bc30a07391cf4d3046129289625e9b3f`, `Inspection Timestamp: 2026‑12‑21 (UTC)`, `Inventory Scope: Post‑audit`.
+- **Evidence:** `ENVIRONMENT_INVENTORY.md` now reports `Git HEAD (post‑correction): fbdc4c92dc204f632ece9fbb734e3a549195b1a2`, `Pre‑correction Audit Commit: 30dec380590a05e64f1e425cdd6cd022c6de717b`, `Pre‑bridge‑readiness Correction Commit: 0d3c5fe7bc30a07391cf4d3046129289625e9b3f`, `Inspection Timestamp: 2026‑12‑21 (UTC)`, `Inventory Scope: Post‑correction`.
 - **Correction:** Metadata now accurate; branch `audit/full-repository-governance-2026‑12‑21` and full HEAD SHA recorded.
 - **Unresolved:** None; metadata fixed.
 
