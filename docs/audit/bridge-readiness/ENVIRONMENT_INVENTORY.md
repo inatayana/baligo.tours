@@ -2,7 +2,7 @@
 
 **Repository:** D:\_Project\baligo.tours  
 **Branch:** audit/full-repository-governance-2026-12-21  
-**Git HEAD (post‑correction):** fbdc4c92dc204f632ece9fbb734e3a549195b1a2  
+**Git HEAD (post‑correction):** f72d65ccf017396e218507c140e552adeea2c21e  
 **Pre‑correction Audit Commit:** 30dec380590a05e64f1e425cdd6cd022c6de717b  
 **Pre‑bridge‑readiness Correction Commit:** 0d3c5fe7bc30a07391cf4d3046129289625e9b3f  
 **Inspection Timestamp:** 2026-12-21 (UTC)  
@@ -18,7 +18,7 @@
 | **API / SDK** | RESTful HTTP at `http://127.0.0.1:28894/api` (authenticated). Tools exposed via `tools.opencode.<name>` functions (see below). No public SDK package. |
 | **Existing MCP server configurations** | None. `opencode mcp list` returns *No MCP servers configured*. `tools.opencode.list_mcp_resources({})` returns empty array. |
 | **Agents / commands / skills** | Available via `tools.opencode.session.*` (create, move, interrupt, prompt, rename). Skills/plugins listed in `tools.opencode.models` (search across all providers). Automation workflows exist through `.github/workflows/ci.yml` and CI triggers. |
-| **Git version / repository status** | Current branch: `audit/full-repository-governance-2026-12-21`; `git rev-parse HEAD` → `30dec380590a05e64f1e425cdd6cd022c6de717b`. Remote: `https://github.com/inatayana/baligo.tours.git`. Working tree clean except untracked docx blueprint. |
+| **Git version / repository status** | Current branch: `audit/full-repository-governance-2026-12-21`; `git rev-parse HEAD` → `f72d65ccf017396e218507c140e552adeea2c21e`. Remote: `https://github.com/inatayana/baligo.tours.git`. Working tree clean except untracked docx blueprint. |
 | **Worktree support** | Yes. `tools.opencode.worktree_create({name})`, `worktree_list()`, `worktree_remove({directory, force})`. Branches added via `git worktree add <path> <branch>`. Isolation is Git‑level only; OS permissions shared. |
 | **AI‑EOS orchestration components** | None found. Search for `ai_eos` returned zero matches. No existing task registry, state files, or AI‑EOS tool wrappers. |
 | **Models available** | Many (e.g., `openrouter/openai/gpt-4o`, `openrouter/openai/gpt-6.1-sol`, `openrouter/openrouter/free`, `nvidia/nemotron-3-nano-omni...`). Free chat model `openrouter/free` is listed. Use `tools.opencode.models({query:"openrouter/free", provider:"openrouter"})` to retrieve details. |
