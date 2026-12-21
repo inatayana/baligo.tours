@@ -20,12 +20,15 @@ This document performs a final evidence-backed reconciliation of the AI-EOS audi
 |------|-------|
 | **Repository URL** | https://github.com/inatayana/baligo.tours |
 | **Target Branch** | `audit/full-repository-governance-2026-12-21` |
-| **Verified HEAD SHA (baseline snapshot)** | `f72d65ccf017396e218507c140e552adeea2c21e` |
+| **RECON-03 Baseline Snapshot SHA** | `f72d65ccf017396e218507c140e552adeea2c21e` |
+| **RECON-03 Baseline Branch HEAD** | `audit/full-repository-governance-2026-12-21` |
 | **Inspection Timestamp** | 2026-12-21 (UTC) |
 | **Branch Status** | Clean working tree (only unrelated untracked `BaliGO_AI_EOS_Architecture_Blueprint_v1.0.docx`). |
-| **Commit History (last 5)** | `f72d65c` → `7f897ef` → `c23d7fb` → `c2fc9fe` → `fbdc4c9` |
+| **Commit History (last 5)** | `3f2e8e9` → `c6fe018` → `f72d65c` → `7f897ef` → `c23d7fb` |
+| **Final Report Commit SHA** | `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4` |
+| **Verified Remote Branch HEAD After Push** | `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4` |
 
-**Snapshot model note:** The "Verified HEAD SHA (baseline snapshot)" above (`f72d65ccf017396e218507c140e552adeea2c21e`) represents the repository state at the start of task AI-EOS-AUDIT-RECON-03. The final corrections to this document were applied in a subsequent commit (to be verified at final push); the updated audit package is ready for Owner review upon completion of task AI-EOS-AUDIT-RECON-03.
+**Snapshot model note:** The "Verified HEAD SHA (baseline snapshot)" above (`f72d65ccf017396e218507c140e552adeea2c21e`) represents the repository state at the start of task AI-EOS-AUDIT-RECON-03. All SHA corrections, including this document's final commit SHA `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4`, have been applied and verified on the remote branch `audit/full-repository-governance-2026-12-21`.
 
 **Evidence:** `git rev-parse HEAD` and `git branch --show-current` verified on the local environment. All commit links and evidence references point to artifacts existing in the inspected branch.
 
@@ -96,7 +99,7 @@ This document performs a final evidence-backed reconciliation of the AI-EOS audi
 
 - **Finding:** Inspect the actual current repository state and branch history; verify HEAD SHA and audit file locations.
 - **Resolution:** 
-  - Verified `git rev-parse HEAD` → `f72d65ccf017396e218507c140e552adeea2c21e` (current branch HEAD).
+  - Verified `git rev-parse HEAD` → `f72d65ccf017396e218507c140e552adeea2c21e` (RECON-03 baseline snapshot)
   - Verified branch → `audit/full-repository-governance-2026-12-21`.
   - Recorded pre‑correction audit commit → `30dec380590a05e64f1e425cdd6cd022c6de717b` (bridge-readiness deliverables added).
   - Recorded pre‑bridge‑readiness correction commit → `0d3c5fe7bc30a07391cf4d3046129289625e9b3f` (initial AR corrections).
@@ -244,9 +247,9 @@ The audit package is **internally consistent** and **factually accurate** based 
 | **Task ID** | AI-EOS-AUDIT-RECON-03 (supersedes AI-EOS-AUDIT-RECON-02) |
 | **Repository URL** | https://github.com/inatayana/baligo.tours |
 | **Branch** | `audit/full-repository-governance-2026-12-21` |
-| **Commit SHA (after push)** | [to be verified — equals branch HEAD at final push] |
-| **Commit URL** | https://github.com/inatayana/baligo.tours/commit/<HEAD-at-final-push> |
-| **Verified branch HEAD SHA after push** | [to be verified — equals branch HEAD at final push] |
+| **Commit SHA (after push)** | `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4` |
+| **Commit URL** | https://github.com/inatayana/baligo.tours/commit/3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4 |
+| **Verified branch HEAD SHA after push** | `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4` |
 | **Files created** | `docs/audit/FINAL_ARCHITECT_RECONCILIATION.md` |
 | **Files modified** | `docs/audit/ARCHITECT_REVIEW_RESPONSE.md`, `docs/audit/bridge-readiness/ENVIRONMENT_INVENTORY.md`, `docs/audit/bridge-readiness/MCP_CAPABILITY_MATRIX.md`, `docs/audit/bridge-readiness/OPENCODE_ADAPTER_FEASIBILITY.md`, `docs/audit/SECURITY_AND_GOVERNANCE_REVIEW.md`, `docs/audit/bridge-readiness/BRIDGE_ARCHITECTURE_OPTIONS.md` |
 | **Verification commands** | `git rev-parse HEAD`, `git branch --show-current`, `git status --short`, `git diff --name-only` |

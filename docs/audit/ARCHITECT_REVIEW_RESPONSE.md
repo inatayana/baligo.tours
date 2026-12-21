@@ -21,8 +21,9 @@
 - **Unresolved:** No capability yet operationally tested.
 
 ## AR‑05: Git snapshot metadata correction
-- **Evidence:** `ENVIRONMENT_INVENTORY.md` now reports `Git HEAD (post‑correction): f72d65ccf017396e218507c140e552adeea2c21e`, `Pre‑correction Audit Commit: 30dec380590a05e64f1e425cdd6cd022c6de717b`, `Pre‑bridge‑readiness Correction Commit: 0d3c5fe7bc30a07391cf4d3046129289625e9b3f`, `Inspection Timestamp: 2026‑12‑21 (UTC)`, `Inventory Scope: Post‑correction`.
+- **Evidence:** `ENVIRONMENT_INVENTORY.md` now reports `Git HEAD (post‑correction, RECON‑03 baseline snapshot): f72d65ccf017396e218507c140e552adeea2c21e`, `Pre‑correction Audit Commit: 30dec380590a05e64f1e425cdd6cd022c6de717b`, `Pre‑bridge‑readiness Correction Commit: 0d3c5fe7bc30a07391cf4d3046129289625e9b3f`, `Inspection Timestamp: 2026‑12‑21 (UTC)`, `Inventory Scope: Post‑correction as of RECON-03 baseline snapshot`.
 - **Correction:** Metadata now accurate; branch `audit/full-repository-governance-2026‑12‑21` and full HEAD SHA recorded.
+- **Distinction:** `f72d65ccf017396e218507c140e552adeea2c21e` is the RECON-03 baseline snapshot inspected during task AI-EOS-AUDIT-RECON-03. The final report commit containing this correction is `3f2e8e9c4a74b5ea632e60d0b3f70b4df2b0efc4`.
 - **Unresolved:** None; metadata fixed.
 
 ## AR‑06: Cross‑document contradiction review

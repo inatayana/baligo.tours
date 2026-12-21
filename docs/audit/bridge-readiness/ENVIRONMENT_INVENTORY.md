@@ -2,11 +2,11 @@
 
 **Repository:** D:\_Project\baligo.tours  
 **Branch:** audit/full-repository-governance-2026-12-21  
-**Git HEAD (post‑correction):** f72d65ccf017396e218507c140e552adeea2c21e  
-**Pre‑correction Audit Commit:** 30dec380590a05e64f1e425cdd6cd022c6de717b  
-**Pre‑bridge‑readiness Correction Commit:** 0d3c5fe7bc30a07391cf4d3046129289625e9b3f  
-**Inspection Timestamp:** 2026-12-21 (UTC)  
-**Inventory Scope:** Post‑correction (reflects all audit corrections under `docs/audit/` and `docs/audit/bridge-readiness/`).  
+**Git HEAD (post‑correction):** f72d65ccf017396e218507c140e552adeea2c21e  *(RECON-03 baseline snapshot; not the final report commit)*
+**Pre‑correction Audit Commit:** 30dec380590a05e64f1e425cdd6cd022c6de717b
+**Pre‑bridge‑readiness Correction Commit:** 0d3c5fe7bc30a07391cf4d3046129289625e9b3f
+**Inspection Timestamp:** 2026-12-21 (UTC) *(RECON-03 baseline)*
+**Inventory Scope:** Post‑correction as of RECON-03 baseline snapshot `f72d65ccf017396e218507c140e552adeea2c21e`; reflects all audit corrections under `docs/audit/` and `docs/audit/bridge-readiness/` made through that point.
 
 ## 1. OpenCode Environment
 
