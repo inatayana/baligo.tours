@@ -1,8 +1,12 @@
 ---
+import SearchPill from '../react/SearchPill.tsx'
 ---
 
 <header class="w-full py-4 px-6 flex justify-between items-center border-b">
-  <a href="/" aria-label="BaliGO home" class="text-xl font-bold text-[#FA055F]">BaliGO</a>
+  <div class="flex items-center gap-4">
+    <a href="/" aria-label="BaliGO home" class="text-xl font-bold text-[#FA055F]">BaliGO</a>
+    <SearchPill />
+  </div>
   <nav class="space-x-4 hidden md:flex">
     <a href="/about" class="text-sm font-medium hover:underline">About</a>
     <a href="/tours" class="text-sm font-medium hover:underline">Tours</a>

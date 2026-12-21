@@ -1,10 +1,12 @@
 ---
 import Header from '../components/astro/Header.astro'
 import Footer from '../components/astro/Footer.astro'
+import { MobileBottomNav } from '../components/react/MobileBottomNav.tsx'
 ---
 
 <Header />
-<main class="flex-1 w-full">
+<main class="flex-1 w-full pb-16 md:pb-0">
   <slot />
 </main>
 <Footer />
+<MobileBottomNav />
