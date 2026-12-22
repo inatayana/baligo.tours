@@ -29,16 +29,18 @@
 - [ ] Content collections schema configured
 
 ## Sprint 3 — Core UI & Navigation
-- [ ] Global Search Pill renders (WHERE, WHEN, WHAT, WHO)
-- [ ] Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile)
-- [ ] Desktop Top Navigation renders
-- [ ] iOS/Android safe areas handled (CSS env())
-- [ ] All touch targets ≥ 44x44px verified
-- [ ] Search flow unobstructed (no modal blocks input)
-- [ ] Booking flow unobstructed (no fake completed controls)
-- [ ] Non-functional controls clearly distinct from functional
-- [ ] Header/Footer consistent across pages
-- [ ] Responsive breakpoints at 640px, 768px, 1024px, 1280px
+- [x] Global Search Pill renders (WHERE, WHEN, WHAT, WHO)
+- [x] Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile)
+- [x] Desktop Top Navigation renders
+- [x] Safe areas handled (CSS `env(safe-area-inset-bottom)`)
+- [x] All touch targets ≥ 44×44 px verified
+- [x] Search flow unobstructed (no modal blocks input)
+- [x] Booking flow unobstructed (no fake completed controls)
+- [x] Non-functional controls clearly distinct from functional (Saved/Trips/Profile)
+- [x] Header/Footer consistent across all pages
+- [x] Responsive breakpoints at 640px, 768px, 1024px, 1280px
+- [x] Mobile Search Pill collapse/expand with focus management (S3-12)
+- [x] Responsive behavior verified with Tailwind breakpoints (S3-13)
 
 ## Sprint 4 — Product Catalogue, Search & PWA
 - [ ] Tour content collection configured (eight categories)

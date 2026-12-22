@@ -2,9 +2,34 @@ import { useState, useRef, useEffect } from 'react';
 
 export function SearchPill() {
   const [expanded, setExpanded] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
 
+  // Collapse on click-outside when expanded
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (expanded && rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setExpanded(false);
+      }
+    };
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [expanded]);
+
+  // Escape key collapses
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && expanded) {
+        setExpanded(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [expanded]);
+
+  // Focus management on expand/collapse
   useEffect(() => {
     if (expanded) {
       firstInputRef.current?.focus();
@@ -14,7 +39,7 @@ export function SearchPill() {
   }, [expanded]);
 
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 border rounded-lg">
+    <div ref={rootRef} className="w-full max-w-3xl mx-auto p-4 border rounded-lg">
       <div className="flex items-center justify-between gap-2">
         <label className="block text-sm font-medium">Search for Bali experiences</label>
         <button
@@ -29,7 +54,10 @@ export function SearchPill() {
           {expanded ? '▲' : '▼'}
         </button>
       </div>
-      <div className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}>
+      <form aria-label="Search" onSubmit={(e) => {
+        e.preventDefault();
+        // Search action handled by parent page routing; no backend integration.
+      }}>
         <input
           type="text"
           placeholder="Where?"
@@ -41,7 +69,12 @@ export function SearchPill() {
         <input type="text" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
         <input type="text" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
         <button type="submit" className="bg-[#FA055F] text-white px-4 py-2 rounded hover:bg-[#C8044C]">Search</button>
-      </div>
+      </form>
+      {!expanded && (
+        <div className="flex items-center justify-between gap-2 mt-2 text-sm text-gray-500">
+          <span className="font-medium">Search for Bali experiences</span>
+        </div>
+      )}
     </div>
   );
 }

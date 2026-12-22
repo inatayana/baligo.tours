@@ -1,4 +1,19 @@
 export function MobileBottomNav() {
+  const showToast = (message: string) => {
+    let el = document.getElementById('toast');
+    if (!el) {
+      const div = document.createElement('div');
+      div.id = 'toast';
+      div.className = 'fixed top-4 right-4 z-50 flex flex-col items-start gap-1 text-sm text-gray-600';
+      div.setAttribute('role', 'alert');
+      div.setAttribute('aria-live', 'polite');
+      document.body.appendChild(div);
+      el = div;
+    }
+    el.textContent = message;
+    el.style.display = 'block';
+  };
+
   return (
     <nav
       aria-label="Mobile bottom navigation"
@@ -31,8 +46,10 @@ export function MobileBottomNav() {
         aria-disabled="true"
         aria-label="Saved — coming soon — requires account"
         title="Coming soon — requires account"
+        tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
+        onClick={() => showToast('Saved — coming soon — requires account')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M17 3h-5a2 2 0 00-2 2v14a2 2 0 002 2h5a2 2 0 002-2V5a2 2 0 00-2-2zM12 18h3M7 18h3"/>
@@ -43,8 +60,10 @@ export function MobileBottomNav() {
         aria-disabled="true"
         aria-label="Trips — coming soon — requires account"
         title="Coming soon — requires account"
+        tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
+        onClick={() => showToast('Trips — coming soon — requires account')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8 2v20M2 8h20M5 5h14l-3 5 3 5H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>
@@ -55,8 +74,10 @@ export function MobileBottomNav() {
         aria-disabled="true"
         aria-label="Profile — coming soon — requires account"
         title="Coming soon — requires account"
+        tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
+        onClick={() => showToast('Profile — coming soon — requires account')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/>
