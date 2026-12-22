@@ -1,4 +1,4 @@
-export function FilterBar({ categories, onSelect }: { categories: string[]; onSelect: (cat: string) => void }) {
+export default function FilterBar({ categories, onSelect }: { categories: string[]; onSelect: (cat: string) => void }) {
   return (
     <nav aria-label="tour filters">
       <ul className="flex gap-2">

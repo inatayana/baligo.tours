@@ -1,16 +1,139 @@
 ---
 import Layout from '../../layouts/DefaultLayout.astro'
+import TourCard from '../../components/astro/TourCard.astro'
+import { getCollection, getEntry } from 'astro:content'
 
-export function getStaticPaths() {
-  return [{ params: { slug: 'sample-tour' } }]
+export async function getStaticPaths() {
+  const tours = await getCollection('tours')
+  return tours.map((tour) => ({
+    params: { slug: tour.slug },
+    props: { slug: tour.slug },
+  }))
 }
 
 const { slug } = Astro.props
+const tour = await getEntry('tours', slug)
 ---
 
 <Layout>
-  <article class="max-w-4xl mx-auto py-8">
-    <h1 class="text-3xl font-bold">{slug}</h1>
-    <p class="mt-4 text-gray-600">Tour details page.</p>
-  </article>
+  <section class="max-w-4xl mx-auto py-8">
+    <h1 class="text-3xl font-bold text-center">{tour.data.title}</h1>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Hero image placeholder -->
+      <div class="rounded overflow-hidden shadow-md">
+        <img
+          src="/placeholder-hero.jpg"
+          alt={`Hero image for ${tour.data.title}`}
+          class="w-full h-48 object-cover"
+          fetchpriority="high"
+        />
+      </div>
+
+      <!-- Sidebar with sticky CTA -->
+      <aside class="sticky top-64">
+        <div class="bg-white p-4 rounded shadow-md border border-gray-200">
+          <h3 class="text-xl font-bold mb-4">Key Facts</h3>
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li>Duration: {tour.data.duration}</li>
+            <li>Location: {tour.data.location}</li>
+            <li>Group Size: {tour.data.groupSize}</li>
+            <li>Difficulty: {tour.data.difficulty}</li>
+            <li>Price: {tour.data.price}</li>
+          </ul>
+
+          <!-- CTA Bar -->
+          <div class="mt-6 pt-4 border-t border-gray-200">
+            <h4 class="font-semibold mb-3">Contact for Inquiry</h4>
+            <a
+              href="/contact"
+              class="w-full bg-[#FA055F] text-white px-4 py-2 rounded font-semibold text-sm"
+              >Send Inquiry</a
+            >
+            <p class="mt-2 text-xs text-gray-500">
+              Demo: no backend submission.
+            </p>
+          </div>
+
+          <!-- Book Tour (disabled) -->
+          <div class="mt-4">
+            <a
+              href="#"
+              class="w-full bg-gray-200 text-gray-700 px-4 py-2 rounded font-semibold text-sm cursor-not-allowed disabled:opacity-50 disabled:pointer-events-none"
+              >Book This Tour (Coming soon)</a
+            >
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Main content with tabs -->
+    <div class="prose mt-8">
+      <h2 id="overview">Overview</h2>
+      <article>
+        {tour.data.description}
+      </article>
+
+      {tour.data.highlights && (
+        <h2 id="highlights">Highlights</h2>
+        <ul>
+          {tour.data.highlights.map((h, i) => (
+            <li key={i}>{h}</li>
+          ))}
+        </ul>
+      )}
+
+      {tour.data.includes && (
+        <h2 id="includes">Includes</h2>
+        <ul>
+          {tour.data.includes.map((inc) => (
+            <li key={inc}>✓ {inc}</li>
+          ))}
+        </ul>
+      )}
+
+      {tour.data.excludes && (
+        <h2 id="excludes">Excludes</h2>
+        <ul>
+          {tour.data.excludes.map((exc) => (
+            <li key={exc}>✗ {exc}</li>
+          ))}
+        </ul>
+      )}
+
+      {tour.data.itinerary && (
+        <h2 id="itinerary">Itinerary</h2>
+        <ol>
+          {tour.data.itinerary.map((item) => (
+            <li key={item.time}>{item.activity}</li>
+          ))}
+        </ol>
+      )}
+    </div>
+
+    <!-- Related tours -->
+    <section class="mt-8">
+      <h2 class="text-xl font-bold mb-4">Related Tours</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <TourCard
+          title="Ubud Rice Terrace Sunrise Trek"
+          slug="ubud-rice-terrace-tour"
+          location="Ubud, Bali"
+          duration="Full day (6 hours)"
+          price="Contact for pricing"
+          category="tours"
+          featured
+        />
+        <TourCard
+          title="Culinary Bali Food Tour"
+          slug="culinary-food-tour"
+          location="Ubud & Seminyak"
+          duration="Full day (7 hours)"
+          price="Contact for pricing"
+          category="culinary"
+          featured
+        />
+      </div>
+    </section>
+  </section>
 </Layout>

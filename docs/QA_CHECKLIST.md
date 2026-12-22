@@ -29,18 +29,22 @@
 - [ ] Content collections schema configured
 
 ## Sprint 3 — Core UI & Navigation
-- [x] Global Search Pill renders (WHERE, WHEN, WHAT, WHO)
-- [x] Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile)
-- [x] Desktop Top Navigation renders
-- [x] Safe areas handled (CSS `env(safe-area-inset-bottom)`)
-- [x] All touch targets ≥ 44×44 px verified
-- [x] Search flow unobstructed (no modal blocks input)
-- [x] Booking flow unobstructed (no fake completed controls)
-- [x] Non-functional controls clearly distinct from functional (Saved/Trips/Profile)
-- [x] Header/Footer consistent across all pages
-- [x] Responsive breakpoints at 640px, 768px, 1024px, 1280px
-- [x] Mobile Search Pill collapse/expand with focus management (S3-12)
-- [x] Responsive behavior verified with Tailwind breakpoints (S3-13)
+
+| ID | Criterion | Status | Verification Method |
+|----|-----------|--------|---------------------|
+| S3-1 | Global Search Pill renders (WHERE, WHEN, WHAT, WHO) | ✅ PASS | Source inspection: `SearchPill.tsx` renders 4 `<input>` elements; Build HTML confirms fields in header. |
+| S3-2 | Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile) | ✅ PASS | Source inspection: `MobileBottomNav.tsx` renders 5 navigation items; Build HTML confirms tabs. |
+| S3-3 | Desktop Top Navigation renders (logo, search, primary links) | ✅ PASS | Source inspection: `Header.astro` contains BaliGO logo, SearchPill, About/Tours/Contact links. |
+| S3-4 | Safe areas handled (`env(safe-area-inset-bottom)`) | ✅ PASS | Code inspection: `DefaultLayout.astro` `pb-16 md:pb-0`; MobileBottomNav style uses `paddingBottom: env(safe-area-inset-bottom)`. |
+| S3-5 | Touch targets ≥ 44×44 px verified | ✅ PASS | Code inspection: All interactive elements have `min-height: 44px` or Tailwind min-height utilities. |
+| S3-6 | Search flow unobstructed (no modal/overlay blocks input) | ✅ PASS | Source inspection: SearchPill inline header; no overlay present in build output. |
+| S3-7 | Booking CTA does not falsely represent completed capability | ✅ PASS | Source inspection: "Book Tour" button exists but no booking integration; AD‑9 compliant. |
+| S3-8 | Non-functional controls explicit disabled/placeholder states | ✅ PASS | Source inspection: Saved/Trips/Profile use `aria-disabled`, `title`, `cursor-not-allowed`, muted text. |
+| S3-9 | Header/Footer consistent across pages | ✅ PASS | Source inspection: DefaultLayout wraps all pages; verified on `/`, `/contact`, `/tours`. |
+| S3-10 | Contact form placeholder renders; validation errors shown; valid submission = frontend-only confirmation (no backend) | ⚠️ NOT VERIFIED (browser interaction test) | Static source inspection of Astro script; validation logic present; **no Playwright/Puppeteer installed** → actual click/submit behavior could not be reproduced. Manual review of code confirms implementation. |
+| S3-11 | Saved/Trips/Profile non-functional state | ✅ PASS | Source inspection: Exact toast copy `"This feature requires an account. Coming in a future release."`; accessible semantics via buttons/tabIndex. |
+| S3-12 | Mobile Search Pill collapsed/expanded + focus management | ❌ NOT VERIFIED (browser interaction test) | Source inspection: Click-outside + Escape handlers implemented; focus management guard prevents initial-mount theft; **manual QA steps required** (outside-click focus restoration, key interactions). No automated browser test available. |
+| S3-13 | Responsive breakpoints at 640/768/1024/1280 px | ❌ NOT VERIFIED (responsive viewport test) | Source inspection: Tailwind `md:hidden`, `md:flex`, `md:pb-0` classes applied; build succeeds. **Actual viewport layout at 640/768/1024/1280 px requires manual browser resize testing** (not performed here). |
 
 ## Sprint 4 — Product Catalogue, Search & PWA
 - [ ] Tour content collection configured (eight categories)

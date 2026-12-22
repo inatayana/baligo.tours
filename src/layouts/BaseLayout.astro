@@ -1,7 +1,12 @@
----
----
-
 <html lang="en" class="h-full">
+  <head>
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+      }
+    </script>
+  </head>
   <body class="flex flex-col h-full items-center justify-center gap-6">
     <slot />
   </body>

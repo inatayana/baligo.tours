@@ -11,5 +11,5 @@
     "moduleResolution": "NodeNext",
     "types": ["node"]
   },
-  "include": ["src", "astro.config.mjs", "tailwind.config.js"]
+  "include": ["src", "astro.config.mjs", "tailwind.config.js", ".astro/types.d.ts", ".astro/content.d.ts"]
 }
