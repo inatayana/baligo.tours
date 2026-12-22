@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$comment": "BaliGO category definitions. Slugs must match the AD-10 approved enum. Data to be supplied by Product Owner.",
+  "$comment": "AD-10 approved slugs (8 of 9). nature is PROPOSED pending PO confirmation.",
   "categories": [
     {
       "slug": "tours",
