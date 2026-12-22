@@ -49,7 +49,7 @@ export function MobileBottomNav() {
         tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
-        onClick={() => showToast('Saved — coming soon — requires account')}
+        onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M17 3h-5a2 2 0 00-2 2v14a2 2 0 002 2h5a2 2 0 002-2V5a2 2 0 00-2-2zM12 18h3M7 18h3"/>
@@ -59,11 +59,11 @@ export function MobileBottomNav() {
       <span
         aria-disabled="true"
         aria-label="Trips — coming soon — requires account"
-        title="Coming soon — requires account"
+        title="This feature requires an account. Coming in a future release."
         tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
-        onClick={() => showToast('Trips — coming soon — requires account')}
+        onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8 2v20M2 8h20M5 5h14l-3 5 3 5H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>
@@ -73,11 +73,11 @@ export function MobileBottomNav() {
       <span
         aria-disabled="true"
         aria-label="Profile — coming soon — requires account"
-        title="Coming soon — requires account"
+        title="This feature requires an account. Coming in a future release."
         tabIndex={-1}
         className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
         style={{ minHeight: "44px" }}
-        onClick={() => showToast('Profile — coming soon — requires account')}
+        onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/>

@@ -5,6 +5,7 @@ export function SearchPill() {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
+  const isInitialMount = useRef(true);
 
   // Collapse on click-outside when expanded
   useEffect(() => {
@@ -29,8 +30,12 @@ export function SearchPill() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [expanded]);
 
-  // Focus management on expand/collapse
+  // Focus management on expand/collapse (not on initial mount)
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     if (expanded) {
       firstInputRef.current?.focus();
     } else {
@@ -54,10 +59,14 @@ export function SearchPill() {
           {expanded ? '▲' : '▼'}
         </button>
       </div>
-      <form aria-label="Search" onSubmit={(e) => {
-        e.preventDefault();
-        // Search action handled by parent page routing; no backend integration.
-      }}>
+      <form
+        aria-label="Search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          // Search action handled by parent page routing; no backend integration.
+        }}
+        className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}
+      >
         <input
           type="text"
           placeholder="Where?"
@@ -70,11 +79,6 @@ export function SearchPill() {
         <input type="text" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
         <button type="submit" className="bg-[#FA055F] text-white px-4 py-2 rounded hover:bg-[#C8044C]">Search</button>
       </form>
-      {!expanded && (
-        <div className="flex items-center justify-between gap-2 mt-2 text-sm text-gray-500">
-          <span className="font-medium">Search for Bali experiences</span>
-        </div>
-      )}
     </div>
   );
 }
