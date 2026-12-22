@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.props
 const tour = await getEntry('tours', slug)
+const allTours = await getCollection('tours')
 ---
 
 <Layout>
@@ -115,24 +116,17 @@ const tour = await getEntry('tours', slug)
     <section class="mt-8">
       <h2 class="text-xl font-bold mb-4">Related Tours</h2>
       <div class="grid grid-cols-2 gap-4">
-        <TourCard
-          title="Ubud Rice Terrace Sunrise Trek"
-          slug="ubud-rice-terrace-tour"
-          location="Ubud, Bali"
-          duration="Full day (6 hours)"
-          price="Contact for pricing"
-          category="tours"
-          featured
-        />
-        <TourCard
-          title="Culinary Bali Food Tour"
-          slug="culinary-food-tour"
-          location="Ubud & Seminyak"
-          duration="Full day (7 hours)"
-          price="Contact for pricing"
-          category="culinary"
-          featured
-        />
+        {allTours.filter((t) => t.slug !== slug).map((t) => (
+          <TourCard
+            title={t.data.title}
+            slug={t.slug}
+            location={t.data.location}
+            duration={t.data.duration}
+            price={t.data.price}
+            category={t.data.category}
+            featured={t.data.featured}
+          />
+        ))}
       </div>
     </section>
   </section>

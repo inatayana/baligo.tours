@@ -15,7 +15,18 @@ const tours = await getCollection('tours')
     <SearchPill />
 
     <FilterBar
-      categories={['All', 'Tours & Sightseeing', 'Culture & Local Experiences', 'Activities & Adventures', 'Food & Culinary Experiences', 'Workshops & Classes', 'Retreats & Wellness', 'Transfers & Private Transport', 'In-Villa & Hotel Services']}
+      categories={[
+        'All',
+        'Tours & Sightseeing',
+        'Culture & Local Experiences',
+        'Activities & Adventures',
+        'Food & Culinary Experiences',
+        'Workshops & Classes',
+        'Retreats & Wellness',
+        'Transfers & Private Transport',
+        'In-Villa & Hotel Services',
+        'Nature & Landscapes'
+      ]}
     />
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" id="tour-grid">

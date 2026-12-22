@@ -6,64 +6,72 @@
       "slug": "tours",
       "name": "Tours & Sightseeing",
       "displayLabel": "Tours & Sightseeing",
-      "description": "Guided day trips and multi-day tours",
       "filterChipLabel": "Tours & Sightseeing",
+      "description": "Guided day trips and multi-day tours",
       "icon": "icon-placeholder"
     },
     {
       "slug": "experiences",
       "name": "Culture & Local Experiences",
       "displayLabel": "Culture & Local Experiences",
-      "description": "Immersive cultural and local experiences",
       "filterChipLabel": "Culture & Local Experiences",
+      "description": "Immersive cultural and local experiences",
       "icon": "icon-placeholder"
     },
     {
       "slug": "activities",
       "name": "Activities & Adventures",
       "displayLabel": "Activities & Adventures",
-      "description": "Adventure, sports, and outdoor activities",
       "filterChipLabel": "Activities & Adventures",
+      "description": "Adventure, sports, and outdoor activities",
       "icon": "icon-placeholder"
     },
     {
       "slug": "culinary",
       "name": "Food & Culinary Experiences",
       "displayLabel": "Food & Culinary Experiences",
-      "description": "Food tours, cooking classes, dining",
       "filterChipLabel": "Food & Culinary Experiences",
+      "description": "Food tours, cooking classes, dining",
       "icon": "icon-placeholder"
     },
     {
       "slug": "crafted",
       "name": "Workshops & Classes",
       "displayLabel": "Workshops & Classes",
-      "description": "Workshops, artisan visits, handmade goods",
       "filterChipLabel": "Workshops & Classes",
+      "description": "Workshops, artisan visits, handmade goods",
       "icon": "icon-placeholder"
     },
     {
       "slug": "retreats",
       "name": "Retreats & Wellness",
       "displayLabel": "Retreats & Wellness",
-      "description": "Wellness, yoga, meditation retreats",
       "filterChipLabel": "Retreats & Wellness",
+      "description": "Wellness, yoga, meditation retreats",
       "icon": "icon-placeholder"
     },
     {
       "slug": "mobility",
       "name": "Transfers & Private Transport",
       "displayLabel": "Transfers & Private Transport",
-      "description": "Transport, transfers, mobility services",
       "filterChipLabel": "Transfers & Private Transport",
+      "description": "Transport, transfers, mobility services",
       "icon": "icon-placeholder"
     },
     {
       "slug": "hospitality",
       "name": "In-Villa & Hotel Services",
       "displayLabel": "In-Villa & Hotel Services",
-      "description": "Accommodation, stays, hospitality services",
       "filterChipLabel": "In-Villa & Hotel Services",
+      "description": "Accommodation, stays, hospitality services",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "nature",
+      "name": "Nature & Landscapes",
+      "displayLabel": "Nature & Landscapes",
+      "filterChipLabel": "Nature & Landscapes",
+      "description": "Nature walks, scenic drives, landscapes",
       "icon": "icon-placeholder"
     }
   ]

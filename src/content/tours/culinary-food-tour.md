@@ -42,7 +42,7 @@ itinerary:
 group_size: "2-10 people"
 difficulty: easy
 images:
-  - placeholder: culinary-food-tour-1.jpg
+  - culinary-food-tour-1.jpg
 ---
 
 # Culinary Bali Food Tour

@@ -28,12 +28,16 @@ itinerary:
 group_size: "2-8 people"
 difficulty: moderate
 images:
-  - placeholder: ubud-rice-terrace-1.jpg
+  - ubud-rice-terrace-1.jpg
 ---
 
 # Ubud Rice Terrace Sunrise Trek
 
-Start your day with a breathtaking sunrise over the Ubud rice terraces. This guided trek takes you through quiet village paths to a mountain summit where you can watch the first light break over the landscape.
+<!-- [PLACEHOLDER: Sample tour content for Sprint 4 scaffolding. Product Owner to supply final copy, images, and operational details before launch.] -->
+
+Start your day with a breathtaking sunrise over the Ubud rice terraces.
+
+This guided trek takes you through quiet village paths to a mountain summit where you can watch the first light break over the landscape.
 
 ## Experience Details
 

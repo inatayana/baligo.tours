@@ -64,20 +64,28 @@ export function SearchPill() {
         aria-label="Search"
         onSubmit={(e) => {
           e.preventDefault();
-          // Search action handled by parent page routing; no backend integration.
+          // Dispatch search values to the page-level filter (tour-filter.js)
+          const form = e.currentTarget as HTMLFormElement;
+          const detail: { where?: string; when?: string; what?: string; who?: string } = {};
+          (['where', 'when', 'what', 'who'] as const).forEach((key) => {
+            const input = form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
+            detail[key] = input ? input.value.trim() : '';
+          });
+          window.dispatchEvent(new CustomEvent('search-filters', { detail }));
         }}
         className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}
       >
         <input
           type="text"
+          name="where"
           placeholder="Where?"
           className="flex-1 border rounded px-3 py-2"
           aria-label="Where"
           ref={firstInputRef}
         />
-        <input type="text" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
-        <input type="text" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
-        <input type="text" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
+        <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
+        <input type="text" name="what" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
+        <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
         <button type="submit" className="bg-[#FA055F] text-white px-4 py-2 rounded hover:bg-[#C8044C]">Search</button>
       </form>
     </div>

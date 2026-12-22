@@ -11,7 +11,8 @@
     'Workshops & Classes': 'crafted',
     'Retreats & Wellness': 'retreats',
     'Transfers & Private Transport': 'mobility',
-    'In-Villa & Hotel Services': 'hospitality'
+    'In-Villa & Hotel Services': 'hospitality',
+    'Nature & Landscapes': 'nature'
   };
 
   // Initial filter state
@@ -32,26 +33,26 @@
     var forms = document.querySelectorAll('form[aria-label="Search"]');
     if (forms.length === 0) return;
     var values = {};
-    ['Where', 'When', 'What', 'Who'].forEach(function (label) {
+    ['where', 'when', 'what', 'who'].forEach(function (key) {
       var input = null;
       forms.forEach(function (f) {
-        var inp = f.querySelector('input[aria-label="' + label + '"]');
+        var inp = f.querySelector('input[name="' + key + '"]');
         if (inp && (!input || input.value.trim().length === 0)) {
-          input = inp; // prefer first non-empty input
+          input = inp;
         }
       });
       if (input) {
-        values[label] = input.value.trim().toLowerCase();
+        values[key] = input.value.trim().toLowerCase();
       }
     });
-    state.where = values.Where || '';
-    state.when = values.When || '';
-    state.what = values.What || '';
-    state.who = values.Who || '';
+    state.where = values.where || '';
+    state.when = values.when || '';
+    state.what = values.what || '';
+    state.who = values.who || '';
   }
 
   function matches(card) {
-    var searchable = card.dataset.search || card.textContent || '';
+    var searchable = card.dataset.search || '';
     var haystack = searchable.toLowerCase();
 
     // Category filter
@@ -75,19 +76,25 @@
     });
   }
 
+  function setCategoryFromLabel(label) {
+    var key = (label || 'All').trim();
+    state.category = LABEL_TO_SLUG[key] || 'All';
+    var filterBar = document.querySelector('[aria-label="tour filters"]');
+    if (filterBar) {
+      filterBar.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('font-semibold', b.textContent.trim() === key);
+      });
+    }
+    render();
+  }
+
   function initFilterBar() {
     var filterBar = document.querySelector('[aria-label="tour filters"]');
     if (!filterBar) return;
     filterBar.querySelectorAll('button').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var label = btn.textContent.trim();
-        state.category = LABEL_TO_SLUG[label] || 'All';
-        // Simple active state: toggle font-semibold
-        filterBar.querySelectorAll('button').forEach(function (b) {
-          b.classList.toggle('font-semibold', b === btn);
-        });
-        render();
+        setCategoryFromLabel(btn.textContent.trim());
       });
     });
   }
@@ -102,16 +109,27 @@
     });
   }
 
+  function handleSearchFilters(event) {
+    var detail = event.detail || {};
+    state.where = (detail.where || '').toLowerCase();
+    state.when = (detail.when || '').toLowerCase();
+    state.what = (detail.what || '').toLowerCase();
+    state.who = (detail.who || '').toLowerCase();
+    render();
+  }
+
   // Initialize on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initFilterBar();
       initSearchForm();
+      window.addEventListener('search-filters', handleSearchFilters);
       render();
     });
   } else {
     initFilterBar();
     initSearchForm();
+    window.addEventListener('search-filters', handleSearchFilters);
     render();
   }
 })();

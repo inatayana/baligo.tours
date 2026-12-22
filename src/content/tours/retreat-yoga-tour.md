@@ -33,7 +33,7 @@ itinerary:
 group_size: "2-6 people"
 difficulty: easy
 images:
-  - placeholder: retreat-yoga-tour-1.jpg
+  - retreat-yoga-tour-1.jpg
 ---
 
 # Retreat Yoga & Wellness Tour

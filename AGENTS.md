@@ -86,7 +86,7 @@
 | Sprint 5 | Content, SEO, Security & QA | Content integration, CSP, accessibility, performance |
 | Sprint 6 | Launch Readiness | Cross-browser testing, production deployment |
 
-**Current Phase**: Sprint 0 — Documentation-Only BUILD
+**Current Phase**: Sprint 4 — Product Catalogue, Search & PWA
 
 ## 7. Scope Control and Change Management
 
