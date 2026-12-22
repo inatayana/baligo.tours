@@ -12,6 +12,7 @@ export function SearchPill() {
     const handleClick = (e: MouseEvent) => {
       if (expanded && rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setExpanded(false);
+        buttonRef.current?.focus();
       }
     };
     document.addEventListener('click', handleClick);
