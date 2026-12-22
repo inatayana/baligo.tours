@@ -2,7 +2,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-0 left-0 w-full border-t bg-white px-4 py-2 flex justify-around z-50"
+      className="fixed bottom-0 left-0 w-full border-t bg-white px-4 py-2 flex justify-around z-50 md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <a

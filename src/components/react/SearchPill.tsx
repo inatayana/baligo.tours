@@ -1,7 +1,18 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export function SearchPill() {
   const [expanded, setExpanded] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const firstInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (expanded) {
+      firstInputRef.current?.focus();
+    } else {
+      buttonRef.current?.focus();
+    }
+  }, [expanded]);
+
   return (
     <div className="w-full max-w-3xl mx-auto p-4 border rounded-lg">
       <div className="flex items-center justify-between gap-2">
@@ -11,14 +22,21 @@ export function SearchPill() {
           aria-label={expanded ? 'Collapse search' : 'Expand search'}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="p-1 rounded-md hover:bg-gray-100"
+          className="p-1 rounded-md hover:bg-gray-100 md:hidden"
           style={{ minHeight: '44px' }}
+          ref={buttonRef}
         >
           {expanded ? '▲' : '▼'}
         </button>
       </div>
-      <div className={`flex gap-2 ${expanded ? 'block' : 'hidden'}`}>
-        <input type="text" placeholder="Where?" className="flex-1 border rounded px-3 py-2" aria-label="Where" />
+      <div className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}>
+        <input
+          type="text"
+          placeholder="Where?"
+          className="flex-1 border rounded px-3 py-2"
+          aria-label="Where"
+          ref={firstInputRef}
+        />
         <input type="text" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
         <input type="text" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
         <input type="text" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
