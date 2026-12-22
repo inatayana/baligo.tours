@@ -10,7 +10,6 @@ const ALLOWED_CATEGORIES = [
   'retreats',
   'mobility',
   'hospitality',
-  'nature',
 ] as const;
 
 const TourSchema = z.object({

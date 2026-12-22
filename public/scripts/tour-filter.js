@@ -11,8 +11,7 @@
     'Workshops & Classes': 'crafted',
     'Retreats & Wellness': 'retreats',
     'Transfers & Private Transport': 'mobility',
-    'In-Villa & Hotel Services': 'hospitality',
-    'Nature & Landscapes': 'nature'
+    'In-Villa & Hotel Services': 'hospitality'
   };
 
   // Initial filter state
