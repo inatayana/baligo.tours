@@ -3,7 +3,13 @@
 const DEFAULT_DESCRIPTION =
   'Discover Bali Beyond the Ordinary. BaliGO tours and experiences: sightseeing, culture, activities, culinary, workshops, retreats, transfers and hospitality services.'
 
-const { title, description = DEFAULT_DESCRIPTION } = Astro.props
+const { title, description = DEFAULT_DESCRIPTION, noindex = false, ogType = 'website', schema = [] } = Astro.props
+// Props (plain destructure — the eslint setup does not parse TS interfaces in frontmatter):
+//   title: string                       — page <title>
+//   description?: string               — meta description (falls back to DEFAULT_DESCRIPTION)
+//   noindex?: boolean                  — emit <meta name="robots" content="noindex"> (placeholder/utility pages)
+//   ogType?: 'website' | 'article'     — Open Graph type ('article' on tour detail)
+//   schema?: object[]                  — schema.org JSON-LD data blocks
 
 // Canonical URL from the configured site origin (astro.config.mjs `site`).
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
@@ -15,6 +21,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#FA055F" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
@@ -22,10 +29,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
     <!-- Open Graph (og:image pending brand assets — M8) -->
     <meta property="og:site_name" content="BaliGO" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
+
+    <!-- schema.org structured data. Inline application/ld+json blocks are subject to
+         CSP script-src; scripts/update-csp-hashes.mjs (npm run build) hashes every
+         inline payload and injects sha256 sources into dist/_headers automatically. -->
+    {
+      schema.map((item) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
 
     <!-- External same-origin script: CSP script-src 'self' forbids inline scripts.
          Astro inlines small bundled scripts, so this must stay an is:inline src tag. -->

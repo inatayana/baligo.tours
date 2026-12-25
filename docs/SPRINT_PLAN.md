@@ -142,30 +142,32 @@
 - CSP headers configured
 - 404 for invalid tour slugs
 
-## 7. Sprint 5 — Content Integration, SEO, Security & QA
+## 7. Sprint 5 - Content Integration, SEO, Security & QA
 
 **Goal:** Content population, SEO, security hardening, accessibility, performance optimization.
 
+**Status (updated BGO-S5-CONTENT-SEO-03):** SEO meta, sitemap, robots, CSP, and the technical content-integration structure are implemented and build-audited (see `QA_CHECKLIST.md` Sprint 5 results). Final content itself (tours, FAQ, legal, about story, contact details) remains blocked on Product Owner input (M2–M6, M8, M16).
+
 ### Technical Tasks
-- Full content integration (replace all placeholders with final content)
-- Add SEO meta tags (title, description, Open Graph) per page
-- Configure `sitemap.xml` and `robots.txt` generation
-- Implement CSP headers via Cloudflare Pages `_headers`
-- Performance audit and optimization (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms)
-- Accessibility audit (WCAG 2.2 AA target; D16 approved)
-- Security audit: no secrets, no user data, CSP configured
-- Cross-browser testing preparation
+- Full content integration (replace all placeholders with final content) — **structure complete; final content blocked on PO (M2–M6)**
+- Add SEO meta tags (title, description, Open Graph) per page — ✅ done (all 14 pages, unique, build-audited; og:image pending M8)
+- Configure `sitemap.xml` and `robots.txt` generation — ✅ done (sitemap auto-generated; robots.txt static with `/offline/` disallowed)
+- Implement CSP headers via Cloudflare Pages `_headers` — ✅ done in source + build output + local browser verification (deployed behavior pending)
+- Performance audit and optimization (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — NOT VERIFIED (no Lighthouse audit run)
+- Accessibility audit (WCAG 2.2 AA target; D16 approved) — full audit pending
+- Security audit: no secrets, no user data, CSP configured — ✅ configured; deployed verification pending
+- Cross-browser testing preparation — pending
 
 ### Content Tasks
-- Product Owner supplies all final content: tour descriptions, contact details, FAQ, legal text, about story, brand copy
+- Product Owner supplies all final content: tour descriptions, contact details, FAQ, legal text, about story, brand copy — **PENDING (M2, M3, M4, M5, M6, M8)**; placeholder shells exist and are `noindex`ed until approved
 
 ### Exit Criteria
-- All pages have SEO meta tags
-- Sitemap and robots.txt generated
-- Lighthouse scores meet targets (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms)
-- Accessibility checklist passed (WCAG 2.2 AA)
-- CSP headers active
-- No secrets or user data in build output
+- All pages have SEO meta tags — ✅ (build-audited)
+- Sitemap and robots.txt generated — ✅
+- Lighthouse scores meet targets (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — pending
+- Accessibility checklist passed (WCAG 2.2 AA) — pending
+- CSP headers active — ✅ in source/build; deployed behavior pending (D11)
+- No secrets or user data in build output — ✅ (verified; no backend, no analytics, no tracking)
 
 ## 8. Sprint 6 — Launch Readiness
 

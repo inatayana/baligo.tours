@@ -63,9 +63,18 @@
 - [x] **Layout overflow bug fixed (BGO-S5-QA-02)**: `BaseLayout` body `justify-center` pushed the entire header (incl. Global Search Pill) above the viewport on pages taller than the viewport (mobile `/tours`: 1074 px > 844 px) — unreachable content, AD-12 violation. Fixed with `[justify-content:safe_center]` (centers when content fits, top-aligns when it overflows).
 - [x] **CSP hash injection (BGO-S5-QA-02)**: Astro islands require 3 inline runtime scripts + 1 inline `<style>`. `scripts/update-csp-hashes.mjs` (runs in `npm run build`) hashes every inline payload and injects `sha256-…` sources into `script-src`/`style-src` in `dist/_headers`; the source `public/_headers` stays hash-free. No `unsafe-inline`; hashes can never drift from build output.
 - [x] `showToast()` CSP compatibility reviewed: uses CSSOM (`el.style.display`), `className`, `setAttribute` — all permitted under `style-src 'self'` (CSP governs markup-delivered styles, not JS CSSOM). No change needed; verified in browser.
+- [x] **SEO & content integration (BGO-S5-CONTENT-SEO-03)**: 14 pages built (was 6) — `/about/`, `/faq/` + `/privacy/` + `/terms/` (noindex placeholder shells, M4/M5/M6 pending), `/404` (utility, excluded from sitemap), and 3 data-driven category landing pages `/categories/{tours,culinary,retreats}/` emitted only for categories with ≥1 tour.
+- [x] **AD-10 taxonomy single source of truth**: `src/content/categories.json` (8 approved categories + `nature` under `proposedThemes`); `content.config.ts` zod enum, FilterBar labels, category pages, tour card labels, and breadcrumbs all import it. `tour-filter.js` label map documented as sync-required.
+- [x] **Slug validation**: optional frontmatter `slug` (kebab-case regex, schema-validated) must match the filename slug — enforced in `getStaticPaths`; mismatch fails the build.
+- [x] **Structured data**: WebSite + Organization JSON-LD on home; BreadcrumbList on tour detail + category pages. Inline JSON-LD is CSP `script-src`-governed — covered automatically by the BGO-S5-QA-02 hash injection; browser-verified (0 CSP violations).
+- [x] **robots.txt policy**: `/offline/` disallowed (SW fallback utility page, not a landing page); sitemap declared.
+- [x] **Post-build SEO audit gate**: `scripts/audit-seo.mjs` chained into `npm run build` — verifies unique title/description/canonical per page, canonical↔sitemap↔noindex consistency, sitemap coverage of indexable pages, and internal link resolution; any failure fails the build. Current: **15 pages audited, 0 problems; 10 indexable sitemap URLs; 291 internal references, 0 broken.**
+- [x] **Broken asset fix**: tour detail `<img src="/placeholder-hero.jpg">` referenced a non-existent file (404 on every tour page) — replaced with an honest "Tour image coming soon" placeholder block (M2/M8 pending).
+- [x] **SW precache updated** to cover the new pages (`/about/`, `/faq/`, `/privacy/`, `/terms/`, `/categories/*`); `CACHE_NAME` bumped `baligo-pwa-v3` → `baligo-pwa-v4` per the sw.js maintenance rule.
 
 ### Browser Validation (executed on local harness — headless Chrome, `dist/` served with `dist/_headers` enforced)
 - [x] Site functions correctly under enforced CSP — ✅ VERIFIED (local browser test, BGO-S5-QA-02): **0 CSP violations / 0 CSP console errors** across all pages; islands hydrate; SW registers; search, filters, toasts, contact form all work. NOTE: headers were applied by the local harness server, not by Cloudflare Pages.
+- [x] **BGO-S5-CONTENT-SEO-03 browser QA (same harness, sweep extended to all 15 routes)**: ✅ **25/25 assertions passed** — all BGO-S5-QA-02 regressions (S3-10/11/12, S4-3/4/5) plus: category page renders h1/tour card/breadcrumb; JSON-LD BreadcrumbList present on category + tour detail; `og:type=article` on tour detail; home featured grid + category links + WebSite/Organization JSON-LD; FAQ noindex meta; footer links; 404 page renders. 0 CSP violations with the new inline JSON-LD payloads (hash-injected).
 - [ ] CSP response headers on deployed URLs — **NOT VERIFIED (no deployment authorized)**; must be re-checked against real Cloudflare Pages responses before launch
 - [ ] Lighthouse scores meet targets — NOT VERIFIED (no Lighthouse audit run)
 - [ ] og:image / brand assets pending (M8)
@@ -98,15 +107,16 @@
 - [ ] Mega Menu content mapping (pending PO)
 
 ## Validation Results
-- npm ci: ✅ Passed at Sprint 5 start (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision; not re-run for BGO-S5-SECURITY-01 — no dependency changes)
-- npm run build: ✅ Passed (6 pages; `sitemap-index.xml`, `robots.txt`, `_headers` in dist/)
+- npm ci: ✅ Passed at Sprint 5 start (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision; not re-run for BGO-S5-CONTENT-SEO-03 — **no dependency changes**; tsconfig gained `resolveJsonModule` only)
+- npm run build: ✅ Passed (**14 pages**; `sitemap-index.xml` + `sitemap-0.xml`, `robots.txt`, `_headers` in dist/; build chain now: astro build → CSP hash injection → SEO audit)
 - npm run lint (`eslint .`, the CI step): ✅ Passed
 - npx tsc --noEmit: ✅ Passed
 - npx astro sync: ✅ Passed
 - npx eslint src: ✅ Passed
 - npx eslint public scripts (sw.js, sw-register.js, contact-form.js, tour-filter.js): ✅ Passed
-- CSP build-output audit (scripted): ✅ inline payload set = 3 island runtime scripts + 1 island `<style>`, all hash-allowed via build-time injection; 0 inline `style=` attributes, 0 inline event handlers, 0 `javascript:` URLs across all 6 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
-- Browser QA (BGO-S5-QA-02, local harness: headless Chrome + system Chrome, `dist/` served with `dist/_headers` enforced incl. injected hashes; viewports 390×844 and 1280×900): ✅ **18/18 assertions passed** — security headers present on responses; SW registers under CSP; 0 CSP violations/console errors; islands hydrate; S3-10/S3-11/S3-12 interactions; S4-3/S4-4/S4-5 functional; `/sw.js` + `/manifest.json` no-cache. Harness was ad-hoc (puppeteer-core outside the repo — not a committed dependency); evidence recorded here.
+- CSP build-output audit (scripted): ✅ inline payload set = 3 island runtime scripts + 1 island `<style>` + **8 inline JSON-LD data blocks (BGO-S5-CONTENT-SEO-03)**, all hash-allowed via build-time injection (11 script hashes + 1 style hash in `dist/_headers`); 0 inline `style=` attributes, 0 inline event handlers, 0 `javascript:` URLs across all 14 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
+- **SEO audit (`scripts/audit-seo.mjs`, every build): ✅ PASSED — 15 pages audited, 0 problems** (unique titles/descriptions/canonicals, canonical↔sitemap↔noindex consistency, sitemap coverage, 291 internal references resolved)
+- Browser QA (BGO-S5-QA-02 + BGO-S5-CONTENT-SEO-03, local harness: headless Chrome, `dist/` served with `dist/_headers` enforced incl. injected hashes; viewports 390×844 and 1280×900; sweep over all 15 routes): ✅ **25/25 assertions passed** — security headers present on responses; SW registers under CSP; 0 CSP violations/console errors (incl. inline JSON-LD); islands hydrate; S3-10/S3-11/S3-12 interactions; S4-3/S4-4/S4-5 functional; category pages, breadcrumbs, JSON-LD, noindex, footer links, 404 page verified; `/sw.js` + `/manifest.json` no-cache. Harness was ad-hoc (puppeteer-core outside the repo — not a committed dependency); evidence recorded here.
 - NOT covered by local browser QA: real devices/other browsers, offline-mode simulation, install prompt (icons missing), Lighthouse, screen-reader audit, production header delivery by Cloudflare Pages.
 
 ## Final Notes

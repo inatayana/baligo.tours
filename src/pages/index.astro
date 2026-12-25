@@ -1,10 +1,107 @@
 ---
 import Layout from '../layouts/DefaultLayout.astro'
+import TourCard from '../components/astro/TourCard.astro'
+import categories from '../content/categories.json'
+import { getCollection } from 'astro:content'
+
+// Featured tours for the home grid (internal linking per docs/SITEMAP.md §5:
+// Home → Tours via featured cards). Pre-launch: every sample tour is featured.
+const tours = await getCollection('tours')
+const featured = tours.filter((t) => t.data.featured)
+
+// Category landing pages exist only for categories that have at least one tour
+// (see src/pages/categories/[slug].astro) — link only those.
+const categoryLinks = categories.categories
+  .map((c) => ({ ...c, count: tours.filter((t) => t.data.category === c.slug).length }))
+  .filter((c) => c.count > 0)
+
+const SITE = (Astro.site?.href || 'https://baligo.tours/').replace(/\/$/, '')
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'BaliGO',
+    url: `${SITE}/`,
+    description: 'Bali destination & hospitality discovery site.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'BaliGO',
+    url: `${SITE}/`,
+    description: 'BaliGO — Destination & Hospitality.',
+  },
+]
 ---
 
-<Layout title="BaliGO — Discover Bali Beyond the Ordinary">
+<Layout
+  title="BaliGO — Discover Bali Beyond the Ordinary"
+  description="BaliGO — Bali destination & hospitality discovery site. Browse tours and experiences across eight curated categories. Pre-launch sample catalogue."
+  schema={schema}
+>
   <section class="max-w-4xl mx-auto py-8">
     <h1 class="text-3xl font-bold text-center text-[#FA055F]">BaliGO</h1>
     <p class="text-lg text-center mt-4">Discover Bali Beyond the Ordinary</p>
+    <p class="text-center text-gray-600 mt-4">
+      Bali tours and experiences across eight curated categories. Pre-launch sample
+      catalogue — final content pending.
+    </p>
+    <div class="flex justify-center gap-4 mt-6">
+      <a
+        href="/tours/"
+        class="bg-[#FA055F] text-white px-6 py-3 rounded-md hover:bg-[#C8044C] font-semibold"
+        >Browse Tours</a
+      >
+      <a
+        href="/about/"
+        class="border border-[#FA055F] text-[#FA055F] px-6 py-3 rounded-md hover:bg-gray-50 font-semibold"
+        >About BaliGO</a
+      >
+    </div>
   </section>
+
+  {
+    featured.length > 0 && (
+      <section class="max-w-4xl mx-auto py-8" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="text-xl font-bold mb-4">
+          Featured Tours
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((tour) => (
+            <TourCard
+              title={tour.data.title}
+              slug={tour.slug}
+              location={tour.data.location}
+              duration={tour.data.duration}
+              price={tour.data.price}
+              category={tour.data.category}
+              featured={tour.data.featured}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    categoryLinks.length > 0 && (
+      <section class="max-w-4xl mx-auto py-8" aria-labelledby="categories-heading">
+        <h2 id="categories-heading" class="text-xl font-bold mb-4">
+          Browse by Category
+        </h2>
+        <ul class="flex flex-wrap gap-3">
+          {categoryLinks.map((c) => (
+            <li>
+              <a
+                href={`/categories/${c.slug}/`}
+                class="border border-gray-300 rounded-full px-4 py-2 text-sm hover:border-[#FA055F] hover:text-[#FA055F]"
+              >
+                {c.displayLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </Layout>

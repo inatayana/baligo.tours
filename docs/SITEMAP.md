@@ -6,17 +6,20 @@
 
 ## 1. Page Inventory
 
-| # | Page | URL | Type | Priority | Description |
-|---|------|-----|------|----------|-------------|
-| 1 | Home | `/` | Static (Astro) | P0 | Global Search Pill, featured tours, value props, CTA |
-| 2 | Tours | `/tours` | Static (Astro + Markdown collection) | P0 | Tour listing, filters, grid of destination cards |
-| 3 | Tour Detail | `/tours/[slug]` | Static (Astro + Markdown) | P0 | Individual tour page, details, booking CTA |
-| 4 | About | `/about` | Static (Astro) | P1 | Company story, mission, team |
-| 5 | Contact | `/contact` | Static (Astro + React island form) | P1 | Contact form, location, inquiry |
-| 6 | FAQ | `/faq` | Static (Astro + React accordion) | P1 | Frequently asked questions |
-| 7 | Privacy Policy | `/privacy` | Static (Astro) | P1 | Data privacy statement |
-| 8 | Terms of Service | `/terms` | Static (Astro) | P1 | Terms and conditions |
-| 9 | 404 Not Found | `/404` | Static (Astro) | P1 | Custom error page |
+| # | Page | URL | Type | Priority | Status (BGO-S5-CONTENT-SEO-03) |
+|---|------|-----|------|----------|--------------------------------|
+| 1 | Home | `/` | Static (Astro) | P0 | ✅ Built — Search Pill, featured tours, category links, CTA |
+| 2 | Tours | `/tours/` | Static (Astro + Markdown collection) | P0 | ✅ Built — listing, filters, category links |
+| 3 | Tour Detail | `/tours/[slug]/` | Static (Astro + Markdown) | P0 | ✅ Built — breadcrumb, JSON-LD, inquiry CTA |
+| 4 | About | `/about/` | Static (Astro) | P1 | ✅ Built — approved facts only; final company story pending (M3/M13) |
+| 5 | Contact | `/contact/` | Static (Astro + React island form) | P1 | ✅ Built |
+| 6 | FAQ | `/faq/` | Static (Astro) | P1 | ✅ Placeholder shell, `noindex` — content pending (M4) |
+| 7 | Privacy Policy | `/privacy/` | Static (Astro) | P1 | ✅ Placeholder shell, `noindex` — text pending (M5) |
+| 8 | Terms of Service | `/terms/` | Static (Astro) | P1 | ✅ Placeholder shell, `noindex` — text pending (M6) |
+| 9 | 404 Not Found | `/404` | Static (Astro) | P1 | ✅ Built — excluded from sitemap |
+| 10 | Category landing | `/categories/[slug]/` | Static (Astro, data-driven) | P0 | ✅ **NEW (BGO-S5-CONTENT-SEO-03)** — emitted only for categories with ≥1 tour (3 currently); URL pattern pending PO review |
+
+Category landing pages are generated from the approved AD-10 taxonomy (`src/content/categories.json`) and currently exist for `tours`, `culinary`, and `retreats` (the categories that have sample tours). The remaining five categories materialize automatically when tours are added to them — they are never built as empty pages.
 
 ---
 
@@ -25,13 +28,14 @@
 ```
 Home (/)
 ├── Tours (/tours)
-│   └── Tour Detail (/tours/[slug])
+│   ├── Tour Detail (/tours/[slug])
+│   └── Category landing (/categories/[slug]) — linked from tours, cards, breadcrumbs
 ├── About (/about)
 ├── Contact (/contact)
-├── FAQ (/faq)
-├── Privacy Policy (/privacy)
-├── Terms of Service (/terms)
-└── 404 (/404)
+├── FAQ (/faq) — noindex placeholder
+├── Privacy Policy (/privacy) — noindex placeholder
+├── Terms of Service (/terms) — noindex placeholder
+└── 404 (/404) — excluded from sitemap
 ```
 
 ---
@@ -69,9 +73,9 @@ Home (/)
 ## 4. URL Conventions
 
 - Lowercase, kebab-case
-- No trailing slashes
-- Tour slugs derived from tour title (e.g., `/tours/ubud-rice-terrace-tour`)
-- 404 page for undefined routes
+- **Trailing-slash directory format** (adopted at BGO-S5-CONTENT-SEO-03; supersedes the Sprint 1 "no trailing slashes" note): Astro `build.format: 'directory'` emits `/tours/`, `/tours/culinary-food-tour/`, etc. Canonical URLs, sitemap entries, and internal links all use this form consistently. Exception: `/404` (bare file, Astro special case).
+- Tour slugs are the Markdown filenames (kebab-case); an optional frontmatter `slug` must match the filename or the build fails (validation in `getStaticPaths`)
+- 404 page for undefined routes (`404.html`, served by Cloudflare Pages with a 404 status)
 
 ---
 
@@ -89,22 +93,26 @@ Home (/)
 
 ---
 
-## 5. Internal Linking Strategy
+## 5. Internal Linking Strategy (implemented — BGO-S5-CONTENT-SEO-03)
 
-- Home → Tours (featured cards)
-- Tours → Tour Detail (each card)
-- Tour Detail → Contact ("Book inquiry" CTA)
-- Footer → all legal + FAQ pages
+- Home → Tours (featured tour cards + CTA), About (CTA), Category pages ("Browse by Category")
+- Tours → Tour Detail (each card), Category pages ("Browse by Category" section)
+- Tour Detail → Contact (inquiry CTA), Category page (breadcrumb + card category link), other tours (Related Tours)
+- Category page → Tour Detail (cards), Tours (breadcrumb + CTA)
+- Footer (all pages) → Home, Tours, About, Contact, FAQ, Privacy Policy, Terms of Service
 - All pages → Home (logo)
+- Verified on every build: `scripts/audit-seo.mjs` fails the build if any internal href/src does not resolve to a built file (291 references, 0 broken at BGO-S5-CONTENT-SEO-03)
 
 ---
 
 ## 6. Decisions Requiring Confirmation
 
+- [ ] **Category landing-page URL pattern `/categories/[slug]/`** — implemented (BGO-S5-CONTENT-SEO-03); new URLs not present in the originally approved inventory — PO review pending
 - [ ] Whether tour content lives in Markdown collection or a headless CMS (future: Supabase)
-- [ ] Exact slug format for tour detail pages
+- [ ] Exact slug format for tour detail pages (kebab-case filename slugs implemented; final convention pending)
 - [ ] Whether a blog section is included in MVP (deferred to post-launch)
 - [ ] Saved/Trips/Profile navigation items: visual treatment for non-functional state
+- [ ] Pre-launch indexing policy: site currently crawlable with sample content — confirm whether to noindex until launch
 
 ---
 

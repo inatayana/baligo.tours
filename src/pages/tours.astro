@@ -3,33 +3,33 @@ import Layout from '../layouts/DefaultLayout.astro'
 import SearchPill from '../components/react/SearchPill.tsx'
 import FilterBar from '../components/react/FilterBar.tsx'
 import TourCard from '../components/astro/TourCard.astro'
+import categories from '../content/categories.json'
 import { getCollection } from 'astro:content'
 
 const tours = await getCollection('tours')
+
+// FilterBar labels come from the AD-10 taxonomy single source of truth
+// (src/content/categories.json). public/scripts/tour-filter.js maps these
+// labels back to slugs for client-side filtering — keep both in sync.
+const filterLabels = ['All', ...categories.categories.map((c) => c.filterChipLabel)]
+
+// Crawlable category links — only categories that have a landing page
+// (i.e. at least one tour; see src/pages/categories/[slug].astro).
+const categoryLinks = categories.categories
+  .map((c) => ({ ...c, count: tours.filter((t) => t.data.category === c.slug).length }))
+  .filter((c) => c.count > 0)
 ---
 
 <Layout
   title="Tours & Experiences — BaliGO"
-  description="Browse BaliGO tours and experiences by category: sightseeing, culture, activities, culinary, workshops, retreats, transfers and hospitality. Sample pre-launch catalogue — final content pending."
+  description="Browse BaliGO tours by category: sightseeing, culture, activities, culinary, workshops, retreats, transfers and hospitality. Pre-launch sample catalogue."
 >
   <section class="max-w-4xl mx-auto py-8">
     <h1 class="text-3xl font-bold text-center">Tours</h1>
 
     <SearchPill client:load />
 
-    <FilterBar
-      categories={[
-        'All',
-        'Tours & Sightseeing',
-        'Culture & Local Experiences',
-        'Activities & Adventures',
-        'Food & Culinary Experiences',
-        'Workshops & Classes',
-        'Retreats & Wellness',
-        'Transfers & Private Transport',
-        'In-Villa & Hotel Services'
-      ]}
-    />
+    <FilterBar categories={filterLabels} />
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" id="tour-grid">
       {tours.map((tour) => (
@@ -46,5 +46,27 @@ const tours = await getCollection('tours')
     </div>
 
     <script src="/scripts/tour-filter.js" defer></script>
+
+    {
+      categoryLinks.length > 0 && (
+        <section class="mt-8" aria-labelledby="browse-categories-heading">
+          <h2 id="browse-categories-heading" class="text-xl font-bold mb-4">
+            Browse by Category
+          </h2>
+          <ul class="flex flex-wrap gap-3">
+            {categoryLinks.map((c) => (
+              <li>
+                <a
+                  href={`/categories/${c.slug}/`}
+                  class="border border-gray-300 rounded-full px-4 py-2 text-sm hover:border-[#FA055F] hover:text-[#FA055F]"
+                >
+                  {c.displayLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </section>
 </Layout>

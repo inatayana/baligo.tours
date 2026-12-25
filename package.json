@@ -6,7 +6,7 @@
   "description": "BaliGO.tours — Destination & Hospitality pre-launch website (static-first Astro + React + Tailwind)",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/update-csp-hashes.mjs",
+    "build": "astro build && node scripts/update-csp-hashes.mjs && node scripts/audit-seo.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",

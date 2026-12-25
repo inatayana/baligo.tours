@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/DefaultLayout.astro'
+import TourCard from '../../components/astro/TourCard.astro'
+import categoriesData from '../../content/categories.json'
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths() {
+  const tours = await getCollection('tours')
+  // Category landing pages are emitted only for categories that have at least one
+  // tour. Empty categories would be thin placeholder pages — they must not be
+  // built, linked, or indexed (docs/SEO_STANDARDS.md — noindex/no-placeholder policy).
+  // When the Product Owner adds a tour to a category, its landing page appears
+  // automatically and is linked from the listing, cards, and breadcrumbs.
+  return categoriesData.categories
+    .filter((c) => tours.some((t) => t.data.category === c.slug))
+    .map((c) => ({ params: { slug: c.slug }, props: { slug: c.slug } }))
+}
+
+const { slug } = Astro.props
+const category = categoriesData.categories.find((c) => c.slug === slug)
+if (!category) throw new Error(`Unknown category slug: ${slug}`)
+
+const tours = (await getCollection('tours')).filter((t) => t.data.category === slug)
+
+const SITE = (Astro.site?.href || 'https://baligo.tours/').replace(/\/$/, '')
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tours', item: `${SITE}/tours/` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: category.displayLabel,
+        item: `${SITE}/categories/${category.slug}/`,
+      },
+    ],
+  },
+]
+---
+
+<Layout title={`${category.displayLabel} — BaliGO`} description={category.description} schema={schema}>
+  <section class="max-w-4xl mx-auto py-8">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap gap-2 text-sm text-gray-500">
+        <li><a href="/" class="hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/tours/" class="hover:underline">Tours</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{category.displayLabel}</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-3xl font-bold text-center mt-4">{category.displayLabel}</h1>
+    <p class="text-center text-gray-600 mt-4">{category.description}</p>
+
+    <h2 class="text-xl font-bold mt-8 mb-4">Tours in this category</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        tours.map((tour) => (
+          <TourCard
+            title={tour.data.title}
+            slug={tour.slug}
+            location={tour.data.location}
+            duration={tour.data.duration}
+            price={tour.data.price}
+            category={tour.data.category}
+            featured={tour.data.featured}
+          />
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-center">
+      <a href="/tours/" class="inline-block bg-[#FA055F] text-white px-4 py-2 rounded font-semibold text-sm"
+        >Browse all tours</a
+      >
+    </p>
+  </section>
+</Layout>

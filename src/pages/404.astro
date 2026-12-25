@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/DefaultLayout.astro'
+
+// Custom 404 — Astro emits dist/404.html, which Cloudflare Pages serves with a 404
+// status for unknown routes. Excluded from the sitemap (astro.config.mjs filter).
+---
+
+<Layout
+  title="Page Not Found — BaliGO"
+  description="The page you are looking for does not exist on BaliGO. Browse Bali tours and experiences instead."
+  noindex
+>
+  <section class="max-w-4xl mx-auto py-16 text-center">
+    <h1 class="text-3xl font-bold">404 — Page Not Found</h1>
+    <p class="text-gray-600 mt-4">The page you are looking for does not exist or has moved.</p>
+    <div class="mt-6 flex justify-center gap-4">
+      <a
+        href="/"
+        class="bg-[#FA055F] text-white px-6 py-3 rounded-md hover:bg-[#C8044C] font-semibold"
+        >Go to Home</a
+      >
+      <a
+        href="/tours/"
+        class="border border-[#FA055F] text-[#FA055F] px-6 py-3 rounded-md hover:bg-gray-50 font-semibold"
+        >Browse Tours</a
+      >
+    </div>
+  </section>
+</Layout>

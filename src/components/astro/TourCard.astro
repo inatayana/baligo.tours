@@ -1,4 +1,6 @@
 ---
+import categories from '../../content/categories.json'
+
 const {
   title,
   slug = '#',
@@ -8,6 +10,11 @@ const {
   category = '',
   featured = false,
 } = Astro.props
+
+// AD-10 taxonomy: human-facing label for the category slug + landing-page link.
+// A tour's own category always has at least one tour (this one), so the landing
+// page for it always exists (see src/pages/categories/[slug].astro).
+const categoryMeta = categories.categories.find((c) => c.slug === category)
 ---
 
 <article
@@ -25,10 +32,20 @@ const {
   <p class="text-gray-600 text-sm mb-1">{location}</p>
   {duration && <p class="text-gray-600 text-sm mb-1">Duration: {duration}</p>}
   <p class="text-gray-800 font-bold mt-2">{price}</p>
-  {category && <span class="text-xs text-gray-500 mt-2 block">Category: {category}</span>}
+  {
+    categoryMeta && (
+      <span class="text-xs text-gray-500 mt-2 block">
+        Category:{' '}
+        <a href={`/categories/${categoryMeta.slug}/`} class="underline hover:text-[#FA055F]">
+          {categoryMeta.displayLabel}
+        </a>
+      </span>
+    )
+  }
   <a
     href={`/tours/${slug}`}
     class="mt-3 inline-block bg-[#FA055F] text-white px-4 py-2 rounded font-semibold text-sm"
   >
     View Details
   </a>
+</article>

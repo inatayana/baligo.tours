@@ -1,0 +1,76 @@
+{
+  "note": "AD-10 approved taxonomy — single source of truth for category slugs, labels, and descriptions. The 'Workshops & Classes' category keeps internal slug 'crafted' per AD-10. 'Nature' is a PROPOSED secondary discovery theme, NOT a customer-facing primary category. Descriptions are structural copy for navigation and meta tags — final marketing copy pending Product Owner (M2).",
+  "categories": [
+    {
+      "slug": "tours",
+      "name": "Tours & Sightseeing",
+      "displayLabel": "Tours & Sightseeing",
+      "filterChipLabel": "Tours & Sightseeing",
+      "description": "Guided Bali sightseeing tours and full-day trips to the island's temples, rice terraces and landscapes. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "experiences",
+      "name": "Culture & Local Experiences",
+      "displayLabel": "Culture & Local Experiences",
+      "filterChipLabel": "Culture & Local Experiences",
+      "description": "Bali culture and local experiences with local hosts: temples, traditions, ceremonies and daily village life. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "activities",
+      "name": "Activities & Adventures",
+      "displayLabel": "Activities & Adventures",
+      "filterChipLabel": "Activities & Adventures",
+      "description": "Bali activities and adventures: trekking, cycling, water sports and outdoor exploration. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "culinary",
+      "name": "Food & Culinary Experiences",
+      "displayLabel": "Food & Culinary Experiences",
+      "filterChipLabel": "Food & Culinary Experiences",
+      "description": "Bali food and culinary experiences: cooking classes, market visits and traditional Balinese flavours. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "crafted",
+      "name": "Workshops & Classes",
+      "displayLabel": "Workshops & Classes",
+      "filterChipLabel": "Workshops & Classes",
+      "description": "Hands-on Bali workshops and classes taught by local makers: crafts, cooking and skills. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "retreats",
+      "name": "Retreats & Wellness",
+      "displayLabel": "Retreats & Wellness",
+      "filterChipLabel": "Retreats & Wellness",
+      "description": "Bali retreats and wellness experiences: yoga, meditation and restorative days. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "mobility",
+      "name": "Transfers & Private Transport",
+      "displayLabel": "Transfers & Private Transport",
+      "filterChipLabel": "Transfers & Private Transport",
+      "description": "Bali transfers and private transport services for comfortable travel around the island. Pre-launch sample catalogue.",
+      "icon": "icon-placeholder"
+    },
+    {
+      "slug": "hospitality",
+      "name": "In-Villa & Hotel Services",
+      "displayLabel": "In-Villa & Hotel Services",
+      "filterChipLabel": "In-Villa & Hotel Services",
+      "description": "In-villa and hotel services delivered to your Bali accommodation. Pre-launch sample catalogue — services pending Product Owner definition.",
+      "icon": "icon-placeholder"
+    }
+  ],
+  "proposedThemes": [
+    {
+      "slug": "nature",
+      "name": "Nature",
+      "status": "PROPOSED — pending Product Owner approval. Secondary discovery attribute per AD-10, not a customer-facing primary category."
+    }
+  ]
+}

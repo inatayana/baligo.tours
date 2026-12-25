@@ -1,5 +1,9 @@
-# BaliGO robots.txt — pre-launch static site (Sprint 5, S5-4)
+# BaliGO — Cloudflare Pages robots.txt (Sprint 5: S5-4, BGO-S5-CONTENT-SEO-03)
+# Pre-launch static site. Policy: all public pages crawlable.
+# /offline/ is a service-worker fallback utility page, not a public landing page.
+
 User-agent: *
 Allow: /
+Disallow: /offline/
 
 Sitemap: https://baligo.tours/sitemap-index.xml

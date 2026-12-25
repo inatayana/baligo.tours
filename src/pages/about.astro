@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/DefaultLayout.astro'
+
+// About page — approved facts only (AD-1..AD-5, AD-10, D17). No invented business,
+// legal, team, or operational details: contact details (M3), brand assets (M8),
+// legal registration (M13) remain pending Product Owner input.
+---
+
+<Layout
+  title="About — BaliGO"
+  description="About BaliGO — a Bali destination & hospitality discovery site. Our eight curated experience categories, and our pre-launch status. Company story pending."
+>
+  <section class="max-w-4xl mx-auto py-8">
+    <h1 class="text-3xl font-bold text-center">About BaliGO</h1>
+
+    <div class="prose mt-6">
+      <p>
+        BaliGO — Destination & Hospitality — is a discovery site for Bali tours and
+        experiences. Our working tagline is <em>Discover Bali Beyond the Ordinary</em>.
+      </p>
+      <p>
+        BaliGO groups what it offers into eight categories: Tours & Sightseeing,
+        Culture & Local Experiences, Activities & Adventures, Food & Culinary
+        Experiences, Workshops & Classes, Retreats & Wellness, Transfers &
+        Private Transport, and In-Villa & Hotel Services.
+      </p>
+      <p>
+        <strong>Pre-launch status.</strong> This website is in development. The tour
+        catalogue currently shows a small sample of tours; final tour content, images,
+        and operational details are pending. Inquiries are welcome via the contact page.
+      </p>
+    </div>
+
+    <div class="flex justify-center gap-4 mt-8">
+      <a
+        href="/tours/"
+        class="bg-[#FA055F] text-white px-6 py-3 rounded-md hover:bg-[#C8044C] font-semibold"
+        >Browse Tours</a
+      >
+      <a
+        href="/contact/"
+        class="border border-[#FA055F] text-[#FA055F] px-6 py-3 rounded-md hover:bg-gray-50 font-semibold"
+        >Contact Us</a
+      >
+    </div>
+  </section>
+</Layout>
