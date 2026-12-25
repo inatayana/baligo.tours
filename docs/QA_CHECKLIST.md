@@ -15,10 +15,11 @@
 - [x] Responsive breakpoints at 640px, 768px, 1024px, 1280px (Tailwind class presence)
 - [x] Mobile Search Pill collapse/expand with focus management guard (S3-12) — code inspection
 
-### Browser Validation (requires manual browser test)
-- [ ] **S3-10** Contact form placeholder renders; validation errors shown; valid submission = frontend-only confirmation (no backend) ⚠️ NOT VERIFIED (browser interaction test) | Source inspection of Astro script; validation logic present; **no Playwright/Puppeteer installed** → actual click/submit behavior could not be reproduced.
-- [ ] **S3-12** Mobile Search Pill collapsed/expanded + focus management ❌ NOT VERIFIED (browser interaction test) | Source inspection: Click-outside + Escape handlers implemented; focus management guard prevents initial-mount theft; **manual QA steps required** (outside-click focus restoration, key interactions). No automated browser test available.
-- [ ] **S3-13** Responsive breakpoints at 640/768/1024/1280 px ❌ NOT VERIFIED (responsive viewport test) | Source inspection: Tailwind `md:hidden`, `md:pb-0`, `md:grid-cols-2 lg:grid-cols-3` classes applied. **Actual viewport layout at 640/768/1024/1280 px requires manual browser resize testing** (not performed here).
+### Browser Validation (executed on local harness — headless Chrome via puppeteer-core, served `dist/` with `dist/_headers` enforced; see Validation Results)
+- [x] **S3-10** Contact form: empty submit shows all 4 validation errors; valid submit shows frontend-only placeholder message — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
+- [x] **S3-11** Saved/Trips/Profile tabs show "requires an account" toast on click (post-hydration) — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
+- [x] **S3-12** Mobile Search Pill: expand sets `aria-expanded="true"` and focuses the WHERE input; Escape collapses and returns focus to the toggle — ✅ VERIFIED (local browser test at 390×844). Click-outside collapse NOT yet covered (requires manual test).
+- [ ] **S3-13** Responsive breakpoints at 640/768/1024/1280 px ❌ NOT VERIFIED | Spot-checked 390×844 and 1280×900 only; 640/768/1024 px breakpoints require manual browser resize testing.
 
 ---
 
@@ -38,12 +39,13 @@
 - [x] **S4-11** CSP headers configured in `public/_headers` (shipped in `dist/_headers`; code/build inspection). Deployed response headers **NOT VERIFIED** — no deployment authorized (see Sprint 5 section for policy detail).
 - [x] 404 for invalid tour slugs verified
 
-### Browser Validation (requires manual browser test)
-- [ ] Service worker install prompt behavior not verified — no browser evidence
-- [ ] Offline fallback behavior not verified without browser offline mode test
-- [ ] PWA installability not verified — no install prompt observed in any browser
+### Browser Validation (executed on local harness — headless Chrome, `dist/` served with `dist/_headers` enforced)
+- [x] Service worker registers under the enforced CSP (scope `/`) — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
+- [ ] Service worker install prompt behavior NOT VERIFIED — no install prompt (icons missing: M16)
+- [ ] Offline fallback behavior NOT VERIFIED — offline mode not simulated (page and `/offline/offline.css` are precached, but delivery offline was not tested)
+- [ ] PWA installability NOT VERIFIED — icon files absent (M16 pending)
 - [ ] Accessibility audit — WCAG 2.2 AA target; code structure verified, full screen-reader test not performed
-- [ ] Responsive behavior at mobile breakpoints — requires actual device/browser resize testing
+- [ ] Responsive behavior at mobile breakpoints — spot-checked 390 px only; device matrix pending
 
 ---
 
@@ -57,11 +59,15 @@
 - [x] CSP + baseline security headers configured in `public/_headers` (BGO-S5-SECURITY-01): `script-src 'self'`/`style-src 'self'` (no `unsafe-inline`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: camera=(), microphone=(), payment=()`, HSTS; `/sw.js` + `/manifest.json` no-cache — build output inspection
 - [x] CSP build-output compatibility verified: 0 inline scripts (SW registration + contact form externalized to `public/scripts/`), 0 inline `style=` attributes (AD-12 44px/safe-area now Tailwind classes), 0 inline `<style>` blocks (offline CSS externalized; `inlineStylesheets: 'never'`), 0 inline event handlers, 0 `javascript:` URLs
 - [x] `_headers` ships in build output (`dist/_headers`) — moved from repo root (root file was never copied to `dist/`)
+- [x] **React hydration corrected (BGO-S5-QA-02)**: `SearchPill client:load` (Header + tours listing — Global Search Pill, AD-12) and `MobileBottomNav client:idle` (toast, S3-11) previously rendered with no client directive → static, all React handlers dead. `FilterBar` intentionally left static: filtering is driven by `tour-filter.js` DOM listeners and the `onSelect` prop is not passed (hydrating it would throw on click).
+- [x] **Layout overflow bug fixed (BGO-S5-QA-02)**: `BaseLayout` body `justify-center` pushed the entire header (incl. Global Search Pill) above the viewport on pages taller than the viewport (mobile `/tours`: 1074 px > 844 px) — unreachable content, AD-12 violation. Fixed with `[justify-content:safe_center]` (centers when content fits, top-aligns when it overflows).
+- [x] **CSP hash injection (BGO-S5-QA-02)**: Astro islands require 3 inline runtime scripts + 1 inline `<style>`. `scripts/update-csp-hashes.mjs` (runs in `npm run build`) hashes every inline payload and injects `sha256-…` sources into `script-src`/`style-src` in `dist/_headers`; the source `public/_headers` stays hash-free. No `unsafe-inline`; hashes can never drift from build output.
+- [x] `showToast()` CSP compatibility reviewed: uses CSSOM (`el.style.display`), `className`, `setAttribute` — all permitted under `style-src 'self'` (CSP governs markup-delivered styles, not JS CSSOM). No change needed; verified in browser.
 
-### Browser Validation (requires manual browser test)
-- [ ] Lighthouse scores meet targets — NOT VERIFIED (no browser/Lighthouse audit run)
-- [ ] CSP response headers on deployed URLs — **NOT VERIFIED (no deployment authorized)**; policy must be re-checked against real Cloudflare Pages responses
-- [ ] Site still functions correctly under enforced CSP (console free of CSP violations) — NOT VERIFIED (requires browser test)
+### Browser Validation (executed on local harness — headless Chrome, `dist/` served with `dist/_headers` enforced)
+- [x] Site functions correctly under enforced CSP — ✅ VERIFIED (local browser test, BGO-S5-QA-02): **0 CSP violations / 0 CSP console errors** across all pages; islands hydrate; SW registers; search, filters, toasts, contact form all work. NOTE: headers were applied by the local harness server, not by Cloudflare Pages.
+- [ ] CSP response headers on deployed URLs — **NOT VERIFIED (no deployment authorized)**; must be re-checked against real Cloudflare Pages responses before launch
+- [ ] Lighthouse scores meet targets — NOT VERIFIED (no Lighthouse audit run)
 - [ ] og:image / brand assets pending (M8)
 - [ ] Cross-browser testing preparation (documentation ready)
 
@@ -99,12 +105,14 @@
 - npx astro sync: ✅ Passed
 - npx eslint src: ✅ Passed
 - npx eslint public scripts (sw.js, sw-register.js, contact-form.js, tour-filter.js): ✅ Passed
-- CSP build-output audit (scripted): ✅ 0 inline scripts, 0 inline `style=` attributes, 0 inline `<style>` blocks, 0 inline event handlers, 0 `javascript:` URLs across all 6 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
-- Browser testing: ❌ NOT VERIFIED (no Playwright/Puppeteer installed; CSP enforcement, offline/SW install behavior require manual browser test)
+- CSP build-output audit (scripted): ✅ inline payload set = 3 island runtime scripts + 1 island `<style>`, all hash-allowed via build-time injection; 0 inline `style=` attributes, 0 inline event handlers, 0 `javascript:` URLs across all 6 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
+- Browser QA (BGO-S5-QA-02, local harness: headless Chrome + system Chrome, `dist/` served with `dist/_headers` enforced incl. injected hashes; viewports 390×844 and 1280×900): ✅ **18/18 assertions passed** — security headers present on responses; SW registers under CSP; 0 CSP violations/console errors; islands hydrate; S3-10/S3-11/S3-12 interactions; S4-3/S4-4/S4-5 functional; `/sw.js` + `/manifest.json` no-cache. Harness was ad-hoc (puppeteer-core outside the repo — not a committed dependency); evidence recorded here.
+- NOT covered by local browser QA: real devices/other browsers, offline-mode simulation, install prompt (icons missing), Lighthouse, screen-reader audit, production header delivery by Cloudflare Pages.
 
 ## Final Notes
-- Sprint 4 (Product Catalogue, Search & PWA) **closed at commit `e1896e4`** (implementation `a65ff3d`; remediation `b4c231d`, `b50bfe4`, `b8270ca`, `7faf6eb`; CI gate fix `e1896e4`). Sprint 5 baseline: `e1896e4`.
-- Sprint 5 in progress (BGO-S5-SECURITY-01: CSP + security headers). CSP is configured in source and build output only — **not claimed active in production** (no deployment authorized).
+- Sprint 4 (Product Catalogue, Search & PWA) **closed at commit `e1896e4`** (implementation `a65ff3d`; remediation `b4c231d`, `b50bfe4`, `b8270ca`, `7faf6eb`; CI gate fix `e1896e4`).
+- Sprint 5 in progress: BGO-S5-SECURITY-01 (CSP + security headers) at `fdaa629`; BGO-S5-QA-02 (hydration + CSP runtime browser QA) on top. CSP is configured in source and verified locally under an enforced-policy harness — **not claimed active in production** (no deployment authorized).
+- SearchPill is rendered on every page via `Header.astro` (Global Search Pill, AD-12) plus once more on the `/tours` listing. S3-1 acceptance criteria text says "Home page" — current placement decision confirmed workable; Owner may revisit with HeroHomepage spec (M1).
 - PWA foundation implemented but requires icon assets (M16); cache version is `baligo-pwa-v3` (precaches `/offline/offline.css`) and must be bumped when precache contents change.
 - Client-side search/filter fully functional with 8-approved-category taxonomy.
 - Content collection schema validated with zod; AD-10 taxonomy aligned (8 approved, `nature` PROPOSED). `content/categories.json` now separates approved `categories` from `proposedThemes`.

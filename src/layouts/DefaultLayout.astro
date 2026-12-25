@@ -13,5 +13,7 @@ const { title, description } = Astro.props
     <slot />
   </main>
   <Footer />
-  <MobileBottomNav />
+  <!-- client:idle — Saved/Trips/Profile toasts (S3-11) need React hydration;
+       idle hydration keeps the main thread free during initial page load (INP target) -->
+  <MobileBottomNav client:idle />
 </BaseLayout>

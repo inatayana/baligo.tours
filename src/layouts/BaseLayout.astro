@@ -31,7 +31,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
          Astro inlines small bundled scripts, so this must stay an is:inline src tag. -->
     <script is:inline src="/scripts/sw-register.js" defer></script>
   </head>
-  <body class="flex flex-col h-full items-center justify-center gap-6">
+  <!-- [justify-content:safe_center]: plain justify-center pushed the header above the
+       viewport when page content exceeded the viewport height (unreachable Global Search
+       Pill — AD-12). safe center centers when content fits and falls back to top alignment
+       when it overflows. (Tailwind 3.4 rejects the justify-[safe_center] value form.) -->
+  <body class="flex flex-col h-full items-center [justify-content:safe_center] gap-6">
     <slot />
   </body>
 </html>
