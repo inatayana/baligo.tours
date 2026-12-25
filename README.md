@@ -10,6 +10,7 @@
 | `npm ci` | Install exact locked dependencies |
 | `npm run dev` | Local dev server (Astro) |
 | `npm run build` | Production build → `astro build` → CSP hash injection (`scripts/update-csp-hashes.mjs`) → SEO audit gate (`scripts/audit-seo.mjs`); output in `dist/` |
+| `npm run clean` | Remove regenerable build artifacts only — `dist/`, `.astro/`, `node_modules/.vite` (Vite dep cache). Preserves all source/content/deps; use `-- --dry-run` to preview. Regenerate via `npm run build` / `astro sync`; safe to run anytime no dev server is running |
 | `npm run lint` | ESLint (CI step) |
 | `npx tsc --noEmit` | TypeScript check |
 | `npx astro sync` | Regenerate Astro types |
