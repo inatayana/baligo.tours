@@ -3,7 +3,8 @@ import astroParser from 'astro-eslint-parser'
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/', 'mockups/', 'docs/']
+    // dist/ and .astro/ are generated output — never lint them (CI runs `eslint .`)
+    ignores: ['node_modules/', 'mockups/', 'docs/', 'dist/', '.astro/']
   },
   ...tseslint.configs.recommended,
   {

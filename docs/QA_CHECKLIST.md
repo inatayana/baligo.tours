@@ -93,6 +93,7 @@
 - npx astro sync: ✅ Passed
 - npx tsc --noEmit: ✅ Passed
 - npx eslint src: ✅ Passed
+- npm run lint (`eslint .`, the CI step): ✅ Passed (after adding generated `dist/` and `.astro/` to eslint ignores — previously failed on build artifacts, which also explains the failed CI run on main)
 - Build output inspection: ✅ titles/descriptions/canonicals present on all 6 pages; single H1 per page; robots.txt and sitemap-index.xml in dist/
 - Browser testing: ❌ NOT VERIFIED (no Playwright/Puppeteer installed; offline/SW install behavior requires manual browser test)
 
