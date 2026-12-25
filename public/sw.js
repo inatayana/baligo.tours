@@ -1,4 +1,10 @@
-const CACHE_NAME = 'baligo-pwa-v1';
+// BaliGO service worker — cache-first with offline HTML fallback (Sprint 4 PWA foundation).
+// CACHE_VERSION must be bumped whenever the precache list or site content changes:
+// the activate handler purges older caches, so returning clients get fresh pages.
+const CACHE_NAME = 'baligo-pwa-v2';
+
+// Precache list must match actual dist/ output (Astro static build).
+// When a new tour slug is added, add it here AND bump CACHE_NAME.
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -21,13 +27,13 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    })
+    caches
+      .keys()
+      .then((keys) => {
+        return Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+      })
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -40,25 +46,27 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
 
-      return fetch(event.request).then((response) => {
-        // Cache valid GET responses for static assets only
-        if (response.ok && response.status === 200) {
-          try {
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, response.clone());
-            });
-          } catch {}
-        }
-        return response;
-      }).catch(() => {
-        // Fetch failed (network error / offline). Do NOT retry the same failed request.
-        if (isHTML) {
-          // Return offline fallback for HTML navigation failures
-          return caches.match('/offline/index.html').then((fallback) => fallback || caches.match('/index.html'));
-        }
-        // For non-HTML assets, return cached copy if available, else best effort
-        return caches.match(event.request);
-      });
+      return fetch(event.request)
+        .then((response) => {
+          // Runtime-cache only successful same-origin (basic) responses.
+          if (response.ok && response.type === 'basic') {
+            const clone = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(event.request, clone))
+              .catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => {
+          // Fetch failed (network error / offline). Do NOT retry the same failed request.
+          if (isHTML) {
+            // Return offline fallback for HTML navigation failures
+            return caches.match('/offline/index.html').then((fallback) => fallback || caches.match('/index.html'));
+          }
+          // For non-HTML assets, return cached copy if available, else best effort
+          return caches.match(event.request);
+        });
     })
   );
 });

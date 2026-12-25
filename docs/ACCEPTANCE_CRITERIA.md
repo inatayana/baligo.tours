@@ -25,7 +25,7 @@ All criteria must be met for a sprint to be considered complete.
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
 | S1-1 | Brand messaging approved | Brand doc | PO reviews | AD-1, AD-2, AD-3, AD-4, AD-12 approved and documented |
-| S1-2 | Product structure defined | Eight categories (AD-10) | PO reviews | BaliGO Tours, Experiences, Activities, Culinary, Workshops & Classes, Nature, Retreats, Mobility, Hospitality documented |
+| S1-2 | Product structure defined | Eight categories (AD-10) | PO reviews | BaliGO Tours, Experiences, Activities, Culinary, Workshops & Classes, Retreats, Mobility, Hospitality documented (Nature = proposed secondary discovery theme, not an approved primary category) |
 | S1-3 | Sitemap approved | Sitemap doc | PO reviews | Page hierarchy matches AD-12 navigation structure |
 | S1-4 | Wireframes approved | Wireframes doc | PO reviews | All page wireframes complete with AD-12 navigation |
 | S1-5 | User journey mapped | Key flows | PO reviews | Search, tour discovery, inquiry flows documented |
@@ -68,7 +68,7 @@ All criteria must be met for a sprint to be considered complete.
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S4-1 | Content collection configured | Astro config | `npm run dev` | `src/content/tours/` recognized with nine-category schema |
+| S4-1 | Content collection configured | Astro config | `npm run dev` | `src/content/tours/` recognized with eight-category schema (AD-10 approved slugs only; `nature` excluded — PROPOSED) |
 | S4-2 | Tour listing renders | `/tours` | Visit page | All tours from collection display as cards with filters |
 | S4-3 | Tour detail renders | `/tours/[slug]` | Visit valid slug | Correct tour title, description, facts, CTA shown |
 | S4-4 | Filter bar works | Tours listing | Select filters | Results update (client-side for static build) |

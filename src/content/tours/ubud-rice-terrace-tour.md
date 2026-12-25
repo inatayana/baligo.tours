@@ -31,9 +31,8 @@ images:
   - ubud-rice-terrace-1.jpg
 ---
 
-# Ubud Rice Terrace Sunrise Trek
-
 <!-- [PLACEHOLDER: Sample tour content for Sprint 4 scaffolding. Product Owner to supply final copy, images, and operational details before launch.] -->
+<!-- Body format: overview prose only (no title heading — the page renders the title from frontmatter). -->
 
 Start your day with a breathtaking sunrise over the Ubud rice terraces.
 

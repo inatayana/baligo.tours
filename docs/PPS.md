@@ -205,7 +205,9 @@ Home (/)
 - Current: In-memory state only, no URL params
 - Future: `?where=&when=&what=&who=` for shareable links
 
-## 6. Product Catalogue and Nine Approved BaliGO Categories
+## 6. Product Catalogue and Eight Approved BaliGO Categories
+
+> AD-10 (approved): eight customer-facing categories. Nature is a proposed secondary discovery/filter theme pending PO confirmation — not an approved primary category (see `DECISION_LOG.md` AD-10).
 
 ### Category Definitions (AD-10)
 

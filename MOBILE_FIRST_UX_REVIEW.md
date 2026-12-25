@@ -36,7 +36,7 @@
 
 ## 2. Discoverability of Content
 
-### Nine Categories (AD-10)
+### Eight Approved Categories (AD-10)
 | Category | Filter Chip | Tour Detail Access |
 |----------|-------------|-------------------|
 | BaliGO Tours | Tours | ✅ |
@@ -44,16 +44,17 @@
 | BaliGO Activities | Activities | ✅ |
 | BaliGO Culinary | Culinary | ✅ |
 | BaliGO Crafted | Crafted | ✅ |
-| BaliGO Nature | Nature | ✅ |
 | BaliGO Retreats | Retreats | ✅ |
 | BaliGO Mobility | Mobility | ✅ |
 | BaliGO Hospitality | Hospitality | ✅ |
+
+**Nature** is a proposed secondary discovery/filter theme (PROPOSED pending PO confirmation), not an approved primary category (AD-10).
 
 ### Discoverability Assessment
 
 | Aspect | Finding | Severity |
 |--------|---------|----------|
-| **Category visibility** | All 9 chips visible in filter bar (WIREFRAMES §3) | ✅ Good |
+| **Category visibility** | All 8 approved category chips visible in filter bar (implemented `FilterBar` ships the 8 approved AD-10 categories) | ✅ Good |
 | **Tour card info** | Image, title, location, duration, price placeholder (WIREFRAMES §2.3) | ✅ Good |
 | **Filter + Sort** | Chips + Sort dropdown (Price, Duration, Name) | ✅ Good |
 | **Search integration** | Global Search Pill filters WHERE/WHEN/WHAT/WHO | ✅ Good |
@@ -71,7 +72,7 @@
 |-------|------|-----------------|
 | WHERE | Text/Autocomplete | Collapsed to icon/single-line |
 | WHEN | Date/Range | Native date picker |
-| WHAT | Select (9 categories + All) | Dropdown |
+| WHAT | Select (8 approved categories + All) | Dropdown |
 | WHO | Number Select (1-10+) | Stepper |
 
 ### Current Mobile Behavior (WIREFRAMES §2.2)
@@ -147,7 +148,7 @@
 | CTA | Link → Tour Detail | ✅ |
 
 ### Filter Bar (PPS §6.3, WIREFRAMES §3)
-- **Chips**: All + 9 categories (single-select per Architect default)
+- **Chips**: All + 8 approved categories (single-select per Architect default; Nature is a proposed secondary theme, not a filter chip)
 - **Sort**: Price low→high, high→low; Duration; Name
 - **Mobile**: Horizontal scroll or stack vertically
 

@@ -41,7 +41,7 @@ Home (/)
 ### Global Search Pill (All Pages — Mobile & Desktop)
 - WHERE (location input)
 - WHEN (date input)
-- WHAT (activity/category select — mapped to nine AD-10 categories)
+- WHAT (activity/category select — mapped to the eight approved AD-10 categories)
 - WHO (traveler count select)
 
 ### Mobile Bottom Navigation (Mobile Only)

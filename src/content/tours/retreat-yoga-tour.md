@@ -36,7 +36,8 @@ images:
   - retreat-yoga-tour-1.jpg
 ---
 
-# Retreat Yoga & Wellness Tour
+<!-- [PLACEHOLDER: Sample tour content for Sprint 4 scaffolding. Product Owner to supply final copy, images, and operational details before launch.] -->
+<!-- Body format: overview prose only (no title heading — the page renders the title from frontmatter). -->
 
 Escape to Ubud's hillside for a peaceful yoga retreat. Join guided sessions on the mountain ridge, enjoy meditation amidst nature sounds, and unwind with healthy breakfasts.
 

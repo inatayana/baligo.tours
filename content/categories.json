@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$comment": "AD-10 approved slugs (8 of 9). nature is PROPOSED pending PO confirmation.",
+  "$comment": "AD-10 (approved): eight BaliGO-prefixed customer-facing categories. 'nature' is a PROPOSED secondary discovery/filter theme pending PO confirmation — NOT an approved primary category (see docs/DECISION_LOG.md AD-10).",
   "categories": [
     {
       "slug": "tours",
@@ -8,7 +8,8 @@
       "displayLabel": "Tours & Sightseeing",
       "filterChipLabel": "Tours & Sightseeing",
       "description": "Guided day trips and multi-day tours",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "experiences",
@@ -16,7 +17,8 @@
       "displayLabel": "Culture & Local Experiences",
       "filterChipLabel": "Culture & Local Experiences",
       "description": "Immersive cultural and local experiences",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "activities",
@@ -24,7 +26,8 @@
       "displayLabel": "Activities & Adventures",
       "filterChipLabel": "Activities & Adventures",
       "description": "Adventure, sports, and outdoor activities",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "culinary",
@@ -32,7 +35,8 @@
       "displayLabel": "Food & Culinary Experiences",
       "filterChipLabel": "Food & Culinary Experiences",
       "description": "Food tours, cooking classes, dining",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "crafted",
@@ -40,7 +44,8 @@
       "displayLabel": "Workshops & Classes",
       "filterChipLabel": "Workshops & Classes",
       "description": "Workshops, artisan visits, handmade goods",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "retreats",
@@ -48,7 +53,8 @@
       "displayLabel": "Retreats & Wellness",
       "filterChipLabel": "Retreats & Wellness",
       "description": "Wellness, yoga, meditation retreats",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "mobility",
@@ -56,7 +62,8 @@
       "displayLabel": "Transfers & Private Transport",
       "filterChipLabel": "Transfers & Private Transport",
       "description": "Transport, transfers, mobility services",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "approved"
     },
     {
       "slug": "hospitality",
@@ -64,15 +71,20 @@
       "displayLabel": "In-Villa & Hotel Services",
       "filterChipLabel": "In-Villa & Hotel Services",
       "description": "Accommodation, stays, hospitality services",
-      "icon": "icon-placeholder"
-    },
+      "icon": "icon-placeholder",
+      "status": "approved"
+    }
+  ],
+  "proposedThemes": [
     {
       "slug": "nature",
       "name": "Nature & Landscapes",
       "displayLabel": "Nature & Landscapes",
       "filterChipLabel": "Nature & Landscapes",
       "description": "Nature walks, scenic drives, landscapes",
-      "icon": "icon-placeholder"
+      "icon": "icon-placeholder",
+      "status": "proposed",
+      "note": "Secondary discovery/filter theme only. Pending PO confirmation; excluded from the approved primary category schema (src/content.config.ts) and filter UI."
     }
   ]
 }

@@ -45,7 +45,8 @@ images:
   - culinary-food-tour-1.jpg
 ---
 
-# Culinary Bali Food Tour
+<!-- [PLACEHOLDER: Sample tour content for Sprint 4 scaffolding. Product Owner to supply final copy, images, and operational details before launch.] -->
+<!-- Body format: overview prose only (no title heading — the page renders the title from frontmatter). -->
 
 Explore the flavors of Bali with a guided culinary journey through Ubud and Seminyak. Learn to cook authentic Balinese dishes with a local chef, visit a bustling market, and savor a tasting menu of traditional dishes.
 

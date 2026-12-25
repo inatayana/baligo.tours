@@ -26,7 +26,7 @@
 | AD-7 | Hosting | Cloudflare Pages |
 | AD-8 | Architecture | Static-first, islands architecture |
 | AD-9 | MVP Exclusions | No Supabase/Auth, no Midtrans, no booking engine, no user authentication |
-| AD-10 | Strategic Business Categories | Nine BaliGO-prefixed categories |
+| AD-10 | Strategic Business Categories | Eight BaliGO-prefixed customer-facing categories: BaliGO Tours, BaliGO Experiences, BaliGO Activities, BaliGO Culinary, BaliGO Workshops & Classes, BaliGO Retreats, BaliGO Mobility, BaliGO Hospitality (Nature is a secondary discovery attribute, not a customer-facing primary category) |
 | AD-11 | PWA | Approved product requirement |
 | AD-12 | Mobile-first UX/Navigation | Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets |
 
@@ -86,7 +86,7 @@
 | Sprint 5 | Content, SEO, Security & QA | Content integration, CSP, accessibility, performance |
 | Sprint 6 | Launch Readiness | Cross-browser testing, production deployment |
 
-**Current Phase**: Sprint 4 — Product Catalogue, Search & PWA
+**Current Phase**: Sprint 5 — Content Integration, SEO, Security & QA (Sprint 4 closed at commit b8270ca)
 
 ## 7. Scope Control and Change Management
 
@@ -165,7 +165,7 @@ Before declaring any work complete:
 - Evidence-based reporting only; no unsupported claims
 - Independent verification of test results
 
-## 14. Reporting Format
+## 15. Reporting Format
 
 All agent outputs must include:
 - Execution summary
