@@ -1,0 +1,5 @@
+# BaliGO robots.txt — pre-launch static site (Sprint 5, S5-4)
+User-agent: *
+Allow: /
+
+Sitemap: https://baligo.tours/sitemap-index.xml

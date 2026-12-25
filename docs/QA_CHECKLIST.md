@@ -31,9 +31,10 @@
 - [x] Filter bar works (category filtering, 8 approved categories only)
 - [x] Search functionality works (client-side filtering via search-filters CustomEvent)
 - [x] Invalid slug 404s handled
-- [x] PWA service worker registers and caches assets (cache-first strategy, precache matches dist/ output)
+- [x] PWA service worker implemented with cache-first strategy; precache list matches dist/ output (runtime install/caching behavior NOT VERIFIED in browser)
 - [x] Offline fallback page exists (`/offline/index.html`)
-- [x] Web app manifest valid (manifest.json with correct structure, 9 icon sizes declared)
+- [x] Web app manifest structure valid (8 icon sizes declared; **icon files NOT present in repo — M16 pending**, so installability cannot currently work)
+- [x] Tour detail Overview renders markdown body (fixed: `description`/`groupSize` fields did not exist in schema and rendered empty)
 - [ ] **S4-11** CSP headers configured (pending PO review of Cloudflare Pages `_headers`)
 - [x] 404 for invalid tour slugs verified
 
@@ -47,11 +48,17 @@
 ---
 
 ## Sprint 5 — Content Integration, SEO, Security & QA
+
+### Code / Build Inspection (source-level, build validation)
 - [ ] All content finalized (pending PO content delivery)
-- [ ] SEO meta tags per page (pending)
-- [ ] Sitemap and robots.txt generated (verified)
-- [ ] Lighthouse scores meet targets (pending)
-- [ ] Security audit completed (no secrets, no user data, CSP configured)
+- [x] SEO meta tags per page: charset, viewport, title, description, canonical, Open Graph, theme-color in `BaseLayout.astro`; per-page titles/descriptions wired (index, tours, tour detail, contact) — build output inspection
+- [x] Sitemap generated (`dist/sitemap-index.xml` via @astrojs/sitemap)
+- [x] robots.txt present in build output (`public/robots.txt` with sitemap reference)
+
+### Browser Validation (requires manual browser test)
+- [ ] Lighthouse scores meet targets — NOT VERIFIED (no browser/Lighthouse audit run)
+- [ ] Security audit completed (no secrets, no user data, CSP configured) — code inspection only; CSP response headers NOT VERIFIED (no deployment)
+- [ ] og:image / brand assets pending (M8)
 - [ ] Cross-browser testing preparation (documentation ready)
 
 ## Sprint 6 — Launch Readiness
@@ -81,17 +88,19 @@
 - [ ] Mega Menu content mapping (pending PO)
 
 ## Validation Results
-- npm ci: ✅ Passed
-- npm run build: ✅ Passed (6 pages)
+- npm ci: ✅ Passed (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision)
+- npm run build: ✅ Passed (6 pages; sitemap-index.xml + robots.txt in dist/)
+- npx astro sync: ✅ Passed
 - npx tsc --noEmit: ✅ Passed
 - npx eslint src: ✅ Passed
+- Build output inspection: ✅ titles/descriptions/canonicals present on all 6 pages; single H1 per page; robots.txt and sitemap-index.xml in dist/
 - Browser testing: ❌ NOT VERIFIED (no Playwright/Puppeteer installed; offline/SW install behavior requires manual browser test)
 
 ## Final Notes
-- All Sprint 4 implementation completed and pushed to GitHub commit **b50bfe4**.
-- PWA foundation implemented but requires icon assets and SW strategy finalization.
+- Sprint 4 implementation completed at commit **a65ff3d**; remediation closed at commit **b8270ca** (precache/offline fix **b50bfe4**).
+- PWA foundation implemented but requires icon assets (M16) and SW strategy finalization; cache version is `baligo-pwa-v2` and must be bumped when precache contents change.
 - Client-side search/filter fully functional with 8-approved-category taxonomy.
-- Content collection schema validated with zod; AD-10 taxonomy aligned (8 approved, `nature` PROPOSED).
-- Sample tour content clearly marked as `[PLACEHOLDER]`.
-- AGENTS.md Current Phase = Sprint 4 preserved.
+- Content collection schema validated with zod; AD-10 taxonomy aligned (8 approved, `nature` PROPOSED). `content/categories.json` now separates approved `categories` from `proposedThemes`.
+- Sample tour content clearly marked as `[PLACEHOLDER]` (all three sample tours).
+- AGENTS.md Current Phase updated to Sprint 5 (Content Integration, SEO, Security & QA) after Sprint 4 closure.
 - QA checklist separated into Code/Build Inspection vs Browser Validation; no claims of deployment or production readiness.

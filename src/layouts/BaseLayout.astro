@@ -1,6 +1,32 @@
+---
+// Default meta description — placeholder copy pending PO (M1). Factual, no commercial claims.
+const DEFAULT_DESCRIPTION =
+  'Discover Bali Beyond the Ordinary. BaliGO tours and experiences: sightseeing, culture, activities, culinary, workshops, retreats, transfers and hospitality services.'
+
+const { title, description = DEFAULT_DESCRIPTION } = Astro.props
+
+// Canonical URL from the configured site origin (astro.config.mjs `site`).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+---
+
 <html lang="en" class="h-full">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FA055F" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
     <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph (og:image pending brand assets — M8) -->
+    <meta property="og:site_name" content="BaliGO" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js')

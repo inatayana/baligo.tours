@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/DefaultLayout.astro'
 import TourCard from '../../components/astro/TourCard.astro'
-import { getCollection, getEntry } from 'astro:content'
+import { getCollection, getEntry, render } from 'astro:content'
 
 export async function getStaticPaths() {
   const tours = await getCollection('tours')
@@ -14,9 +14,19 @@ export async function getStaticPaths() {
 const { slug } = Astro.props
 const tour = await getEntry('tours', slug)
 const allTours = await getCollection('tours')
+
+// Render the markdown body (the schema has no `description` frontmatter field).
+const { Content } = await render(tour)
+
+// Meta description derived from the body's first prose paragraph (placeholder copy pending PO).
+const firstParagraph = tour.body
+  .split('\n')
+  .map((line) => line.trim())
+  .find((line) => line.length > 0 && !line.startsWith('#') && !line.startsWith('<!--'))
+const metaDescription = (firstParagraph || tour.data.title).replace(/\*\*/g, '').slice(0, 155).trim()
 ---
 
-<Layout>
+<Layout title={`${tour.data.title} — BaliGO`} description={metaDescription}>
   <section class="max-w-4xl mx-auto py-8">
     <h1 class="text-3xl font-bold text-center">{tour.data.title}</h1>
 
@@ -38,7 +48,7 @@ const allTours = await getCollection('tours')
           <ul class="space-y-3 text-sm text-gray-600">
             <li>Duration: {tour.data.duration}</li>
             <li>Location: {tour.data.location}</li>
-            <li>Group Size: {tour.data.groupSize}</li>
+            <li>Group Size: {tour.data.group_size}</li>
             <li>Difficulty: {tour.data.difficulty}</li>
             <li>Price: {tour.data.price}</li>
           </ul>
@@ -72,7 +82,7 @@ const allTours = await getCollection('tours')
     <div class="prose mt-8">
       <h2 id="overview">Overview</h2>
       <article>
-        {tour.data.description}
+        <Content />
       </article>
 
       {tour.data.highlights && (
