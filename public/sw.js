@@ -52,8 +52,22 @@ self.addEventListener('fetch', (event) => {
   const acceptHeader = event.request.headers.get('Accept') || '';
   const isHTML = acceptHeader.includes('text/html');
 
+  // Precache keys use the .../index.html file form, but canonical navigations use
+  // the directory form (/tours/). Without normalization, caches.match('/tours/')
+  // misses the precached '/tours/index.html' and every non-home page falls back
+  // to the generic offline page instead of its precached content (BGO-S6 fix).
+  // Directory URLs are looked up under their file form; the bare request is
+  // still matched first so runtime-cached entries keep working unchanged.
+  function cacheLookup(request) {
+    const url = new URL(request.url);
+    if (url.pathname.endsWith('/')) {
+      return caches.match(url.origin + url.pathname + 'index.html');
+    }
+    return caches.match(request);
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    cacheLookup(event.request).then((cached) => {
       if (cached) return cached;
 
       return fetch(event.request)

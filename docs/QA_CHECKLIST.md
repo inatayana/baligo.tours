@@ -42,7 +42,7 @@
 ### Browser Validation (executed on local harness — headless Chrome, `dist/` served with `dist/_headers` enforced)
 - [x] Service worker registers under the enforced CSP (scope `/`) — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
 - [ ] Service worker install prompt behavior NOT VERIFIED — no install prompt (icons missing: M16)
-- [ ] Offline fallback behavior NOT VERIFIED — offline mode not simulated (page and `/offline/offline.css` are precached, but delivery offline was not tested)
+- [x] Offline fallback behavior — ✅ **VERIFIED LATER (BGO-S6-LAUNCH-READINESS-01, 7/7 offline tests)**: see the Sprint 6 launch checklist. Precached pages serve full content offline (incl. a service-worker cache-key normalization fix — canonical `/tours/` now resolves precached `/tours/index.html`); uncached routes serve the fallback page.
 - [ ] PWA installability NOT VERIFIED — icon files absent (M16 pending)
 - [ ] Accessibility audit — WCAG 2.2 AA target; code structure verified, full screen-reader test not performed
 - [ ] Responsive behavior at mobile breakpoints — spot-checked 390 px only; device matrix pending
@@ -101,14 +101,61 @@
 - [ ] og:image / brand assets pending (M8)
 - [ ] Cross-browser testing preparation (documentation ready)
 
-## Sprint 6 — Launch Readiness
-- [ ] Cross-browser testing passed (documentation ready)
-- [ ] Mobile device testing passed (documentation ready)
-- [ ] No horizontal scroll on mobile (verified)
-- [ ] Production deployment live at https://baligo.tours (not yet deployed)
-- [ ] DNS configured for baligo.tours (pending)
-- [ ] Post-launch monitoring setup (pending)
-- [ ] Product Owner sign-off required (pending)
+## Sprint 6 — Production Launch Checklist (BGO-S6-LAUNCH-READINESS-01)
+
+Status legend: **PASS** (verified at the stated level) · **FAIL** · **BLOCKED BY OWNER** (needs an LR decision/asset, see `docs/LAUNCH_READINESS.md`) · **NOT VERIFIED** (requires a real deployment or real devices).
+
+### Engineering gates (reproducible on every build)
+- [x] **PASS** — `npm ci` reproducible install (Node 24, `.nvmrc`; CI workflow aligned to 24) — verified BGO-S6
+- [x] **PASS** — `npm run build`: 14 pages, CSP hash injection, SEO audit gate (15 pages, 0 problems, 305 internal refs, 0 broken, 0 non-canonical)
+- [x] **PASS** — `npm run lint` (the CI step) — verified BGO-S6
+- [x] **PASS** — `npx tsc --noEmit` — verified BGO-S6
+- [x] **PASS** — `npx astro sync` — verified BGO-S6
+- [x] **PASS** — Canonical URLs, sitemap (10 indexable URLs), robots.txt (sitemap declared, `/offline/` disallowed), noindex policy (faq/privacy/terms/404 excluded) — build-audited every build
+- [x] **PASS** — Broken links & missing assets in HTML: none (audit-enforced); **BLOCKED BY OWNER**: `/icons/icon-*.png` (manifest, M16) and og:image (M8)
+
+### Security
+- [x] **PASS** (source + build + local-browser) — CSP `script-src 'self'` + hashes (no `unsafe-inline`), `style-src 'self'` + hash, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS; `/sw.js` + `/manifest.json` no-cache
+- [ ] **NOT VERIFIED** — CSP/security headers as delivered by Cloudflare Pages on `https://baligo.tours` (post-deploy smoke test)
+- [ ] **BLOCKED BY OWNER** — HSTS `includeSubDomains` subdomain-HTTPS confirmation (deployment-day item, LR-18)
+
+### PWA (AD-11)
+- [x] **PASS** — Service worker registers under enforced CSP; scope `/`
+- [x] **PASS** — **Offline capability browser-verified (BGO-S6, 7/7)**: precached pages serve **full content** offline for canonical directory URLs (SW cache-key normalization fix: `/tours/` → precached `/tours/index.html` — previously every non-home page fell back to the generic offline page); unknown routes serve the offline fallback; precached assets (CSS) serve offline; `response.fromServiceWorker()` asserted on all cached navigations
+- [ ] **BLOCKED BY OWNER** — Installability: manifest references 8 PNG icons that do not exist (M16 — Owner supplies icon assets; no code change needed)
+- [ ] **NOT VERIFIED** — Install prompt behavior on real devices (M16 + Rule 13: not required on every browser)
+
+### Responsive & mobile
+- [x] **PASS** (local-browser, spot viewports 390×844 + 1280×900) — no horizontal overflow observed; mobile bottom nav, SearchPill collapse/expand, safe-area padding
+- [ ] **NOT VERIFIED** — Full breakpoint matrix (640/768/1024/1280) and real-device matrix (iOS Safari, Android Chrome) — Sprint 6 manual QA
+
+### Accessibility
+- [x] **PASS** (automated) — axe-core: 0 violations across all 15 routes; Lighthouse Accessibility 100 (all routes, mobile + desktop)
+- [ ] **NOT VERIFIED** — Manual: screen reader (NVDA/VoiceOver/TalkBack), keyboard-only pass, 200% zoom, reduced-motion, real devices
+- [ ] **BLOCKED BY OWNER** — AD-12 44px touch-target review for FilterBar chips (~28px: passes WCAG 2.5.8 AA 24px minimum, below the project's 44px bar) and SearchPill toggle width — visual sizing trade-off, Owner call (see QA_CHECKLIST residuals)
+
+### Cloudflare Pages deployment configuration (Owner dashboard actions — LR-19)
+- [ ] **BLOCKED BY OWNER** — Create Pages project from GitHub repo (production branch `main` after merge), build command `npm run build`, output `dist`, root `/`, Node 24 (`.nvmrc` committed; or set `NODE_VERSION=24`)
+- [ ] **BLOCKED BY OWNER** — Custom domain `baligo.tours` + `www` handling; DNS on Cloudflare; SSL active
+- [ ] **NOT VERIFIED** — Production smoke tests (run after deploy, see below)
+
+### Production smoke test plan (execute after first deployment)
+1. `curl -sI https://baligo.tours/` → 200; CSP header present and hash-bearing; all security headers present
+2. `curl -sI https://baligo.tours/sw.js` and `/manifest.json` → `Cache-Control: public, max-age=0, must-revalidate`
+3. `curl -s https://baligo.tours/sitemap-index.xml` → reachable, lists `sitemap-0.xml`
+4. `https://baligo.tours/robots.txt` → `Allow: /`, `Disallow: /offline/`, sitemap line
+5. Navigate home, `/tours/`, one tour detail, one category page, `/contact/`, `/about/` → render correctly; console free of CSP violations (except the known M16 icon 404)
+6. Unknown URL (e.g. `/no-such-page/`) → CF Pages serves `/404.html` with a 404 status
+7. Lighthouse run against production URL (mobile): compare with lab baseline (CLS 0, A11y 100)
+8. After content decisions land: re-run Search Console submission (LR-21)
+
+### Rollback procedure
+- **Cloudflare Pages instant rollback**: Pages dashboard → project → Deployments → previous deployment → "Rollback to this deployment" (per-deployment, no rebuild needed). Because the site is static with no data layer, a rollback fully reverts code and content.
+- **Emergency header/policy change**: `_headers`/`robots.txt`/`noindex` are source files — a 1-line commit + push re-deploys in minutes.
+- **SW caveat**: returning visitors hold a cached `baligo-pwa-vN` until the SW byte-diff updates; the activate handler purges old caches. Emergency content rollback reaches PWA users on next SW check (documented in `public/sw.js`).
+
+### Analytics & Search Console
+- [ ] **BLOCKED BY OWNER** (LR-21) — none implemented (site is tracking-free); Search Console submission recommended after launch; analytics requires privacy decision (LR-05) first
 
 ## Unresolved Items (Owner Decisions)
 - [ ] Verified contact email (Footer, ContactForm)
@@ -128,7 +175,8 @@
 - [ ] Mega Menu content mapping (pending PO)
 
 ## Validation Results
-- npm ci: ✅ Passed at Sprint 5 start (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision; not re-run for BGO-S5-CONTENT-SEO-03 — **no dependency changes**; tsconfig gained `resolveJsonModule` only)
+- npm ci: ✅ Passed at Sprint 5 start (496 packages); **re-run fresh at BGO-S6-LAUNCH-READINESS-01 (Node 24) — reproducible install confirmed** (sharp install-script warnings are npm-11 policy notices only, unused by this build)
+- **npm audit (BGO-S6)**: 10 findings (2 low, 2 moderate, 5 high, 1 critical) — **all in build-time toolchain dependencies** (astro/esbuild/svgo/css-what/domutils/zod chains); none ship to the browser (static output only); advisories target Astro features not in use; the automated fix is a breaking astro@7 major — deferred to a post-launch upgrade task, Owner acknowledgment requested (LR-20)
 - npm run build: ✅ Passed (**14 pages**; `sitemap-index.xml` + `sitemap-0.xml`, `robots.txt`, `_headers` in dist/; build chain now: astro build → CSP hash injection → SEO audit)
 - npm run lint (`eslint .`, the CI step): ✅ Passed
 - npx tsc --noEmit: ✅ Passed
@@ -138,13 +186,13 @@
 - CSP build-output audit (scripted): ✅ inline payload set = 3 island runtime scripts + 1 island `<style>` + **8 inline JSON-LD data blocks (BGO-S5-CONTENT-SEO-03)**, all hash-allowed via build-time injection (11 script hashes + 1 style hash in `dist/_headers`); 0 inline `style=` attributes, 0 inline event handlers, 0 `javascript:` URLs across all 14 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
 - **SEO audit (`scripts/audit-seo.mjs`, every build): ✅ PASSED — 15 pages audited, 0 problems** (unique titles/descriptions/canonicals, canonical↔sitemap↔noindex consistency, sitemap coverage, 291 internal references resolved)
 - Browser QA (BGO-S5-QA-02 + BGO-S5-CONTENT-SEO-03, local harness: headless Chrome, `dist/` served with `dist/_headers` enforced incl. injected hashes; viewports 390×844 and 1280×900; sweep over all 15 routes): ✅ **25/25 assertions passed** — security headers present on responses; SW registers under CSP; 0 CSP violations/console errors (incl. inline JSON-LD); islands hydrate; S3-10/S3-11/S3-12 interactions; S4-3/S4-4/S4-5 functional; category pages, breadcrumbs, JSON-LD, noindex, footer links, 404 page verified; `/sw.js` + `/manifest.json` no-cache. Harness was ad-hoc (puppeteer-core outside the repo — not a committed dependency); evidence recorded here.
-- NOT covered by local browser QA: real devices/other browsers, offline-mode simulation, install prompt (icons missing), Lighthouse, screen-reader audit, production header delivery by Cloudflare Pages.
+- NOT covered by local browser QA: real devices/other browsers, install prompt (icons missing, M16), screen-reader audit, production header delivery by Cloudflare Pages. (Offline simulation was subsequently covered — see the BGO-S6 offline tests in the Sprint 6 launch checklist.)
 
 ## Final Notes
 - Sprint 4 (Product Catalogue, Search & PWA) **closed at commit `e1896e4`** (implementation `a65ff3d`; remediation `b4c231d`, `b50bfe4`, `b8270ca`, `7faf6eb`; CI gate fix `e1896e4`).
-- Sprint 5 in progress: BGO-S5-SECURITY-01 (CSP + security headers) at `fdaa629`; BGO-S5-QA-02 (hydration + CSP runtime browser QA) on top. CSP is configured in source and verified locally under an enforced-policy harness — **not claimed active in production** (no deployment authorized).
+- Sprint 5 complete: BGO-S5-SECURITY-01 (CSP) at `fdaa629`; BGO-S5-QA-02 (hydration + CSP runtime QA) at `a24f146`; BGO-S5-CONTENT-SEO-03 (SEO & content integration) at `d52dbfe`; BGO-S5-PERF-04 (performance + accessibility audit + SEO link remediation) at `a82b8e6`. CSP configured in source and verified locally under an enforced-policy harness — **not claimed active in production** (no deployment authorized).
 - SearchPill is rendered on every page via `Header.astro` (Global Search Pill, AD-12) plus once more on the `/tours` listing. S3-1 acceptance criteria text says "Home page" — current placement decision confirmed workable; Owner may revisit with HeroHomepage spec (M1).
-- PWA foundation implemented but requires icon assets (M16); cache version is `baligo-pwa-v3` (precaches `/offline/offline.css`) and must be bumped when precache contents change.
+- PWA foundation implemented; offline capability browser-verified at BGO-S6 (7/7). Icon assets still required for installability (M16). Cache version is `baligo-pwa-v5` (v4 was the last released version; v5 covers the BGO-S5-CONTENT-SEO-03 + PERF-04 content changes) and must be bumped when precache contents or site content change.
 - Client-side search/filter fully functional with 8-approved-category taxonomy.
 - Content collection schema validated with zod; AD-10 taxonomy aligned (8 approved, `nature` PROPOSED). `content/categories.json` now separates approved `categories` from `proposedThemes`.
 - Sample tour content clearly marked as `[PLACEHOLDER]` (all three sample tours).

@@ -1,7 +1,26 @@
 # BaliGO Digital Platform — Pre-Launch Website
 
-> BaliGO Tours — Pre-launch marketing website for Bali tour bookings.
-> **Sprint 0 — Planning phase only. No code, no deployment.**
+> BaliGO — Destination & Hospitality. Pre-launch marketing website for Bali tours and experiences (`baligo.tours`).
+> **Current status: implementation complete through Sprint 5; launch readiness package pending Owner decisions** (see `docs/LAUNCH_READINESS.md`).
+
+## Quick Start
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Install exact locked dependencies |
+| `npm run dev` | Local dev server (Astro) |
+| `npm run build` | Production build → `astro build` → CSP hash injection (`scripts/update-csp-hashes.mjs`) → SEO audit gate (`scripts/audit-seo.mjs`); output in `dist/` |
+| `npm run lint` | ESLint (CI step) |
+| `npx tsc --noEmit` | TypeScript check |
+| `npx astro sync` | Regenerate Astro types |
+
+- **Runtime**: Node 24 (`.nvmrc`; same version used by CI and verified by all Sprint 4–5 build/browser QA evidence).
+- **Hosting target**: Cloudflare Pages — build command `npm run build`, output directory `dist`, root `/` (dashboard configuration is an Owner action; see `docs/QA_CHECKLIST.md` production launch checklist).
+- **Approved scope** (AD-1..AD-12): static-first Astro + React islands, Tailwind, PWA, English-first, 8-category taxonomy. No backend, auth, payments, or booking engine.
+
+The sections below are the original Sprint 0 planning documentation, kept for history.
+
+## 1. Project Overview
 
 ## 1. Project Overview
 
