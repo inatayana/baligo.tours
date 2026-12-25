@@ -35,7 +35,7 @@
 - [x] Offline fallback page exists (`/offline/index.html`)
 - [x] Web app manifest structure valid (8 icon sizes declared; **icon files NOT present in repo — M16 pending**, so installability cannot currently work)
 - [x] Tour detail Overview renders markdown body (fixed: `description`/`groupSize` fields did not exist in schema and rendered empty)
-- [ ] **S4-11** CSP headers configured (pending PO review of Cloudflare Pages `_headers`)
+- [x] **S4-11** CSP headers configured in `public/_headers` (shipped in `dist/_headers`; code/build inspection). Deployed response headers **NOT VERIFIED** — no deployment authorized (see Sprint 5 section for policy detail).
 - [x] 404 for invalid tour slugs verified
 
 ### Browser Validation (requires manual browser test)
@@ -54,10 +54,14 @@
 - [x] SEO meta tags per page: charset, viewport, title, description, canonical, Open Graph, theme-color in `BaseLayout.astro`; per-page titles/descriptions wired (index, tours, tour detail, contact) — build output inspection
 - [x] Sitemap generated (`dist/sitemap-index.xml` via @astrojs/sitemap)
 - [x] robots.txt present in build output (`public/robots.txt` with sitemap reference)
+- [x] CSP + baseline security headers configured in `public/_headers` (BGO-S5-SECURITY-01): `script-src 'self'`/`style-src 'self'` (no `unsafe-inline`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: camera=(), microphone=(), payment=()`, HSTS; `/sw.js` + `/manifest.json` no-cache — build output inspection
+- [x] CSP build-output compatibility verified: 0 inline scripts (SW registration + contact form externalized to `public/scripts/`), 0 inline `style=` attributes (AD-12 44px/safe-area now Tailwind classes), 0 inline `<style>` blocks (offline CSS externalized; `inlineStylesheets: 'never'`), 0 inline event handlers, 0 `javascript:` URLs
+- [x] `_headers` ships in build output (`dist/_headers`) — moved from repo root (root file was never copied to `dist/`)
 
 ### Browser Validation (requires manual browser test)
 - [ ] Lighthouse scores meet targets — NOT VERIFIED (no browser/Lighthouse audit run)
-- [ ] Security audit completed (no secrets, no user data, CSP configured) — code inspection only; CSP response headers NOT VERIFIED (no deployment)
+- [ ] CSP response headers on deployed URLs — **NOT VERIFIED (no deployment authorized)**; policy must be re-checked against real Cloudflare Pages responses
+- [ ] Site still functions correctly under enforced CSP (console free of CSP violations) — NOT VERIFIED (requires browser test)
 - [ ] og:image / brand assets pending (M8)
 - [ ] Cross-browser testing preparation (documentation ready)
 
@@ -88,20 +92,22 @@
 - [ ] Mega Menu content mapping (pending PO)
 
 ## Validation Results
-- npm ci: ✅ Passed (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision)
-- npm run build: ✅ Passed (6 pages; sitemap-index.xml + robots.txt in dist/)
-- npx astro sync: ✅ Passed
+- npm ci: ✅ Passed at Sprint 5 start (496 packages; 10 npm audit findings noted — dev dependency chain, remediation deferred to PO decision; not re-run for BGO-S5-SECURITY-01 — no dependency changes)
+- npm run build: ✅ Passed (6 pages; `sitemap-index.xml`, `robots.txt`, `_headers` in dist/)
+- npm run lint (`eslint .`, the CI step): ✅ Passed
 - npx tsc --noEmit: ✅ Passed
+- npx astro sync: ✅ Passed
 - npx eslint src: ✅ Passed
-- npm run lint (`eslint .`, the CI step): ✅ Passed (after adding generated `dist/` and `.astro/` to eslint ignores — previously failed on build artifacts, which also explains the failed CI run on main)
-- Build output inspection: ✅ titles/descriptions/canonicals present on all 6 pages; single H1 per page; robots.txt and sitemap-index.xml in dist/
-- Browser testing: ❌ NOT VERIFIED (no Playwright/Puppeteer installed; offline/SW install behavior requires manual browser test)
+- npx eslint public scripts (sw.js, sw-register.js, contact-form.js, tour-filter.js): ✅ Passed
+- CSP build-output audit (scripted): ✅ 0 inline scripts, 0 inline `style=` attributes, 0 inline `<style>` blocks, 0 inline event handlers, 0 `javascript:` URLs across all 6 built pages; AD-12 CSS present (`min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`)
+- Browser testing: ❌ NOT VERIFIED (no Playwright/Puppeteer installed; CSP enforcement, offline/SW install behavior require manual browser test)
 
 ## Final Notes
-- Sprint 4 implementation completed at commit **a65ff3d**; remediation closed at commit **b8270ca** (precache/offline fix **b50bfe4**).
-- PWA foundation implemented but requires icon assets (M16) and SW strategy finalization; cache version is `baligo-pwa-v2` and must be bumped when precache contents change.
+- Sprint 4 (Product Catalogue, Search & PWA) **closed at commit `e1896e4`** (implementation `a65ff3d`; remediation `b4c231d`, `b50bfe4`, `b8270ca`, `7faf6eb`; CI gate fix `e1896e4`). Sprint 5 baseline: `e1896e4`.
+- Sprint 5 in progress (BGO-S5-SECURITY-01: CSP + security headers). CSP is configured in source and build output only — **not claimed active in production** (no deployment authorized).
+- PWA foundation implemented but requires icon assets (M16); cache version is `baligo-pwa-v3` (precaches `/offline/offline.css`) and must be bumped when precache contents change.
 - Client-side search/filter fully functional with 8-approved-category taxonomy.
 - Content collection schema validated with zod; AD-10 taxonomy aligned (8 approved, `nature` PROPOSED). `content/categories.json` now separates approved `categories` from `proposedThemes`.
 - Sample tour content clearly marked as `[PLACEHOLDER]` (all three sample tours).
-- AGENTS.md Current Phase updated to Sprint 5 (Content Integration, SEO, Security & QA) after Sprint 4 closure.
+- AGENTS.md Current Phase = Sprint 5 (Content Integration, SEO, Security & QA).
 - QA checklist separated into Code/Build Inspection vs Browser Validation; no claims of deployment or production readiness.

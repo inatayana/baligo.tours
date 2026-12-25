@@ -53,8 +53,7 @@ export function SearchPill() {
           aria-label={expanded ? 'Collapse search' : 'Expand search'}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="p-1 rounded-md hover:bg-gray-100 md:hidden"
-          style={{ minHeight: '44px' }}
+          className="p-1 rounded-md hover:bg-gray-100 md:hidden min-h-[44px]"
           ref={buttonRef}
         >
           {expanded ? '▲' : '▼'}

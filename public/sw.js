@@ -1,7 +1,7 @@
 // BaliGO service worker — cache-first with offline HTML fallback (Sprint 4 PWA foundation).
 // CACHE_VERSION must be bumped whenever the precache list or site content changes:
 // the activate handler purges older caches, so returning clients get fresh pages.
-const CACHE_NAME = 'baligo-pwa-v2';
+const CACHE_NAME = 'baligo-pwa-v3';
 
 // Precache list must match actual dist/ output (Astro static build).
 // When a new tour slug is added, add it here AND bump CACHE_NAME.
@@ -15,6 +15,7 @@ const STATIC_ASSETS = [
   '/tours/retreat-yoga-tour/index.html',
   '/manifest.json',
   '/offline/index.html',
+  '/offline/offline.css',
 ];
 
 self.addEventListener('install', (event) => {

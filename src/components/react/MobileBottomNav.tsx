@@ -17,14 +17,12 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-0 left-0 w-full border-t bg-white px-4 py-2 flex justify-around z-50 md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed bottom-0 left-0 w-full border-t bg-white px-4 py-2 flex justify-around z-50 md:hidden pb-[env(safe-area-inset-bottom)]"
     >
       <a
         href="/"
         aria-label="Discover"
-        className="text-xs text-[#FA055F] font-bold flex flex-col items-center gap-1 py-2 px-4"
-        style={{ minHeight: "44px" }}
+        className="text-xs text-[#FA055F] font-bold flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l9-9 9 9-9 9v-6H3v6z"/>
@@ -34,8 +32,7 @@ export function MobileBottomNav() {
       <a
         href="/tours"
         aria-label="Explore"
-        className="text-xs text-gray-500 flex flex-col items-center gap-1 py-2 px-4"
-        style={{ minHeight: "44px" }}
+        className="text-xs text-gray-500 flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m5 0v2M4 6h16M6 10v10a2 2 0 002 2h8a2 2 0 002-2V10M10 14h4"/>
@@ -48,8 +45,7 @@ export function MobileBottomNav() {
         aria-label="Saved — coming soon — requires account"
         title="This feature requires an account. Coming in a future release."
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
-        style={{ minHeight: "44px" }}
+        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,8 +59,7 @@ export function MobileBottomNav() {
         aria-label="Trips — coming soon — requires account"
         title="This feature requires an account. Coming in a future release."
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
-        style={{ minHeight: "44px" }}
+        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,8 +73,7 @@ export function MobileBottomNav() {
         aria-label="Profile — coming soon — requires account"
         title="This feature requires an account. Coming in a future release."
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed"
-        style={{ minHeight: "44px" }}
+        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

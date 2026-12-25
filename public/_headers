@@ -1,0 +1,19 @@
+# BaliGO — Cloudflare Pages security headers (Sprint 5: S5-7, BGO-S5-SECURITY-01)
+# This file lives in public/ so Astro copies it to dist/ (the Pages build output).
+# Applies to static assets only — this site has no Pages Functions.
+# Deployed header behavior: NOT VERIFIED (no deployment authorized yet).
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Service worker and manifest must always revalidate so browser/SW updates propagate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate

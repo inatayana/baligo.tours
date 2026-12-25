@@ -8,7 +8,12 @@
 - No user data collected or stored (static-only architecture).
 
 ## 2. CSP Headers
-- CSP configured via Cloudflare Pages `_headers`. Implementation details **pending** (CSP, caching, PWA implementation details remain explicitly pending per Rule 13).
+- CSP configured via Cloudflare Pages `_headers` (implemented in Sprint 5, BGO-S5-SECURITY-01). The file lives in `public/_headers` so the Astro build copies it into `dist/`, the Cloudflare Pages output directory.
+- **Policy** (no `unsafe-inline`):
+  `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`
+- **Baseline security headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), payment=()`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`. `/sw.js` and `/manifest.json` are served with `Cache-Control: public, max-age=0, must-revalidate` so updates propagate.
+- **Build-output compatibility (verified)**: zero inline scripts (SW registration and contact form are external same-origin files in `public/scripts/`), zero inline `style=` attributes (AD-12 44px touch targets and safe-area insets are Tailwind classes: `min-h-[44px]`, `pb-[env(safe-area-inset-bottom)]`), zero inline `<style>` blocks (offline page CSS externalized; `astro.config.mjs` sets `build.inlineStylesheets: 'never'`), zero inline event handlers.
+- **Deployed header behavior NOT VERIFIED** — no deployment is authorized yet; PO review of the deployed policy remains pending (D11).
 
 ## 3. Data Privacy
 - No user data collected or stored.
@@ -44,12 +49,12 @@
 - Total page weight < 500KB gzipped (initial load).
 
 ## 7. Sign-Off
-- [ ] No secrets/API keys in commits.
-- [ ] CSP headers via Cloudflare Pages `_headers` implemented (pending detail).
-- [ ] No user data stored.
+- [x] No secrets/API keys in commits (code inspection; static-only site, no secrets in build output).
+- [x] CSP headers via Cloudflare Pages `_headers` implemented (see Section 2; deployed behavior NOT VERIFIED).
+- [x] No user data stored (static-only architecture; contact form is frontend-only).
 
 ## 8. Decisions Requiring Confirmation
-- [ ] Exact CSP header configuration (pending).
-- [ ] Whether to implement caching (pending).
-- [ ] Whether PWA service worker registered (approved, details pending).
+- [x] Exact CSP header configuration — MVP baseline implemented (Section 2); PO review of deployed policy pending (D11).
+- [ ] Whether to implement caching (pending; SW runtime caching + `/sw.js`/`/manifest.json` no-cache headers implemented, broader caching strategy pending).
+- [ ] Whether PWA service worker registered (approved, details pending; registration implemented, browser behavior NOT VERIFIED).
 - [ ] Whether to use MDX for tour content or plain Markdown + frontmatter (future).

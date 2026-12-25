@@ -27,11 +27,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
 
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js')
-      }
-    </script>
+    <!-- External same-origin script: CSP script-src 'self' forbids inline scripts.
+         Astro inlines small bundled scripts, so this must stay an is:inline src tag. -->
+    <script is:inline src="/scripts/sw-register.js" defer></script>
   </head>
   <body class="flex flex-col h-full items-center justify-center gap-6">
     <slot />
