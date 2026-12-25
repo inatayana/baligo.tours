@@ -31,6 +31,9 @@ const categoryLinks = categories.categories
 
     <FilterBar categories={filterLabels} />
 
+    <!-- sr-only h2 keeps the heading order continuous (h1 -> h2 -> card h3s) for
+         screen readers and axe heading-order; no visual change. -->
+    <h2 class="sr-only">All tours</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" id="tour-grid">
       {tours.map((tour) => (
         <TourCard

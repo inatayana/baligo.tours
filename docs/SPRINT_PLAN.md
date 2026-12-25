@@ -146,15 +146,15 @@
 
 **Goal:** Content population, SEO, security hardening, accessibility, performance optimization.
 
-**Status (updated BGO-S5-CONTENT-SEO-03):** SEO meta, sitemap, robots, CSP, and the technical content-integration structure are implemented and build-audited (see `QA_CHECKLIST.md` Sprint 5 results). Final content itself (tours, FAQ, legal, about story, contact details) remains blocked on Product Owner input (M2–M6, M8, M16).
+**Status (updated BGO-S5-CONTENT-SEO-03 + BGO-S5-PERF-04):** SEO meta, sitemap, robots, CSP, the technical content-integration structure, and the automated performance/accessibility audits are implemented and build-audited (see `QA_CHECKLIST.md` Sprint 5 results). Final content itself (tours, FAQ, legal, about story, contact details) remains blocked on Product Owner input (M2–M6, M8, M16); manual accessibility QA and real-device/field verification remain for Sprint 6.
 
 ### Technical Tasks
 - Full content integration (replace all placeholders with final content) — **structure complete; final content blocked on PO (M2–M6)**
 - Add SEO meta tags (title, description, Open Graph) per page — ✅ done (all 14 pages, unique, build-audited; og:image pending M8)
 - Configure `sitemap.xml` and `robots.txt` generation — ✅ done (sitemap auto-generated; robots.txt static with `/offline/` disallowed)
 - Implement CSP headers via Cloudflare Pages `_headers` — ✅ done in source + build output + local browser verification (deployed behavior pending)
-- Performance audit and optimization (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — NOT VERIFIED (no Lighthouse audit run)
-- Accessibility audit (WCAG 2.2 AA target; D16 approved) — full audit pending
+- Performance audit and optimization (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — ✅ automated (BGO-S5-PERF-04): Lighthouse mobile+desktop on 5 routes — **CLS 0 everywhere**, desktop performance 100, mobile 91–97; LCP 2.6 s in lab-simulated 4G (0.1 s over target; unthrottled ~0.3–0.7 s); INP not lab-measurable (field metric) — TBT proxy 30–290 ms mobile; real-device field verification post-launch
+- Accessibility audit (WCAG 2.2 AA target; D16 approved) — ✅ automated (BGO-S5-PERF-04): axe-core 0 violations across all 15 routes; Lighthouse Accessibility 100 everywhere; **manual QA (screen reader, keyboard-only, real devices) still pending**
 - Security audit: no secrets, no user data, CSP configured — ✅ configured; deployed verification pending
 - Cross-browser testing preparation — pending
 

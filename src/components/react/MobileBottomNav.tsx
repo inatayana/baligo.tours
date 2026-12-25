@@ -22,7 +22,7 @@ export function MobileBottomNav() {
       <a
         href="/"
         aria-label="Discover"
-        className="text-xs text-[#FA055F] font-bold flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
+        className="text-xs text-[#C8044C] font-bold flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l9-9 9 9-9 9v-6H3v6z"/>
@@ -30,7 +30,7 @@ export function MobileBottomNav() {
         <span>Discover</span>
       </a>
       <a
-        href="/tours"
+        href="/tours/"
         aria-label="Explore"
         className="text-xs text-gray-500 flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
       >

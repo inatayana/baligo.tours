@@ -11,8 +11,11 @@
 //      canonical matches the sitemap URL. Coverage: every indexable page (not 404,
 //      not noindexed, not robots-disallowed) is listed.
 //   4. robots.txt declares the sitemap.
-//   5. Internal links resolve: every internal href/src in built HTML (a, img, script,
-//      link) maps to an existing dist file. No broken internal links.
+//   5. Internal links resolve AND use the target's canonical URL form: every internal
+//      href/src in built HTML (a, img, script, link) must map to an existing dist
+//      file and match its canonical form exactly — directory routes end with "/",
+//      bare files (e.g. /404) do not. Catches missing trailing slashes on internal
+//      links (BGO-S5-PERF-04 remediation).
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs'
 import { join, extname } from 'node:path'
 
@@ -241,7 +244,21 @@ console.log('\n[3] Internal link resolution (no broken internal links)')
         continue
       if (href.startsWith('/')) {
         checked++
-        if (!resolveFile(href)) fail(`broken internal link on ${p.relPath}: "${href}"`)
+        const resolved = resolveFile(href)
+        if (!resolved) {
+          fail(`broken internal link on ${p.relPath}: "${href}"`)
+          continue
+        }
+        // Trailing-slash / canonical-form consistency (BGO-S5-PERF-04): the
+        // reference must match the canonical URL form of the file it resolves
+        // to (directory routes end with "/", bare files do not).
+        const expected = fileToUrl(resolved.slice(DIST.length + 1))
+        const actual = SITE_ORIGIN + href.split(/[?#]/)[0]
+        if (actual !== expected) {
+          fail(
+            `non-canonical internal link on ${p.relPath}: "${href}" (canonical form: ${expected.replace(SITE_ORIGIN, '')})`
+          )
+        }
       } else {
         fail(`non-absolute internal link on ${p.relPath}: "${href}" (use root-relative /...)`)
       }

@@ -26,6 +26,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
     <link rel="manifest" href="/manifest.json" />
+    <!-- Placeholder favicon pending final brand assets (M8) — same pink/wordmark
+         treatment as the header logo; prevents a favicon.ico 404 console error. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph (og:image pending brand assets — M8) -->
     <meta property="og:site_name" content="BaliGO" />
@@ -47,11 +50,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
          Astro inlines small bundled scripts, so this must stay an is:inline src tag. -->
     <script is:inline src="/scripts/sw-register.js" defer></script>
   </head>
-  <!-- [justify-content:safe_center]: plain justify-center pushed the header above the
-       viewport when page content exceeded the viewport height (unreachable Global Search
-       Pill — AD-12). safe center centers when content fits and falls back to top alignment
-       when it overflows. (Tailwind 3.4 rejects the justify-[safe_center] value form.) -->
-  <body class="flex flex-col h-full items-center [justify-content:safe_center] gap-6">
+  <!-- No vertical centering on the body: centering caused a layout shift on every page
+       load (first-paint content is vertically centered while the document parses, then
+       jumps to the top once the full content exceeds the viewport — CLS ~0.097 on all
+       pages, BGO-S5-PERF-04). Top-aligned flow also permanently fixes the unreachable-
+       header bug from BGO-S5-QA-02 (plain justify-center pushed the header above the
+       viewport when content exceeded the viewport height). main is flex-1, so the
+       footer still sits at the bottom of the viewport on short pages. -->
+  <body class="flex flex-col h-full items-center gap-6">
     <slot />
   </body>
 </html>

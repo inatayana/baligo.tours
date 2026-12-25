@@ -27,7 +27,7 @@ const categoryMeta = categories.categories.find((c) => c.slug === category)
 >
   <div class="flex justify-between items-start">
     <h3 class="font-bold text-lg mb-2">{title}</h3>
-    {featured && <span class="text-xs font-bold text-white bg-[#FA055F] px-2 py-1 rounded-full">Featured</span>}
+    {featured && <span class="text-xs font-bold text-white bg-[#C8044C] px-2 py-1 rounded-full">Featured</span>}
   </div>
   <p class="text-gray-600 text-sm mb-1">{location}</p>
   {duration && <p class="text-gray-600 text-sm mb-1">Duration: {duration}</p>}
@@ -43,8 +43,8 @@ const categoryMeta = categories.categories.find((c) => c.slug === category)
     )
   }
   <a
-    href={`/tours/${slug}`}
-    class="mt-3 inline-block bg-[#FA055F] text-white px-4 py-2 rounded font-semibold text-sm"
+    href={`/tours/${slug}/`}
+    class="mt-3 inline-block bg-[#C8044C] text-white px-4 py-2 rounded font-semibold text-sm hover:bg-[#A60340]"
   >
     View Details
   </a>

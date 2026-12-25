@@ -17,22 +17,22 @@
 
 | Token | Hex | RGB | Usage | WCAG AA Contrast (on White) | WCAG AA Contrast (on Dark #171717) |
 |-------|-----|-----|-------|----------------------------|-----------------------------------|
-| `--color-brand-primary` | `#FA055F` | 250, 5, 95 | Primary actions, links, active states, primary CTA | 4.5:1 ✓ | 5.2:1 ✓ |
-| `--color-brand-primary-hover` | `#C8044C` | 200, 4, 76 | Hover states | 5.1:1 ✓ | 4.8:1 ✓ |
+| `--color-brand-primary` | `#FA055F` | 250, 5, 95 | Large/bold text, logos, decorative accents, focus rings (see note) | 3.99:1 ✗ (normal text) / ✓ ≥3:1 (large text & non-text UI) | 5.2:1 ✓ |
+| `--color-brand-primary-hover` | `#C8044C` | 200, 4, 76 | Hover states | 5.87:1 ✓ | 4.8:1 ✓ |
 | `--color-brand-primary-active` | `#960339` | 150, 3, 57 | Active/pressed states | 6.2:1 ✓ | 4.1:1 ✓ |
 | `--color-brand-50` | `#FEE6EF` | 254, 230, 239 | Light tint backgrounds, badges | 1.1:1 ✗ | 15.2:1 ✓ |
 | `--color-brand-100` | `#FECDDF` | 254, 205, 223 | Supporting tints, hover backgrounds | 1.3:1 ✗ | 13.8:1 ✓ |
 | `--color-brand-200` | `#FD9BBF` | 253, 155, 191 | Supporting tints, selected states | 1.8:1 ✗ | 10.2:1 ✓ |
 | `--color-brand-300` | `#FC699F` | 252, 105, 159 | Accent highlights | 2.6:1 ✗ | 7.1:1 ✓ |
 | `--color-brand-400` | `#FB377F` | 251, 55, 127 | Stronger accents | 3.4:1 ✗ | 5.4:1 ✓ |
-| `--color-brand-500` | `#FA055F` | 250, 5, 95 | Primary brand accent (same as primary) | 4.5:1 ✓ | 5.2:1 ✓ |
-| `--color-brand-600` | `#C8044C` | 200, 4, 76 | Darker primary (same as hover) | 5.1:1 ✓ | 4.8:1 ✓ |
+| `--color-brand-500` | `#FA055F` | 250, 5, 95 | Primary brand accent (same as primary) | 3.99:1 ✗ (normal text) / ✓ ≥3:1 (large text & non-text UI) | 5.2:1 ✓ |
+| `--color-brand-600` | `#C8044C` | 200, 4, 76 | **AA-safe small-text interactive color** (BGO-S5-PERF-04) + darker primary | 5.87:1 ✓ | 4.8:1 ✓ |
 | `--color-brand-700` | `#960339` | 150, 3, 57 | Darker primary (same as active) | 6.2:1 ✓ | 4.1:1 ✓ |
 | `--color-brand-800` | `#640226` | 100, 2, 38 | Very dark accents | 9.8:1 ✓ | 2.8:1 ✓ |
 | `--color-brand-900` | `#320113` | 50, 1, 19 | Deepest brand color | 14.2:1 ✓ | 1.9:1 ✗ |
 | `--color-brand-950` | `#23010D` | 35, 1, 13 | Near-black brand accent | 16.8:1 ✓ | 1.6:1 ✗ |
 
-> **Note**: Raspberry Red tints (50–400) fail WCAG AA on white backgrounds. Use only on dark backgrounds (`--color-surface-dark`, `--color-bg-dark`) or with sufficient overlay. Primary `#FA055F` meets WCAG AA on both white and dark mode backgrounds.
+> **Note (corrected, BGO-S5-PERF-04)**: Raspberry Red tints (50–400) fail WCAG AA on white backgrounds. Use only on dark backgrounds (`--color-surface-dark`, `--color-bg-dark`) or with sufficient overlay. **`#FA055F` measures 3.99:1 on white** (axe/Lighthouse-verified; this table previously claimed 4.5:1, which was incorrect) — it **fails AA for normal-size text** (4.5:1 required) and **passes for large text** (≥ 18.66px bold / 24px normal, 3:1 required) and non-text UI boundaries (3:1). Per the approved WCAG 2.2 AA target (D16), interactive small-text elements (buttons, badges, links, active nav labels) use `--color-brand-600` `#C8044C` (5.87:1 ✓) since BGO-S5-PERF-04; `#FA055F` is retained for large/bold text (logo, h1), decorative accents, and focus rings. Final palette remains pending Product Owner approval (M9).
 
 ### 1.2 Semantic Colors — Light Mode
 

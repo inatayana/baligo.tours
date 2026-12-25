@@ -85,7 +85,7 @@ export function SearchPill() {
         <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
         <input type="text" name="what" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
         <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
-        <button type="submit" className="bg-[#FA055F] text-white px-4 py-2 rounded hover:bg-[#C8044C]">Search</button>
+        <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340]">Search</button>
       </form>
     </div>
   );
