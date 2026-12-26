@@ -7,7 +7,7 @@
 - [x] Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile)
 - [x] Desktop Top Navigation renders
 - [x] Safe areas handled (CSS `env(safe-area-inset-bottom)`)
-- [x] All touch targets ≥ 44×44 px verified (source inspection)
+- [x] All touch targets ≥ 44×44 px verified (source inspection + headless-browser measurement, EXEC-03)
 - [x] Search flow unobstructed (no modal blocks input)
 - [x] Booking flow unobstructed (no fake completed controls)
 - [x] Non-functional controls clearly distinct from functional (Saved/Trips/Profile)
@@ -18,8 +18,16 @@
 ### Browser Validation (executed on local harness — headless Chrome via puppeteer-core, served `dist/` with `dist/_headers` enforced; see Validation Results)
 - [x] **S3-10** Contact form: empty submit shows all 4 validation errors; valid submit shows frontend-only placeholder message — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
 - [x] **S3-11** Saved/Trips/Profile tabs show "requires an account" toast on click (post-hydration) — ✅ VERIFIED (local browser test, BGO-S5-QA-02)
-- [x] **S3-12** Mobile Search Pill: expand sets `aria-expanded="true"` and focuses the WHERE input; Escape collapses and returns focus to the toggle — ✅ VERIFIED (local browser test at 390×844). Click-outside collapse NOT yet covered (requires manual test).
-- [ ] **S3-13** Responsive breakpoints at 640/768/1024/1280 px ❌ NOT VERIFIED | Spot-checked 390×844 and 1280×900 only; 640/768/1024 px breakpoints require manual browser resize testing.
+- [x] **S3-12** Mobile Search Pill: expand sets `aria-expanded="true"` and focuses the WHERE input; click-outside and Escape collapse and return focus to the toggle — ✅ VERIFIED (local headless Chrome at 390×844, EXEC-03; all four fields visible/44 px tall in expanded column, 0 horizontal overflow)
+- [x] **S3-13** Responsive breakpoints at 640/768/1024/1280 px — ✅ VERIFIED (EXEC-03 local headless Chrome matrix: 14 routes × 390/640/768/1024/1280 px, 0 horizontal overflow; mobile bottom nav visible <768 px, desktop top nav visible ≥768 px)
+
+### EXEC-03 CI Recovery & Sprint 3 Remediation Verification (2026-12-27)
+- [x] **CI dependency recovery** — `astro` floor aligned to `^5.18.2` in `package.json` + `package-lock.json`; resolved `astro@5.18.2` satisfies `@astrojs/tailwind@6.0.2` peer `^3 || ^4 || ^5`. `npm ci` PASS (Node 24.19.0 / npm 11.17.0; 496 packages; no `--force`/`--legacy-peer-deps`).
+- [x] **Engineering gates** — `npm run lint` PASS; `npx tsc --noEmit` PASS; `npm run build` PASS (14 pages, CSP hash injection, SEO audit 15 pages / 0 problems / 305 internal references).
+- [x] **Sprint 3 browser matrix (EXEC-03)** — headless Chrome against `dist/`, touch-target sweep at 390×844 and 1280×900 over 10 routes: 0 interactive elements <44×44 px (expanded mobile search fields 242×44 px, submit 242×44 px); S3-10 4 validation errors + placeholder feedback; S3-11 `aria-disabled="true"`, tooltip `Coming soon — requires account`, toast exact copy; S3-7/S3-8 booking CTA is a disabled `<button>` labelled `Book This Tour (Coming soon)`; S3-9 header/footer present on all 14 routes with identical footer link set.
+- [x] **Sprint 3 defect fixes applied** — header/search/filter layout overflow at 640–1024 px; mobile search expanded fields stack without overflow; SearchPill toggle, FilterBar chips, footer/breadcrumb/card/CTA links, contact inputs/submit, tour detail CTAs sized to ≥44×44 px; contact submit styled as CTA; Saved/Trips/Profile tooltip aligned to criteria text.
+- [ ] **Owner acceptance** — Sprint 3 is NOT marked ACCEPTED by EXEC-03; Owner acceptance review remains required. S3-1 wording ("fields visible on mobile and desktop") vs S3-12 (mobile collapsed by default) is recorded as an interpretation note for Owner clarification.
+- [ ] **Residual manual QA** — real-device touch-target verification, screen-reader/keyboard-only pass, and real-device breakpoint matrix remain future manual QA (not claimed by EXEC-03).
 
 ---
 
@@ -89,7 +97,7 @@
 ### Accessibility — residual manual QA (automated ≠ full WCAG compliance)
 - [ ] Screen-reader testing (NVDA/VoiceOver/TalkBack) — not performed
 - [ ] Keyboard-only navigation pass over all interactive elements — not performed (axe keyboard rules pass; real tab-through pending)
-- [ ] Real-device touch-target verification (AD-12 44 px: bottom nav ✓, SearchPill toggle height ✓ but width < 44 px; FilterBar chips ~28 px tall — pass WCAG 2.5.8 AA 24 px minimum, below the project's 44 px AD-12 bar) — Owner decision pending on chip sizing vs. layout
+- [ ] Real-device touch-target verification (AD-12 44 px: source + EXEC-03 local headless-browser measurement now show all visible interactive elements ≥44×44 px at 390×844 and 1280×900 across 10 routes, including SearchPill toggle, FilterBar chips, footer/breadcrumb links and CTAs; real-device verification still pending)
 - [ ] Reduced-motion / high-contrast / zoom 200% testing — not performed
 - [ ] axe excludes `aria-disabled` elements from contrast checks — the Saved/Trips/Profile buttons are marked `aria-disabled` but remain clickable (toast); manual contrast review recommended when M9 palette lands
 
@@ -127,12 +135,13 @@ Status legend: **PASS** (verified at the stated level) · **FAIL** · **BLOCKED 
 
 ### Responsive & mobile
 - [x] **PASS** (local-browser, spot viewports 390×844 + 1280×900) — no horizontal overflow observed; mobile bottom nav, SearchPill collapse/expand, safe-area padding
-- [ ] **NOT VERIFIED** — Full breakpoint matrix (640/768/1024/1280) and real-device matrix (iOS Safari, Android Chrome) — Sprint 6 manual QA
+- [x] **PASS** (local-browser, EXEC-03) — Full breakpoint matrix 390/640/768/1024/1280 px across 14 routes: 0 horizontal overflow; mobile/desktop navigation visibility correct at md boundary
+- [ ] **NOT VERIFIED** — Real-device matrix (iOS Safari, Android Chrome) — Sprint 6/17 manual QA
 
 ### Accessibility
 - [x] **PASS** (automated) — axe-core: 0 violations across all 15 routes; Lighthouse Accessibility 100 (all routes, mobile + desktop)
 - [ ] **NOT VERIFIED** — Manual: screen reader (NVDA/VoiceOver/TalkBack), keyboard-only pass, 200% zoom, reduced-motion, real devices
-- [ ] **BLOCKED BY OWNER** — AD-12 44px touch-target review for FilterBar chips (~28px: passes WCAG 2.5.8 AA 24px minimum, below the project's 44px bar) and SearchPill toggle width — visual sizing trade-off, Owner call (see QA_CHECKLIST residuals)
+- [x] **PASS (local-browser, EXEC-03)** — AD-12 44px touch targets implemented and measured ≥44×44 px on all visible interactive elements (SearchPill toggle, FilterBar chips, footer/breadcrumb/card links, form controls, CTAs); real-device verification remains Sprint 6/17 manual QA
 
 ### Cloudflare Pages deployment configuration (Owner dashboard actions — LR-19)
 - [ ] **BLOCKED BY OWNER** — Create Pages project from GitHub repo (production branch `main` after merge), build command `npm run build`, output `dist`, root `/`, Node 24 (`.nvmrc` committed; or set `NODE_VERSION=24`)

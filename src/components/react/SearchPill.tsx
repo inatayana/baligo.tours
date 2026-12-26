@@ -45,7 +45,7 @@ export function SearchPill() {
   }, [expanded]);
 
   return (
-    <div ref={rootRef} className="w-full max-w-3xl mx-auto p-4 border rounded-lg">
+    <div ref={rootRef} className="w-full max-w-3xl min-w-0 mx-auto p-4 border rounded-lg">
       <div className="flex items-center justify-between gap-2">
         <label className="block text-sm font-medium">Search for Bali experiences</label>
         <button
@@ -53,7 +53,7 @@ export function SearchPill() {
           aria-label={expanded ? 'Collapse search' : 'Expand search'}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="p-1 rounded-md hover:bg-gray-100 md:hidden min-h-[44px]"
+          className="p-1 rounded-md hover:bg-gray-100 md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center shrink-0"
           ref={buttonRef}
         >
           {expanded ? '▲' : '▼'}
@@ -72,20 +72,43 @@ export function SearchPill() {
           });
           window.dispatchEvent(new CustomEvent('search-filters', { detail }));
         }}
-        className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}
+        className={`${expanded ? 'flex' : 'hidden'} flex-col md:flex-row gap-2 md:flex`}
       >
         <input
           type="text"
           name="where"
           placeholder="Where?"
-          className="flex-1 border rounded px-3 py-2"
+          className="w-full min-w-0 flex-1 border rounded px-3 py-2 min-h-[44px]"
           aria-label="Where"
           ref={firstInputRef}
         />
-        <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
-        <input type="text" name="what" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
-        <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
-        <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340]">Search</button>
+        <input
+          type="text"
+          name="when"
+          placeholder="When?"
+          className="w-full min-w-0 flex-1 border rounded px-3 py-2 min-h-[44px]"
+          aria-label="When"
+        />
+        <input
+          type="text"
+          name="what"
+          placeholder="What?"
+          className="w-full min-w-0 flex-1 border rounded px-3 py-2 min-h-[44px]"
+          aria-label="What"
+        />
+        <input
+          type="text"
+          name="who"
+          placeholder="Who?"
+          className="w-full min-w-0 flex-1 border rounded px-3 py-2 min-h-[44px]"
+          aria-label="Who"
+        />
+        <button
+          type="submit"
+          className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340] min-h-[44px] shrink-0"
+        >
+          Search
+        </button>
       </form>
     </div>
   );

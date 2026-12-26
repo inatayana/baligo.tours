@@ -2,16 +2,33 @@
 import SearchPill from '../react/SearchPill.tsx'
 ---
 
-<header class="w-full py-4 px-6 flex justify-between items-center border-b">
-  <div class="flex items-center gap-4">
-    <a href="/" aria-label="BaliGO home" class="text-xl font-bold text-[#FA055F]">BaliGO</a>
+<header class="w-full py-4 px-6 flex flex-wrap justify-between items-center gap-4 border-b">
+  <div class="flex items-center gap-4 min-w-0 flex-1">
+    <a
+      href="/"
+      aria-label="BaliGO home"
+      class="inline-flex items-center min-h-[44px] min-w-[44px] text-xl font-bold text-[#FA055F]"
+      >BaliGO</a
+    >
     <!-- client:load — Global Search Pill (AD-12) must be interactive immediately;
          without a client directive this renders static and none of its handlers run -->
     <SearchPill client:load />
   </div>
-  <nav class="space-x-4 hidden md:flex">
-    <a href="/about/" class="text-sm font-medium hover:underline">About</a>
-    <a href="/tours/" class="text-sm font-medium hover:underline">Tours</a>
-    <a href="/contact/" class="text-sm font-medium hover:underline">Contact</a>
+  <nav class="space-x-4 hidden md:flex shrink-0 items-center">
+    <a
+      href="/about/"
+      class="text-sm font-medium hover:underline inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
+      >About</a
+    >
+    <a
+      href="/tours/"
+      class="text-sm font-medium hover:underline inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
+      >Tours</a
+    >
+    <a
+      href="/contact/"
+      class="text-sm font-medium hover:underline inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
+      >Contact</a
+    >
   </nav>
 </header>

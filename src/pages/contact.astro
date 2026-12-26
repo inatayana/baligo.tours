@@ -17,7 +17,7 @@ import Layout from '../layouts/DefaultLayout.astro'
           type="text"
           required
           placeholder="Your name"
-          class="border rounded px-3 py-2 w-full"
+          class="border rounded px-3 py-2 w-full min-h-[44px]"
           aria-describedby="name-error"
         />
         <span id="name-error" class="text-red-500 text-sm mt-1" role="alert" aria-live="polite"></span>
@@ -30,7 +30,7 @@ import Layout from '../layouts/DefaultLayout.astro'
           type="email"
           required
           placeholder="your@email.com"
-          class="border rounded px-3 py-2 w-full"
+          class="border rounded px-3 py-2 w-full min-h-[44px]"
           aria-describedby="email-error"
         />
         <span id="email-error" class="text-red-500 text-sm mt-1" role="alert" aria-live="polite"></span>
@@ -43,7 +43,7 @@ import Layout from '../layouts/DefaultLayout.astro'
           type="text"
           required
           placeholder="Subject"
-          class="border rounded px-3 py-2 w-full"
+          class="border rounded px-3 py-2 w-full min-h-[44px]"
           aria-describedby="subject-error"
         />
         <span id="subject-error" class="text-red-500 text-sm mt-1" role="alert" aria-live="polite"></span>
@@ -61,7 +61,13 @@ import Layout from '../layouts/DefaultLayout.astro'
         />
         <span id="message-error" class="text-red-500 text-sm mt-1" role="alert" aria-live="polite"></span>
       </div>
-      <button type="submit" id="contact-submit">Send Inquiry (Placeholder)</button>
+      <button
+        type="submit"
+        id="contact-submit"
+        class="bg-[#C8044C] text-white px-6 py-3 rounded-md hover:bg-[#A60340] font-semibold min-h-[44px]"
+      >
+        Send Inquiry (Placeholder)
+      </button>
       <div id="submit-feedback" class="mt-2 text-sm text-green-600" role="alert" aria-live="polite"></div>
     </form>
   </section>

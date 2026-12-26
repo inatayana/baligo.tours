@@ -22,7 +22,7 @@ export function MobileBottomNav() {
       <a
         href="/"
         aria-label="Discover"
-        className="text-xs text-[#C8044C] font-bold flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
+        className="text-xs text-[#C8044C] font-bold flex flex-col items-center justify-center gap-1 py-2 px-4 min-h-[44px] min-w-[44px]"
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l9-9 9 9-9 9v-6H3v6z"/>
@@ -32,7 +32,7 @@ export function MobileBottomNav() {
       <a
         href="/tours/"
         aria-label="Explore"
-        className="text-xs text-gray-500 flex flex-col items-center gap-1 py-2 px-4 min-h-[44px]"
+        className="text-xs text-gray-500 flex flex-col items-center justify-center gap-1 py-2 px-4 min-h-[44px] min-w-[44px]"
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m5 0v2M4 6h16M6 10v10a2 2 0 002 2h8a2 2 0 002-2V10M10 14h4"/>
@@ -43,9 +43,9 @@ export function MobileBottomNav() {
         type="button"
         aria-disabled="true"
         aria-label="Saved — coming soon — requires account"
-        title="This feature requires an account. Coming in a future release."
+        title="Coming soon — requires account"
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
+        className="text-xs text-gray-400 flex flex-col items-center justify-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px] min-w-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,9 +57,9 @@ export function MobileBottomNav() {
         type="button"
         aria-disabled="true"
         aria-label="Trips — coming soon — requires account"
-        title="This feature requires an account. Coming in a future release."
+        title="Coming soon — requires account"
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
+        className="text-xs text-gray-400 flex flex-col items-center justify-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px] min-w-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,9 +71,9 @@ export function MobileBottomNav() {
         type="button"
         aria-disabled="true"
         aria-label="Profile — coming soon — requires account"
-        title="This feature requires an account. Coming in a future release."
+        title="Coming soon — requires account"
         tabIndex={0}
-        className="text-xs text-gray-400 flex flex-col items-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px]"
+        className="text-xs text-gray-400 flex flex-col items-center justify-center gap-1 py-2 px-4 cursor-not-allowed min-h-[44px] min-w-[44px]"
         onClick={() => showToast('This feature requires an account. Coming in a future release.')}
       >
         <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
