@@ -1,9 +1,12 @@
 # Booking & Commerce Architecture — BaliGO Full Platform
 
-> BGO-ARCH-01 deliverable. Consolidated production architecture for product discovery, booking, payment,
-> administration, notifications, and e-vouchers.
-> **Status**: RECOMMENDED BASELINE — pending Owner approval of the vendor/architecture decisions listed in
-> `docs/DECISION_LOG.md` (D20–D34). Planning only; no application code, dependencies, or infrastructure changed.
+> BGO-ARCH-01 deliverable; decision status synchronized by BGO-S7-DOCSYNC-01. Consolidated production architecture
+> for product discovery, booking, payment, administration, notifications, and e-vouchers.
+> **Status**: APPROVED ARCHITECTURE BASELINE — **D20, D21, D25, D30, D34 Owner Approved** (`docs/DECISION_LOG.md`
+> §4a); remaining vendor/business decisions pending (D22, D23, D24, D26–D29, D31–D33, D35). Infrastructure
+> provisioning remains gated by M31 cost/plan approval and M26 admin identity designation; production provisioning
+> and Sprint 7 BUILD MODE are not authorized. Planning only; no application code, dependencies, or infrastructure
+> changed.
 
 ## 1. Purpose & Scope
 
@@ -218,9 +221,14 @@ Delivery/bounce/complaint webhooks update `notifications`/`message_deliveries`.
 
 ## 11. Decisions Requiring Confirmation
 
-See `docs/DECISION_LOG.md` §4 (D20–D34). Consequential Owner approvals: backend vendor/plan (D20), payment gateway
-merchant account & fees (D22), payment policy (deposit/full, deadline) (D27), cancellation/refund policy (D28),
-email domain/sender (D23), WhatsApp API budget (D24), customer accounts scope (D26), data retention (D33).
+See `docs/DECISION_LOG.md` §4. **Owner Approved architecture baseline:** D20 (Supabase PostgreSQL, Singapore,
+Pro proposed; M31 cost/plan gate pending), D21 (Astro Hybrid on Cloudflare Pages), D25 (Supabase Auth + TOTP MFA +
+RBAC + RLS), D30 (pg_cron/Edge Functions, PITR, weekly encrypted export, RPO/RTO objectives not yet verified),
+D34 (Supabase Storage public/private separation). **Pending Owner decisions (not approved):** D22 payment gateway
+merchant account & fees, D23 email provider/sender, D24 WhatsApp API budget, D26 customer accounts,
+D27 payment policy (deposit/full, deadline), D28 cancellation/refund policy, D29 voucher/reminder timing,
+D31 analytics, D32 contact/sender identity, D33 data retention/privacy, D35 tax/display. Infrastructure
+provisioning remains gated by M31 (not approved) and M26; Sprint 7 BUILD MODE is not authorized.
 
 ## 12. Cross-References
 

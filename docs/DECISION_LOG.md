@@ -1,7 +1,8 @@
 # Decision Log — BaliGO Full Platform
 
-> BGO-ARCH-01 consolidated decision register. Single source of truth for Owner decisions, recommended technical
-> decisions pending approval, missing information, and supersessions.
+> BGO-ARCH-01 consolidated decision register; synchronized with the Owner-approved architecture baseline by
+> BGO-S7-DOCSYNC-01. Single source of truth for Owner decisions, approved architecture baselines, pending decisions,
+> missing information, and supersessions.
 > Historical Sprint 0 decisions are preserved; superseded entries are marked, not deleted.
 
 ## 1. Approved Product Owner Decisions (AD-1 through AD-12)
@@ -47,33 +48,44 @@ scope and are the governing baseline for all subsequent work.
 | D18 | Sprint cadence: one week per sprint | APPROVED (retained) |
 | D19 | Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers | **RESOLVED (recommended): Cloudflare retained — Cloudflare Pages + Pages Functions (or Workers Static Assets if adapter requires), per `TECHNICAL_ARCHITECTURE.md` §9; Owner acknowledgment requested** |
 
-## 4. Pending / Recommended Decisions Requiring Owner Input
+## 4. Architecture & Operations Decisions
+
+> Approval basis for D20, D21, D25, D30, D34: **explicit Owner directive confirmed in the project conversation**
+> for the full-platform architecture baseline (BGO-S7-PREBUILD-01) and recorded/synchronized in this decision
+> register by BGO-S7-DOCSYNC-01. No approval dates, costs, vendor contracts, or infrastructure account details are
+> invented. Approval of an architecture decision does **not** approve infrastructure plan/cost (M31), provision
+> resources, or authorize Sprint 7 BUILD MODE or production deployment.
+
+### 4a. Owner-Approved Architecture Decisions (D20, D21, D25, D30, D34)
+
+| ID | Decision | Approved Value | Implementation Constraints / Dependencies | Approval Basis | Status |
+|----|----------|----------------|--------------------------------------------|----------------|--------|
+| D20 | Backend/database platform | **Supabase PostgreSQL**, **Singapore region**, **Supabase Pro as the proposed plan** for PITR and backup capability. | Schema/RPC design assumes PostgreSQL. **M31 infrastructure cost/plan approval remains pending and is a provisioning gate** before any hosted provisioning. No production provisioning in Sprint 7; production requires separate Owner authorization. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D21 | Public rendering model | **Astro Hybrid** on **Cloudflare Pages**; prerender evergreen public pages; SSR only for justified dynamic, transactional, or server-only routes; preserve existing static public pages and SEO behavior. | Verified by Sprint 7 Astro/Cloudflare hybrid spike; private/SSR routes require middleware security headers/nonce CSP and no-store; no broad CSP exceptions; static `_headers` policy retained for static assets. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D25 | Admin auth model | **Supabase Auth**, **mandatory TOTP MFA**, **server-side RBAC**, **PostgreSQL RLS**, **no open admin registration**. | Initial admin identity/role designation remains gated by **M26**; UI hiding is never authorization; inactive admins denied immediately; bootstrap/recovery procedure required. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D30 | Background jobs & recovery | **pg_cron and/or Edge Functions** according to justified workload needs; **PITR**; **weekly encrypted logical export**; recovery objectives **RPO ≤ 15 minutes**, **RTO ≤ 4 hours**. | **Recovery objectives are not verified achievements** until restore testing proves them. PITR/backup capability verification depends on **M31 plan approval**; job ownership/retry/failure-logging/idempotency documented in Sprint 7; restore drill planned Sprint 15/17. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D34 | Media storage | **Supabase Storage**; **public product media separated from private voucher storage**; **private voucher storage must deny anonymous access**. | Sprint 7 creates bucket/policy foundation only (`product-media`, `vouchers`) and access-denial tests; full media upload workflow is Sprint 8; voucher generation/delivery is Sprint 13. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+
+### 4b. Pending Decisions Requiring Owner Input
 
 Selections marked **Recommended** are technical defaults proposed by the Architect; Owner approval is required
-for consequential business/vendor/cost decisions. None blocks BGO-ARCH-01 documentation completion.
-
-### 4a. Architecture, Vendors & Operations
+for consequential business/vendor/legal/cost decisions. These remain **Open** and are not approved by this sync.
 
 | ID | Decision | Options | Recommended | Consequence if deferred | Owner approval? | Status |
 |----|----------|---------|-------------|--------------------------|-----------------|--------|
-| D20 | Backend/database platform | Supabase (Postgres+Auth+Storage) / Cloudflare D1+Workers / VPS+Postgres / Firebase | **Supabase** (Singapore region, Pro plan for backups/PITR) | Blocks Sprint 7 foundations; schema/RPC design assumes Postgres | Yes (vendor + recurring cost) | Open |
-| D21 | Public rendering model | Keep static-only / Hybrid Astro SSR on Cloudflare Pages | **Hybrid**: prerender evergreen, SSR catalog/transactional/admin | Blocks DB-driven catalog and booking pages | Yes (architecture) | Open |
 | D22 | Payment gateway | Midtrans Snap / Xendit / Stripe | **Midtrans Snap** behind `PaymentProvider` abstraction | Blocks Sprint 12 payment integration; merchant onboarding takes time | Yes (merchant+KYC+fees) | Open |
 | D23 | Transactional email provider | Resend / Postmark / other | **Resend** behind `EmailProvider`; sender `bookings@baligo.tours` (confirm) | Blocks Sprint 13 notification delivery | Yes (DNS/sender/cost) | Open |
 | D24 | WhatsApp Business API automation | Defer / implement now | **Defer**; click-to-chat inquiry now, email transactional; obtain current API quotes before deciding | No launch blocker; manual WhatsApp inquiry remains primary | Yes (budget) | Open |
-| D25 | Admin auth model | Supabase Auth + TOTP MFA + RBAC table/RLS / other | **Supabase Auth + mandatory TOTP MFA + RBAC + RLS** | Blocks Sprint 7 admin foundation | Acknowledge (technical) | Open |
 | D26 | Customer accounts | Guest-only at launch / full accounts at launch | **Guest checkout + reference/email booking access; optional accounts post-launch** (Saved/Profile honestly labeled until then) | Affects Saved/Trips/Profile implementation timing | Yes (product scope) | Open |
 | D27 | Payment policy | Full vs deposit; deadline; retries; refund approval threshold | **Full payment; 24h payment deadline; max 3 attempts; finance threshold TBD** | Blocks booking/payment config in Sprint 11–12 | Yes (business policy) | Open |
 | D28 | Cancellation/refund/reschedule policy | Various tiered policies | Draft framework in `PAYMENT_AND_REFUND_FLOW.md` §6 pending legal/business review | Blocks final policy text on voucher/site | Yes (business + legal) | Open |
 | D29 | Voucher design, reminder timing | Standard template; H-2/H-1 reminders | **Standard BaliGO template; reminders H-2 and H-1** | Cosmetic/scheduling; defaults can proceed | Acknowledge | Open |
-| D30 | Background jobs & backup targets | pg_cron + Edge Function; PITR + weekly export | **pg_cron/Edge Function; Supabase Pro PITR + weekly encrypted logical export; RPO ≤15 min, RTO ≤4h** | Blocks reliability implementation in Sprints 7/15 | Yes (cost/plan) | Open |
 | D31 | Analytics & monitoring | Cloudflare Web Analytics + GSC; Sentry optional | **Cookieless Cloudflare Web Analytics + Google Search Console; Sentry optional pending privacy** | Analytics setup in Sprint 16 | Yes (privacy/tooling) | Open |
 | D32 | Business contact details & sender identity | Owner-supplied | Verified WhatsApp number, business email, address, support hours | Blocks contact/footer/email sender/legal pages (M22) | Yes (business facts) | Open |
 | D33 | Data retention & privacy specifics | Retention schedule, DSAR process | Defaults in `DATABASE_SCHEMA.md` §12; privacy policy legal review | Blocks privacy compliance sign-off | Yes (legal) | Open |
-| D34 | Media storage | Supabase Storage / Cloudflare R2 | **Supabase Storage** (`product-media` public, `vouchers` private) | Blocks media upload in Sprint 8 | Acknowledge (technical) | Open |
 | D35 | Currency/tax display | IDR only; tax included vs excluded | **IDR only; tax treatment confirmed by Owner/accountant (`tax_included` per product)** | Blocks final pricing display and receipts | Yes (finance/legal) | Open |
 
-### 4b. Prior Open Decisions — Disposition
+### 4c. Prior Open Decisions — Disposition
 
 | Prior ID | Item | Disposition under full platform |
 |----------|------|----------------------------------|
@@ -119,12 +131,12 @@ for consequential business/vendor/cost decisions. None blocks BGO-ARCH-01 docume
 | M23 | Tax treatment / invoice/receipt requirements | Pricing, receipts | Sprint 12/16 | Product Owner / accountant | Open (D35) |
 | M24 | Real product operational data per product (itinerary, duration, inclusions/exclusions, meeting/pickup, pricing, availability rules, images with rights) | Commercial listings | Sprint 8–10, 16 | Product Owner / suppliers | Open |
 | M25 | Supplier/operator verification data (identity, contacts, agreements, operational credentials) | Supplier records, verification checklist | Sprint 8 | Product Owner | Open |
-| M26 | Admin user list and role assignments | Admin accounts/RBAC | Sprint 7/8 | Product Owner | Open |
+| M26 | Admin user list and role assignments | Admin accounts/RBAC | Sprint 7/8 | Product Owner | Open — **admin identity/role designation gate** (Sprint 7 bootstrap; production bootstrap later) |
 | M27 | Refund approval threshold / goodwill authority | Finance workflow | Sprint 14 | Product Owner | Open |
 | M28 | Data retention periods & privacy/DSAR process | Privacy compliance | Sprint 15 | Product Owner / legal | Open (D33) |
 | M29 | Voucher branding/design, reminder timing, redemption instructions copy | Voucher/notification templates | Sprint 13 | Product Owner | Open (D29) |
 | M30 | WhatsApp Business API budget decision | Automated messaging | Post-launch decision | Product Owner | Open (D24) |
-| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | Open (D20/D30) |
+| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **Open — infrastructure cost/plan approval gate; NOT approved** (D20/D30 architecture approval does not approve M31 or provisioning) |
 | M32 | Analytics tool & privacy consent decision | Analytics/Search Console | Sprint 16 | Product Owner | Open (D31) |
 | M33 | Customer account scope at launch | Saved/Trips/Profile scope | Sprint 10/16 | Product Owner | Open (D26) |
 | M34 | Product publication approval signatory (Owner or delegate) | Publish gate | Sprint 8 | Product Owner | Open |
@@ -139,23 +151,40 @@ for consequential business/vendor/cost decisions. None blocks BGO-ARCH-01 docume
   `PAYMENT_AND_REFUND_FLOW`, `PRODUCT_DATA_MODEL`, `ADMIN_OPERATIONS_WORKFLOW`, `NOTIFICATION_AND_E_VOUCHER`,
   `DATABASE_SCHEMA`, `THREAT_MODEL`); governing docs updated. **No code, dependencies, infrastructure, deployment,
   or merge performed.**
+- **BGO-S7-DOCSYNC-01 Governance & Decision Documentation Sync**: recorded explicit Owner-approved architecture
+  baseline **D20 (Supabase PostgreSQL, Singapore, Pro proposed; M31 cost/plan gate pending)**, **D21 (Astro Hybrid
+  on Cloudflare Pages, static public pages preserved)**, **D25 (Supabase Auth + mandatory TOTP MFA + server-side
+  RBAC + PostgreSQL RLS, no open admin registration)**, **D30 (pg_cron and/or Edge Functions, PITR, weekly
+  encrypted logical export, RPO ≤15 min / RTO ≤4 h recovery objectives not yet verified)**, and **D34 (Supabase
+  Storage, public product media separated from private voucher storage denying anonymous access)** as Owner
+  Approved. Reconciled `docs/TECHNICAL_ARCHITECTURE.md` and `docs/SPRINT_PLAN.md` (Sprint 7 local + protected
+  staging only; production provisioning excluded; BUILD MODE NOT AUTHORIZED). Documentation-only sync; no code,
+  dependencies, provisioning, tests, or deployment performed.
 
 ## 7. Sign-Off Required (Full Platform Baseline)
 
+> Note: the AD-13..AD-21 checkboxes below are retained as original administrative sign-off records and are **not**
+> marked complete by BGO-S7-DOCSYNC-01. Their governing status is the Owner directive record in §2.
+
 - [ ] AD-13..AD-21 acknowledged as governing commercial/platform scope
 - [ ] AD-9 supersession acknowledged (backend/booking/payment/auth/admin now in scope)
-- [ ] D20 Supabase + region/plan/billing
-- [ ] D21 Hybrid rendering
+- [x] D20 Supabase + Singapore region — **Owner Approved**; plan/billing (M31) remains pending and is a provisioning gate
+- [x] D21 Hybrid rendering — **Owner Approved**
 - [ ] D22 Midtrans merchant account + fees/settlement
 - [ ] D23 Email provider + sender domain
 - [ ] D24 WhatsApp automation deferral/budget
-- [ ] D25 Admin auth model
+- [x] D25 Admin auth model — **Owner Approved**
 - [ ] D26 Customer accounts scope
 - [ ] D27 Payment policy (full/deposit, deadline, retries, refund threshold)
 - [ ] D28 Cancellation/refund/reschedule policy (with legal)
+- [x] D30 Background jobs & recovery — **Owner Approved** (recovery objectives not verified achievements; M31 gate pending)
 - [ ] D31 Analytics/privacy
 - [ ] D33 Data retention/privacy process
+- [x] D34 Media storage — **Owner Approved**
 - [ ] D35 Tax/currency display
-- [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs per roadmap
+- [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs per roadmap (M26 and M31 remain open gates)
 
-**Next gate:** Owner approval of architecture baseline (D20–D35 defaults) and authorization to begin Sprint 7.
+**Next gate:** D20/D21/D25/D30/D34 are Owner Approved (recorded above). Remaining pending decisions: D22, D23, D24,
+D26–D29, D31–D33, D35. Open gates: **M31** infrastructure cost/plan approval (not approved), **M26** admin
+identity/role designation, staging access, and **Owner authorization to begin Sprint 7 in BUILD MODE** — Sprint 7
+BUILD MODE is **NOT AUTHORIZED**. Production provisioning requires separate Owner authorization.

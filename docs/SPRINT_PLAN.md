@@ -1,7 +1,12 @@
 # Sprint Plan — BaliGO Full Platform Roadmap
 
-> BGO-ARCH-01 consolidated roadmap. Replaces the Sprint 0–6 pre-launch website plan as the active delivery plan.
-> **Status**: PLANNING ONLY — no implementation authorized until Owner approves this roadmap and D20–D35 defaults.
+> BGO-ARCH-01 consolidated roadmap; Sprint 7 scope synchronized with `docs/SPRINT7_PREBUILD_PACKAGE.md` by
+> BGO-S7-DOCSYNC-01. Replaces the Sprint 0–6 pre-launch website plan as the active delivery plan.
+> **Status**: PLANNING ONLY — **D20/D21/D25/D30/D34 are Owner Approved** (`docs/DECISION_LOG.md` §4a); remaining
+> business/vendor/legal decisions pending (D22, D23, D24, D26–D29, D31–D33, D35). **Sprint 7 BUILD MODE is NOT
+> AUTHORIZED**; separate Owner authorization is required. Infrastructure provisioning remains gated by M31
+> cost/plan approval, M26 admin identity/role designation, and staging access. **Production provisioning is
+> excluded from Sprint 7** and requires separate Owner authorization.
 > **Single track**: existing repository → full production booking/payment/admin/e-voucher platform → one production
 > launch (AD-20). No preview-site track, no placeholder commercial catalog, no temporary soft launch.
 > Cadence: one week per sprint (D18). Timeline is an estimate, not a guaranteed launch date.
@@ -18,15 +23,15 @@
 | Sprint 5 | Content, SEO, Security, QA | SEO meta/sitemap/robots, CSP, a11y/perf audits | Closed at `a82b8e6` |
 | Sprint 6 | Pre-Launch Readiness | Launch readiness package (`59be957`), maintenance `311ce90` | **SUPERSEDED as launch track by AD-20** — the static site is retained as UI/SEO foundation; no public pre-launch deployment |
 
-**Current repository baseline for this roadmap:** branch `feature/sprint3-core-ui-navigation`, HEAD `311ce90`
-(one maintenance commit after `59be957`). Existing static site remains buildable throughout; it is not published
-as an interim preview.
+**Current repository baseline for this roadmap:** branch `feature/sprint3-core-ui-navigation`, architecture
+baseline `f01b9b4`; Sprint 7 Pre-Build Package committed at `a6e49c2`. Existing static site remains buildable
+throughout; it is not published as an interim preview.
 
 ## 2. Full Platform Roadmap (Sequential Sprints)
 
 | Sprint | Theme | Primary outcome | Est. |
 |--------|-------|-----------------|------|
-| Sprint 7 | Platform Foundation | Supabase prod/staging, schema/RLS baseline, admin auth/RBAC, hybrid Astro+Cloudflare spike | 1–2 wks |
+| Sprint 7 | Platform Foundation | Local + protected staging foundation (gated): migrations/schema/RLS, admin auth/MFA/RBAC, hybrid Astro+Cloudflare spike, storage policy; production excluded | 1–2 wks |
 | Sprint 8 | Product Data & Admin Catalog | Product versions, media, suppliers, verification/approval lifecycle, audit log | 1–2 wks |
 | Sprint 9 | Pricing, Availability & Inventory | Pricing engine, options/add-ons/pickup zones, availability calendar, capacity slots/holds | 1–2 wks |
 | Sprint 10 | Public Catalog & Content Platform | DB-driven product/category SSR, search/filter, dynamic sitemap, SEO/structured data, content pages workflow | 1–2 wks |
@@ -48,26 +53,64 @@ Each sprint follows: **Goal · Scope · Dependencies · Deliverables · Acceptan
 Residual risks · Definition of Done.**
 
 ### Sprint 7 — Platform Foundation & Data Layer
-- **Goal**: Secure, versioned backend foundation connected to the existing Astro app without breaking the current build.
-- **Scope**: Provision Supabase staging + production projects (region Singapore); migration tooling and baseline
-  schema (enums, admin_users, suppliers, categories, products/versions shell, audit_logs, site_settings); RLS
-  baseline with `has_permission()`; Supabase Auth admin access + mandatory TOTP MFA; storage buckets; encrypted
-  env/secrets setup for Cloudflare; Astro `@astrojs/cloudflare` hybrid SSR technical spike (one test route +
-  middleware security headers/nonce CSP); CI steps for lint/tsc/build/migration dry-run; confirm D19 adapter path.
-- **Dependencies**: Owner approval of D20/D21/D25/D30/M31; Cloudflare + Supabase account access; existing repo.
-- **Deliverables**: Supabase projects + migration repo structure; baseline SQL migrations + RLS tests; admin login
-  with MFA working on staging-only `/admin` shell; hybrid build spike deployed to protected staging; environment
-  and secrets documentation update.
-- **Acceptance criteria**: Staging build deploys with SSR route; anonymous access to admin returns login; admin
-  without MFA cannot access; RLS default-deny verified by automated tests; production keys absent from client
-  bundle; existing public build remains green.
-- **Tests**: `npm run build`, lint, tsc; SQL migration apply on fresh DB; RLS negative tests (anon read/write
-  denied on internal tables); auth/MFA login test; secret scan; staging noindex header test.
-- **Owner decisions required**: D20, D21, D25, D30, M31; confirm admin user list (M26 initial).
-- **Residual risks**: Cloudflare adapter/Pages Functions compatibility; Supabase region latency; cost plan
-  approval delay.
-- **Definition of Done**: All ACs pass; migrations reproducible; no secrets committed; staging protected and
-  noindexed; architecture docs updated; Owner review of foundation.
+
+> **Authoritative execution package:** `docs/SPRINT7_PREBUILD_PACKAGE.md` (accepted pre-build baseline). This
+> summary must stay consistent with that package. **BUILD MODE is NOT AUTHORIZED** until separate Owner approval.
+
+- **Goal**: Secure, versioned backend foundation connected to the existing Astro app without breaking the current
+  build or exposing any public preview/commercial content.
+- **Scope** (local development + protected staging only, after required gates):
+  - Repository/dependency/configuration review; local/staging environment strategy; `.env.example` placeholders;
+    secret handling.
+  - Versioned SQL migration foundation (`supabase/migrations/`) with reproducible fresh-database setup; **initial
+    schema foundation only** (foundation enums, `admin_users`, `audit_logs`, `site_settings`, `categories` seed,
+    minimal `suppliers`/`products`/`product_versions` shell).
+  - Default-deny RLS with `has_permission()` baseline and automated tests for anonymous, authenticated-
+    unprivileged, and authorized/inactive admin roles; append-only audit protection.
+  - Supabase Auth admin sign-in foundation, **mandatory TOTP MFA**, server-side RBAC, no open registration,
+    documented privileged bootstrap/recovery.
+  - Minimal protected staging `/admin` shell (identity/role + logout only; no operational data/CRUD).
+  - Astro `@astrojs/cloudflare` **Hybrid SSR technical spike**: preserve static-first public pages/SEO behavior,
+    minimal staging-only noindex SSR test route, middleware security headers/nonce CSP compatibility, private
+    route `no-store`/noindex.
+  - Supabase Storage policy foundation (`product-media` public separated from private `vouchers`, anonymous
+    voucher access denied; upload MIME/size/path/access restrictions documented; no full media workflow).
+  - Background-job ownership/scheduling and backup/recovery procedure documentation (D30; RPO/RTO objectives not
+    claimed achieved until restore testing; PITR verification gated by M31).
+  - CI checks: lint, TypeScript, build/SEO audit, migration validation/dry-run, RLS/auth tests, secret scanning,
+    client bundle inspection.
+  - Setup guide (`SPRINT7_SETUP_GUIDE.md`) and implementation report with evidence mapped to acceptance criteria.
+- **Explicit exclusions**: **production provisioning, production credentials/configuration, cutover, and
+  deployment are excluded from Sprint 7**; no application features from Sprint 8+ (catalog CRUD, booking,
+  payment, notifications, voucher generation, etc.); no public preview or placeholder products.
+- **Dependencies**: Owner Approved D20/D21/D25/D30/D34 (recorded in `docs/DECISION_LOG.md` §4a); **M31**
+  infrastructure cost/plan approval gate (pending — required before any hosted staging provisioning); **M26**
+  admin identity/role designation gate (pending); staging account access; **separate Owner authorization for
+  Sprint 7 BUILD MODE**; existing repo. **Production provisioning requires separate Owner authorization.**
+- **Deliverables**: Migration foundation + baseline schema (shell only); RLS/RBAC tests; admin login with
+  mandatory TOTP MFA + minimal protected staging admin shell; hybrid build/SSR spike (protected staging only if
+  gated and authorized); storage bucket/policy foundation + access-denial tests; CI/security/secret/bundle
+  checks; `SPRINT7_SETUP_GUIDE.md` and `SPRINT7_IMPLEMENTATION_REPORT.md`. No production projects or credentials.
+- **Acceptance criteria**: S7-1..S7-8 in `docs/ACCEPTANCE_CRITERIA.md` and `docs/SPRINT7_PREBUILD_PACKAGE.md` §14
+  (fresh migrations reproducible; RLS default deny for anon/unprivileged; RBAC least privilege; admin blocked
+  without TOTP MFA; logout/expiry deny access; direct route/API bypass denied; no secrets in repo/client bundle;
+  private voucher access denied anonymously; admin/private responses not publicly cacheable; staging SSR spike
+  noindex/no protected data; headers/CSP per approved policy; existing public routes/build/SEO green; evidence
+  mapped to ACs; production excluded).
+- **Tests** (to be executed only in authorized BUILD MODE; not claimed executed here): lint/tsc/build; fresh
+  migration + dry-run; RLS tests (anon/unprivileged/roles); MFA/session/RBAC negative tests; header/CSP browser
+  harness; storage anon/unauthorized access tests; secret/client-bundle scan; public route regression; staging
+  protection/noindex check; backup/recovery documentation check.
+- **Owner decisions required**: D20/D21/D25/D30/D34 are **Owner Approved** (no longer pending). Remaining gates:
+  **M31** cost/plan approval (NOT approved), **M26** admin identity/role designation, staging access, and
+  **explicit Owner authorization to begin Sprint 7 BUILD MODE**.
+- **Production provisioning**: **explicitly excluded from Sprint 7** — requires separate Owner authorization.
+- **Residual risks**: Cloudflare adapter/Pages Functions compatibility; Supabase region latency; M31 cost/plan
+  approval delay; M26/admin or staging access delay; `_headers`/build scripts static assumptions requiring
+  careful hybrid adaptation (DR-4 in Pre-Build Package).
+- **Definition of Done**: All Sprint 7 ACs pass with evidence; migrations reproducible; no secrets committed;
+  staging protected/noindex (if deployed); existing public build/SEO gate green; architecture/prebuild docs
+  consistent; production untouched; Owner/Architect review of foundation.
 
 ### Sprint 8 — Product Data Model & Admin Catalog
 - **Goal**: Admin team can create, verify, approve, and publish real products with versioning and audit.
@@ -85,7 +128,7 @@ Residual risks · Definition of Done.**
   file types/sizes and requires alt text.
 - **Tests**: RPC state-transition tests incl. forbidden transitions; RLS per-role matrix tests; file-upload
   validation tests; audit log assertions; validation of required fields.
-- **Owner decisions required**: D34; M24/M25 supplier/product sample data; M34.
+- **Owner decisions required**: D34 Owner Approved; M24/M25 supplier/product sample data; M34.
 - **Residual risks**: Product data entry effort by Owner/suppliers; image licensing/quality; schema change churn.
 - **DoD**: ACs + tests pass; staging walkthrough with Owner; no placeholder products publishable to public.
 
@@ -320,9 +363,11 @@ Sprint 7 (Foundation)
   └─▶ (parallel) environment/CI hardening, test infrastructure, docs maintenance
 ```
 
-External dependencies: Owner content/product/supplier data (critical path from Sprint 8), Midtrans merchant
-onboarding (must start by Sprint 7–8 to avoid Sprint 12 delay), DNS access for email domain (Sprint 12–13),
-legal review (Sprint 15–16), Cloudflare/Supabase billing approval (before Sprint 7).
+External dependencies: Owner content/product/supplier data (critical path from Sprint 8), payment gateway
+onboarding after D22 approval (recommended to start in Sprint 7–8 to avoid Sprint 12 delay; D22 remains pending),
+DNS access for email domain after D23 approval (Sprint 12–13), legal review (Sprint 15–16), **M31
+Cloudflare/Supabase cost/plan approval before Sprint 7 staging provisioning** (production provisioning excluded
+from Sprint 7 and requires separate Owner authorization).
 
 ## 5. Cross-Sprint Risks & Mitigations
 
@@ -330,7 +375,7 @@ legal review (Sprint 15–16), Cloudflare/Supabase billing approval (before Spri
 |------|--------|------------|------------|
 | Real product content not ready (M2/M24/M25) | Blocks catalog/public/publish and launch | High | Start content collection in Sprint 7; staging uses isolated test data only; Owner content owner assigned; no exposure of test data |
 | Payment gateway onboarding/KYC delay | Blocks Sprint 12 & launch | Medium | Initiate merchant account immediately after approval D22; abstract provider; build/test with sandbox |
-| Owner decisions D20–D35 delayed | Blocks sprint starts | Medium | Recommended defaults documented; time-box decisions per sprint; only consequential items escalated |
+| Pending Owner decisions delayed (D22, D23, D24, D26–D29, D31–D33, D35; M31/M26 gates) | Blocks specific later sprints or provisioning | Medium | Approved baseline D20/D21/D25/D30/D34 locked; time-box remaining decisions; only consequential items escalated; do not invent decisions |
 | Scope expansion beyond AD-13..AD-21 | Timeline/quality risk | Medium | Change control via DECISION_LOG; no new features without Owner approval |
 | Security incident / data exposure | Severe | Low-Med | Threat model controls, RLS tests, MFA, audit, staging isolation, launch security gate |
 | Payment edge cases (late/duplicate) | Financial loss/disputes | Medium | Idempotency, reconciliation job, exception queue, manual finance workflow |
@@ -350,5 +395,8 @@ legal review (Sprint 15–16), Cloudflare/Supabase billing approval (before Spri
 
 ## 7. Decisions Requiring Confirmation
 
-See `docs/DECISION_LOG.md` §7: D20–D35, M5/M6/M13/M14/M21/M22/M24–M27/M31–M34, and Owner authorization to begin
-Sprint 7 in BUILD MODE after this PLAN MODE baseline is accepted.
+See `docs/DECISION_LOG.md` §4/§7: **D20/D21/D25/D30/D34 Owner Approved**; pending decisions D22, D23, D24,
+D26–D29, D31–D33, D35; open gates **M31** infra cost/plan approval (NOT approved), **M26** admin identity/role
+designation; missing info M5/M6/M13/M14/M21/M22/M24–M27/M31–M34; and **separate Owner authorization to begin
+Sprint 7 in BUILD MODE (NOT AUTHORIZED)**. Production provisioning is excluded from Sprint 7 and requires separate
+Owner authorization.

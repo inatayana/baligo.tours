@@ -82,10 +82,13 @@ pre-platform MVP and are superseded where they conflict with AD-13..AD-21 / the 
 
 ## Approval & Next Step
 
-1. Owner reviews BGO-ARCH-01 documentation and approves architecture defaults D20–D35 (or specifies alternatives)
-   and records consequential decisions in `docs/DECISION_LOG.md`.
+1. Owner-approved architecture baseline: D20/D21/D25/D30/D34 (recorded in `docs/DECISION_LOG.md` §4a). Remaining
+   decisions D22, D23, D24, D26–D29, D31–D33, D35 remain pending; M31 (infrastructure cost/plan) and M26
+   (admin identity/role) remain open gates — M31 is NOT approved.
 2. Owner resolves/schedules missing information (content, legal, gateway merchant account, contacts, admin users).
-3. Owner authorizes Sprint 7 (Platform Foundation) in BUILD MODE.
+3. Owner reviews the Sprint 7 Pre-Build Package (`docs/SPRINT7_PREBUILD_PACKAGE.md`); Sprint 7 remains local +
+   protected staging only after gates, with production provisioning excluded.
+4. Owner separately authorizes Sprint 7 (Platform Foundation) in BUILD MODE — **not currently authorized**.
 
 **No deployment, merge, dependency installation, or application code change is authorized by this documentation
 baseline.**

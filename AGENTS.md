@@ -48,14 +48,15 @@
 | D17 | BaliGO Curated Standard as internal quality framework | APPROVED |
 | D18 | Sprint cadence: one week per sprint | APPROVED |
 | D19 | Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers | RESOLVED (recommended): Cloudflare retained (Pages + Pages Functions/Workers Static Assets per adapter); Owner acknowledgment requested |
-| D20–D35 | Full platform architectural/business decisions (backend, payment, email, WhatsApp, auth, accounts, policy, backups, analytics, retention, storage, tax) | See `docs/DECISION_LOG.md` §4 — pending Owner approval/acknowledgment |
+| D20, D21, D25, D30, D34 | Approved architecture baseline: Supabase PostgreSQL (Singapore, Pro proposed; M31 cost/plan gate), Astro Hybrid on Cloudflare Pages, Supabase Auth + TOTP MFA + RBAC + RLS, pg_cron/Edge Functions + PITR + weekly encrypted export + RPO/RTO objectives (unverified), Supabase Storage public/private separation | **OWNER APPROVED** (recorded BGO-S7-DOCSYNC-01; see `docs/DECISION_LOG.md` §4a) |
+| D22, D23, D24, D26–D29, D31–D33, D35 | Remaining business/vendor/legal decisions (payment, email, WhatsApp, accounts, policies, analytics, contacts, retention, tax) | Pending — see `docs/DECISION_LOG.md` §4b; do not assume |
 
 ## 4. Roles and Responsibilities
 
 ### Product Owner
 - Owns product vision, scope, and prioritization
 - Approves all AD decisions and sprint deliverables
-- Provides missing information (M1–M35) and resolves pending decisions (D20–D35)
+- Provides missing information (M1–M35), resolves remaining pending decisions (D22, D23, D24, D26–D29, D31–D33, D35), and approves gates (M31 cost/plan, M26 admin identity)
 - Authorizes phase transitions (including Sprint 7 BUILD MODE and production launch)
 - Reviews and approves strategic direction, quality frameworks, catalog publication, and legal/policy content
 
@@ -80,8 +81,8 @@
 |------|-----------|----------|
 | Documentation Complete | Product Owner | Architecture baseline docs consistent, AD-1..AD-21 preserved/supersession documented |
 | Sprint 0–5 | Product Owner | Historical gates completed (see `docs/QA_CHECKLIST.md`) |
-| Full Platform Baseline Approval | Product Owner | BGO-ARCH-01 docs accepted; D20–D35 defaults decided; AD-13..AD-21 acknowledged |
-| Sprint 7 Start (BUILD MODE) | Product Owner | Architecture baseline approved, infrastructure accounts/billing approved |
+| Full Platform Baseline Approval | Product Owner | BGO-ARCH-01 docs accepted; D20/D21/D25/D30/D34 Owner Approved (BGO-S7-DOCSYNC-01); remaining D22/D23/D24/D26–D29/D31–D33/D35 pending |
+| Sprint 7 Start (BUILD MODE) | Product Owner | Sprint 7 Pre-Build Package accepted; **separate BUILD MODE authorization**; M31 infrastructure cost/plan approval (NOT approved); M26 admin identity/role designation; staging access; production excluded |
 | Production Launch | Product Owner + Architect | Sprint 17 exit criteria + `docs/LAUNCH_READINESS.md` all blockers cleared; written authorization recorded |
 
 ## 6. Phase-Based Authorization
@@ -90,13 +91,14 @@
 |-------|-------|---------------|
 | Sprints 0–5 | Documentation, design, static site foundation, static catalog/SEO/PWA | Historical (completed/closed) |
 | Sprint 6 | Pre-launch static site readiness | Historical; launch track **superseded by AD-20** — no public pre-launch deployment |
-| BGO-ARCH-01 | Architecture consolidation / roadmap | PLAN MODE — documentation only |
-| Sprints 7–10 | Platform foundation, product admin, pricing/availability, public DB catalog | BUILD MODE after Owner approval |
+| BGO-ARCH-01 | Architecture consolidation / roadmap | PLAN MODE — documentation only (complete) |
+| BGO-S7-PREBUILD-01 / BGO-S7-DOCSYNC-01 | Sprint 7 pre-build package + governance/decision sync | PLAN MODE — documentation only (complete); local + staging only, production excluded |
+| Sprints 7–10 | Platform foundation, product admin, pricing/availability, public DB catalog | BUILD MODE after separate Owner authorization and gates (M31/M26/staging) |
 | Sprints 11–14 | Booking engine, payments, notifications/e-voucher, cancellations/refunds | BUILD MODE per approved sprint |
 | Sprints 15–17 | Security/privacy, SEO/content launch readiness, E2E/UAT | BUILD MODE per approved sprint |
 | Sprint 18 | Production cutover & launch | Owner + Architect launch authorization |
 
-**Current Phase**: BGO-ARCH-01 Architecture Consolidation complete (PLAN MODE, documentation only). Awaiting Owner approval of architecture baseline/decisions and authorization to begin Sprint 7 in BUILD MODE. Starting repo baseline: branch `feature/sprint3-core-ui-navigation`, HEAD `311ce90` (after `59be957`).
+**Current Phase**: BGO-S7-PREBUILD-01 Sprint 7 Pre-Build Package and BGO-S7-DOCSYNC-01 decision/scope sync complete (PLAN MODE, documentation only). D20/D21/D25/D30/D34 Owner Approved; pending decisions D22/D23/D24/D26–D29/D31–D33/D35; gates M31 (cost/plan, NOT approved), M26 (admin identity/role), staging access. **Sprint 7 BUILD MODE is NOT AUTHORIZED**; production provisioning is excluded from Sprint 7 and requires separate Owner authorization. Repository baseline: branch `feature/sprint3-core-ui-navigation`, prebuild commit `a6e49c2`.
 
 ## 7. Scope Control and Change Management
 
@@ -115,7 +117,7 @@
 - "Decisions Requiring Confirmation" section in each doc
 - No invented legal, business, licensing, insurance, trademark, supplier, or operational facts
 - Preserve all approved decisions AD-1..AD-12 exactly as specified (with superseded markers where applicable per AD-20)
-- Preserve all pending decisions (D20..D35) and missing info (M1..M35) with correct status
+- Preserve all decisions (D20..D35) with correct status: D20/D21/D25/D30/D34 Owner Approved; D22/D23/D24/D26–D29/D31–D33/D35 pending; M31/M26 open gates; and missing info (M1..M35) with correct status
 - One source of truth per domain: booking state = `docs/BOOKING_STATE_MACHINE.md`; payments/refunds = `docs/PAYMENT_AND_REFUND_FLOW.md`; architecture = `docs/BOOKING_COMMERCE_ARCHITECTURE.md` / `docs/TECHNICAL_ARCHITECTURE.md`; schema = `docs/DATABASE_SCHEMA.md`; product model = `docs/PRODUCT_DATA_MODEL.md`; notifications/voucher = `docs/NOTIFICATION_AND_E_VOUCHER.md`; admin ops = `docs/ADMIN_OPERATIONS_WORKFLOW.md`; threats = `docs/THREAT_MODEL.md`
 
 ## 9. Technical Corrections (Rule 13)

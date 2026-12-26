@@ -39,8 +39,8 @@ pick an interpretation.
 ### 1.3 Known documentation discrepancies to track (do not silently reconcile)
 | # | Discrepancy | Handling |
 |---|-------------|----------|
-| DR-1 | `docs/DECISION_LOG.md` §4 still lists **D20, D21, D25, D30, D34 as Open**; the Owner directive for BGO-S7-PREBUILD-01 records them as **Owner Approved** (see §2). `docs/TECHNICAL_ARCHITECTURE.md` also still says "pending Owner approval of D20–D34". | This package records the Owner-approved baseline for Sprint 7. Updating `DECISION_LOG.md` / `TECHNICAL_ARCHITECTURE.md` requires a **separately authorized documentation change**; do not claim the log was updated unless it is actually changed and verified. |
-| DR-2 | `docs/SPRINT_PLAN.md` Sprint 7 scope mentions provisioning "Supabase staging + production projects". This package limits Sprint 7 to **local + staging only**; **production provisioning is excluded** and requires separate Owner authorization. | Documented refinement for Sprint 7 execution. Reconcile `SPRINT_PLAN.md` wording through a separately authorized docs change. |
+| DR-1 | `docs/DECISION_LOG.md` §4 originally listed **D20, D21, D25, D30, D34 as Open** while the Owner directive for BGO-S7-PREBUILD-01 recorded them **Owner Approved** (see §2); `docs/TECHNICAL_ARCHITECTURE.md` originally said "pending Owner approval of D20–D34". | **Resolved by BGO-S7-DOCSYNC-01**: `docs/DECISION_LOG.md` §4a and `docs/TECHNICAL_ARCHITECTURE.md` now record D20/D21/D25/D30/D34 Owner Approved; remaining decisions remain pending. Historical note preserved. |
+| DR-2 | `docs/SPRINT_PLAN.md` Sprint 7 scope originally mentioned provisioning "Supabase staging + production projects". This package limits Sprint 7 to **local + staging only**; **production provisioning is excluded** and requires separate Owner authorization. | **Resolved by BGO-S7-DOCSYNC-01**: `docs/SPRINT_PLAN.md` Sprint 7 scope now matches this package (local + protected staging only after gates; production provisioning excluded). |
 | DR-3 | `docs/DECISION_LOG.md` still lists AD-13..AD-21 sign-off checkboxes unchecked. | AD-13..AD-21 are approved Owner directive decisions (BGO-ARCH-01); sign-off checkboxes are administrative sync items, not scope ambiguity. |
 | DR-4 | Existing static-only `.env.example`, `public/_headers`, `public/robots.txt`, and `scripts/update-csp-hashes.mjs` / `scripts/audit-seo.mjs` assume a purely static Cloudflare Pages build. | Sprint 7 implementation must adapt them for hybrid output **within approved scope**, preserving static public behavior and SEO audit coverage. Any change to approved security policy requires escalation (not a silent exception). |
 
@@ -54,7 +54,7 @@ baseline.
 ## 2. Owner-Approved Technical Baseline
 
 The following decisions are **Locked Architecture Baselines — Owner Approved** per the BGO-S7-PREBUILD-01 Owner
-directive. They override any conflicting "Open" status in the un-synced decision log (DR-1).
+directive and synchronized in `docs/DECISION_LOG.md` §4a by BGO-S7-DOCSYNC-01.
 
 | ID | Area | Owner-Approved Baseline | Sprint 7 constraints / notes |
 |----|------|-------------------------|------------------------------|
@@ -146,7 +146,7 @@ products may be published or exposed publicly.*
 |------|-------------|-----------|----------------------------|
 | G-1 | Repository path/branch verified (`D:\_Project\baligo.tours`, `feature/sprint3-core-ui-navigation`), baseline commit `f01b9b4` | Architect/agent | ✅ Verified for planning |
 | G-2 | Authoritative docs present and reconciled (all 20 listed docs present; no missing source) | Architect | ✅ Verified for planning |
-| G-3 | D20/D21/D25/D30/D34 recorded as Owner Approved (this package §2) | Owner | ✅ Recorded in package; decision-log sync pending separate docs change (DR-1) |
+| G-3 | D20/D21/D25/D30/D34 recorded as Owner Approved (this package §2) | Owner | ✅ Synchronized in `docs/DECISION_LOG.md` §4a and other governing docs by BGO-S7-DOCSYNC-01 (DR-1/DR-2 resolved) |
 | G-4 | **Owner authorization to begin Sprint 7 in BUILD MODE** | Owner | ⛔ NOT GRANTED |
 | G-5 | **M31 infrastructure plan/cost approval** (Supabase plan, region; staging resource budget; Cloudflare plan) | Owner | ⛔ Pending — required before any staging provisioning or plan-bearing service |
 | G-6 | **M26 initial admin identity/role plan** — named staging test admin + production bootstrap owner (do not invent identities) | Owner | ⛔ Pending — required before creating real admin accounts; staging test identity must be explicitly designated |
@@ -684,7 +684,7 @@ taken. Do not proceed on the blocked path until written direction is received.
 | # | Checklist item | Status in this package |
 |---|----------------|------------------------|
 | 1 | Approved technical baseline recorded (D20/D21/D25/D30/D34 as Owner Approved in §2) | ✅ Recorded in package |
-| 2 | D20/D21/D25/D30/D34 consistent across docs | ⚠️ Partially — consistent in architecture direction; `DECISION_LOG.md`/`TECHNICAL_ARCHITECTURE.md` still show pending/open wording (DR-1). Separately authorized doc sync required; not silently changed here |
+| 2 | D20/D21/D25/D30/D34 consistent across docs | ✅ Consistent — synchronized by BGO-S7-DOCSYNC-01 (`DECISION_LOG.md` §4a, `TECHNICAL_ARCHITECTURE.md`, `SPRINT_PLAN.md`, governing docs); remaining decisions pending |
 | 3 | M31 cost/plan review addressed for requested provisioning | ⛔ Pending Owner approval — documented as hard gate (§5 G-5, §16.3) |
 | 4 | M26 admin bootstrap plan explicit | ✅ Bootstrap/recovery plan documented (§9.3); ⛔ actual Owner-designated identities pending |
 | 5 | Sprint 7 scope/exclusions reviewed | ✅ §4 (in-scope vs explicit exclusions vs later dependencies) |
@@ -698,8 +698,8 @@ taken. Do not proceed on the blocked path until written direction is received.
 **Pre-build verdict**: Sprint 7 is **planning-ready but not authorized to build**. Remaining Owner actions before
 BUILD MODE: accept this package, provide/confirm M31 cost/plan approval, designate M26 staging admin identity and
 production bootstrap owner, ensure staging account access (or explicitly accept local-only fallback with staging
-criteria recorded as blocked), and grant BUILD MODE authorization. Optionally authorize separate documentation sync
-of `DECISION_LOG.md`/`TECHNICAL_ARCHITECTURE.md`/`SPRINT_PLAN.md` for DR-1/DR-2.
+criteria recorded as blocked), and grant separate BUILD MODE authorization. DR-1/DR-2 documentation sync was
+completed by BGO-S7-DOCSYNC-01; M31 and M26 remain open gates.
 
 ---
 
@@ -709,9 +709,10 @@ of `DECISION_LOG.md`/`TECHNICAL_ARCHITECTURE.md`/`SPRINT_PLAN.md` for DR-1/DR-2.
 - **Sprint 7 BUILD MODE**: **NOT AUTHORIZED**. This package does not authorize application coding, dependency
   installation, infrastructure provisioning, Supabase/Cloudflare resource creation, secret creation, migration
   execution against hosted environments, deployment, merge, public preview, or launch.
-- **Decision Log**: Not updated by this task (only `docs/SPRINT7_PREBUILD_PACKAGE.md` created). D20/D21/D25/D30/D34
-  are recorded as Owner Approved in §2 per the commissioning directive; syncing `docs/DECISION_LOG.md` requires a
-  separately authorized documentation change.
+- **Decision Log**: Synchronized by BGO-S7-DOCSYNC-01 — `docs/DECISION_LOG.md` §4a records D20/D21/D25/D30/D34 as
+  Owner Approved; remaining decisions stay Open; M31 remains Open (NOT approved); M26 remains an open admin
+  identity/role gate. This package itself was created under BGO-S7-PREBUILD-01; no application implementation,
+  provisioning, or tests were performed.
 - **Production**: Not provisioned, configured, or deployed; excluded from Sprint 7.
 - **Next required Owner actions**:
   1. Review and accept `docs/SPRINT7_PREBUILD_PACKAGE.md`.

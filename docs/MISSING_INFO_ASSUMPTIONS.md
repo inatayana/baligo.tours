@@ -39,7 +39,7 @@
 | M28 | Data retention periods and privacy/DSAR process | Privacy compliance | Sprint 15 | Product Owner / legal | Open (D33) |
 | M29 | Voucher branding/design, reminder timing, redemption instructions copy | Voucher/notification templates | Sprint 13 | Product Owner | Open (D29) |
 | M30 | WhatsApp Business API budget decision | Automated WhatsApp | Post-launch decision | Product Owner | Open (D24) |
-| M31 | Supabase/Cloudflare plan and billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | Open (D20/D30) |
+| M31 | Supabase/Cloudflare plan and billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **Open — provisioning gate; NOT approved** (D20/D30 architecture approval does not approve M31) |
 | M32 | Analytics tool and privacy/consent decision | Analytics/Search Console | Sprint 16 | Product Owner | Open (D31) |
 | M33 | Customer account scope at launch | Saved/Trips/Profile functionality | Sprint 10/16 | Product Owner | Open (D26) |
 | M34 | Product publication approval signatory (Owner or delegate) | Publication gate | Sprint 8 | Product Owner | Open |
@@ -65,32 +65,36 @@
 | A13 | Guest checkout without customer account is acceptable at launch | D26 recommended | Saved/Profile expectations | PO confirm D26 |
 | A14 | Email is the dependable transactional channel; WhatsApp automated messaging deferred | AD-18/D24 | Deliverability issues | DNS/DKIM setup + monitoring |
 | A15 | Payment gateway Midtrans supports required local methods and preferred commercial terms | D22 recommended | Provider switch via abstraction | Obtain current quotes/M19 |
-| A16 | Supabase Singapore region meets latency/data-locality needs | D20 recommended | Latency/compliance | Confirm during Sprint 7 |
+| A16 | Supabase Singapore region meets latency/data-locality needs | D20 Owner Approved | Latency/compliance | Confirm during Sprint 7 |
 | A17 | Small admin team (approx. 2–6 users), low-to-moderate booking concurrency | Business context | Plan limits | Monitor usage |
-| A18 | Cloudflare Astro adapter + Pages Functions supports hybrid SSR as required | D21 recommended | Adapter change | Sprint 7 technical spike |
+| A18 | Cloudflare Astro adapter + Pages Functions supports hybrid SSR as required | D21 Owner Approved | Adapter change | Sprint 7 technical spike |
 | A19 | Staging can use isolated test products/data without public exposure | AD-20 | Risk if exposed | Access protection + noindex tests |
 | A20 | Owner/legal will supply Privacy Policy, Terms, cancellation policy, and business/legal registration before production launch | Compliance requirement | Launch delay | Track M5/M6/M13/M21 |
 
-## 3. Owner Decisions Pending (summary — full register in `docs/DECISION_LOG.md` §4)
+## 3. Owner Decisions — Approved Baseline & Pending Summary
 
-| ID | Decision | Recommended | Owner approval? |
-|----|----------|-------------|-----------------|
-| D20 | Backend/database platform | Supabase (Postgres/Auth/Storage, Singapore, Pro) | Yes (vendor/cost) |
-| D21 | Hybrid rendering on Cloudflare | Hybrid Astro SSR + prerender | Yes (architecture) |
-| D22 | Payment gateway | Midtrans Snap | Yes (merchant/KYC/fees) |
-| D23 | Transactional email provider + sender | Resend + `bookings@baligo.tours` | Yes (DNS/cost) |
-| D24 | WhatsApp Business API automation | Defer; click-to-chat now | Yes (budget) |
-| D25 | Admin auth model | Supabase Auth + TOTP MFA + RBAC/RLS | Acknowledge |
-| D26 | Customer accounts at launch | Guest checkout; accounts optional later | Yes (scope) |
-| D27 | Payment policy | Full payment; 24h deadline; 3 retries; threshold TBD | Yes (business) |
-| D28 | Cancellation/refund/reschedule policy | Framework in PAYMENT_AND_REFUND_FLOW §6 | Yes (business/legal) |
-| D29 | Voucher/reminder defaults | Standard template; H-2/H-1 reminders | Acknowledge |
-| D30 | Jobs/backups/RPO-RTO | pg_cron/Edge Function; PITR; weekly export; RPO ≤15m/RTO ≤4h | Yes (cost/plan) |
-| D31 | Analytics/monitoring | Cloudflare Web Analytics + GSC; Sentry optional | Yes (privacy/tools) |
-| D32 | Business contact/sender identity | Owner-supplied | Yes (facts) |
-| D33 | Data retention/privacy | Defaults in DATABASE_SCHEMA §12; legal review | Yes (legal) |
-| D34 | Media storage | Supabase Storage buckets | Acknowledge |
-| D35 | Currency/tax display | IDR only; tax per accountant | Yes (finance/legal) |
+See `docs/DECISION_LOG.md` §4 for the full register. **D20, D21, D25, D30, D34 are Owner Approved** (explicit Owner
+directive, recorded via BGO-S7-DOCSYNC-01); all other rows remain pending/Open. **M31 cost/plan approval remains
+Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 architecture is approved.
+
+| ID | Decision | Recommended | Status |
+|----|----------|-------------|--------|
+| D20 | Backend/database platform | Supabase PostgreSQL, Singapore, Pro proposed plan | **Owner Approved** — M31 cost/plan gate pending |
+| D21 | Hybrid rendering on Cloudflare | Astro Hybrid + prerender evergreen + justified SSR on Cloudflare Pages | **Owner Approved** |
+| D22 | Payment gateway | Midtrans Snap | Open — pending Owner |
+| D23 | Transactional email provider + sender | Resend + `bookings@baligo.tours` | Open — pending Owner |
+| D24 | WhatsApp Business API automation | Defer; click-to-chat now | Open — pending Owner |
+| D25 | Admin auth model | Supabase Auth + mandatory TOTP MFA + server-side RBAC + RLS; no open registration | **Owner Approved** — M26 admin identity gate pending |
+| D26 | Customer accounts at launch | Guest checkout; accounts optional later | Open — pending Owner |
+| D27 | Payment policy | Full payment; 24h deadline; 3 retries; threshold TBD | Open — pending Owner |
+| D28 | Cancellation/refund/reschedule policy | Framework in PAYMENT_AND_REFUND_FLOW §6 | Open — pending Owner/legal |
+| D29 | Voucher/reminder defaults | Standard template; H-2/H-1 reminders | Open — pending Owner |
+| D30 | Jobs/backups/RPO-RTO | pg_cron and/or Edge Functions; PITR; weekly encrypted export; RPO ≤15m/RTO ≤4h objectives (not verified achievements) | **Owner Approved** — M31 gate pending; targets unverified |
+| D31 | Analytics/monitoring | Cloudflare Web Analytics + GSC; Sentry optional | Open — pending Owner |
+| D32 | Business contact/sender identity | Owner-supplied | Open — pending Owner |
+| D33 | Data retention/privacy | Defaults in DATABASE_SCHEMA §12; legal review | Open — pending Owner/legal |
+| D34 | Media storage | Supabase Storage — public product media separated from private voucher storage | **Owner Approved** |
+| D35 | Currency/tax display | IDR only; tax per accountant | Open — pending Owner |
 
 ## 4. Content & Data Gaps (Launch-Critical)
 
@@ -112,15 +116,18 @@
 - **M24/M25** block Sprint 8–10 real-data testing and Sprint 16 publication; staging must use clearly isolated
   test data that is never exposed publicly.
 - **M19** must be initiated early (Sprint 7–8) because merchant onboarding can take time and blocks Sprint 12.
-- **M31** blocks Sprint 7 provisioning.
-- Engineering can proceed with recommended defaults for technical items (D20/D21/D23/D25/D30/D34) once Owner
-  acknowledges, but business/legal/merchant decisions cannot be assumed.
+- **M31** blocks Sprint 7 hosted staging provisioning and remains **Open — cost/plan approval NOT approved**;
+  **M26** remains Open as an admin identity/role designation gate. D20/D21/D25/D30/D34 architecture decisions are
+  Owner Approved, but BUILD MODE, staging access, and production provisioning are separate gates and are not
+  authorized by this document. Remaining business/legal/vendor decisions (D22, D23, D24, D26–D29, D31–D33, D35)
+  cannot be assumed.
 
 ## 6. Open Questions for Product Owner (Updated)
 
 1. Confirm commercial model details: who supplies/operates each product, any own-operated tours, supplier
    responsibility/confirmation process?
-2. Approve architecture defaults D20–D35 or specify alternatives.
+2. Resolve pending decisions D22, D23, D24, D26–D29, D31–D33, D35 (D20/D21/D25/D30/D34 already Owner Approved)
+   or specify alternatives; approve M31 cost/plan and designate M26 admin identities before provisioning.
 3. Confirm payment policy (deposit/full, deadline, accepted methods, fee treatment) and refund/cancellation policy.
 4. Confirm launch catalog scope (which products at launch) and content/approval owner.
 5. Supply business contact details, WhatsApp number, business email, domain/DNS access.
@@ -140,11 +147,12 @@
 | Business contact/DNS not supplied | Inquiry/email delivery blocked | Medium | Track M22; use staging provider domain until production domain verified |
 | Policy decisions delayed (D27/D28) | Blocks config/templates/refunds | Medium | Use recommended defaults for staging; final values required before production |
 | Brand assets delayed | Degraded SEO/PWA/visual | Medium | Placeholders remain honestly labeled; og:image/icons before launch |
-| Owner decisions on D20–D35 delayed | Blocks sprint starts | Medium | Time-box decisions; escalate only consequential items with recommendations |
+| Remaining pending Owner decisions (D22, D23, D24, D26–D29, D31–D33, D35) or M31/M26 gates delayed | Blocks specific sprints/provisioning | Medium | D20/D21/D25/D30/D34 locked; time-box decisions; escalate only consequential items with recommendations |
 
 ## 8. Sign-Off Required
 
 - [ ] AD-13..AD-21 acknowledged as governing platform scope (AD-9 superseded)
-- [ ] Architecture defaults D20–D35 approved or alternatives specified
+- [x] D20/D21/D25/D30/D34 architecture decisions Owner Approved (recorded BGO-S7-DOCSYNC-01); remaining decisions
+  D22, D23, D24, D26–D29, D31–D33, D35 pending; M31/M26 gates remain open (M31 NOT approved)
 - [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs scheduled/provided per roadmap
-- [ ] Authorization to begin Sprint 7 (BUILD MODE) after this PLAN MODE baseline is accepted
+- [ ] Authorization to begin Sprint 7 (BUILD MODE) — **NOT AUTHORIZED** (requires separate Owner approval after pre-build package acceptance and gates M31/M26/staging access); production provisioning excluded from Sprint 7

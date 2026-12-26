@@ -1,9 +1,14 @@
 # Technical Architecture — BaliGO Full Platform
 
-> BGO-ARCH-01 consolidated document. Supersedes the Sprint 0 "Pre-Launch Website" architecture while preserving
-> approved decisions that remain applicable (AD-1..AD-8, AD-10..AD-12, D16–D19).
-> **Status**: RECOMMENDED PRODUCTION ARCHITECTURE — planning only, pending Owner approval of D20–D34
-> (`docs/DECISION_LOG.md`). No application code or infrastructure changed by BGO-ARCH-01.
+> BGO-ARCH-01 consolidated document; decision status synchronized by BGO-S7-DOCSYNC-01. Supersedes the Sprint 0
+> "Pre-Launch Website" architecture while preserving approved decisions that remain applicable (AD-1..AD-8,
+> AD-10..AD-12, D16–D19).
+> **Status**: APPROVED ARCHITECTURE BASELINE — **D20 (Supabase PostgreSQL, Singapore, Pro proposed), D21 (Astro
+> Hybrid on Cloudflare Pages), D25 (Supabase Auth + TOTP MFA + RBAC + RLS), D30 (pg_cron and/or Edge Functions,
+> PITR, weekly encrypted export, RPO/RTO objectives), D34 (Supabase Storage public/private separation)** are
+> **Owner Approved** (`docs/DECISION_LOG.md` §4a). **Not implemented / not provisioned.** Planning baseline only;
+> no application code or infrastructure changed. Pending decisions, provisioning gates, and Sprint scope are
+> classified in §4.1.
 > Detailed booking/commerce design: `docs/BOOKING_COMMERCE_ARCHITECTURE.md` (single source of truth).
 
 ## 1. Scope & Supersession
@@ -14,7 +19,7 @@
 | AD-9 "No Supabase/Auth, no Midtrans, no booking engine, no user auth in MVP" | **Superseded by AD-20**; backend, DB, admin auth/RBAC, booking, payment gateway, notifications, e-voucher are in scope for the production launch |
 | AD-8 "Static-first, islands architecture" | **Retained for public content/rendering**: static-first public pages + islands; transactional features are server-side (DB + server routes), never static-only |
 | AD-7 Cloudflare Pages | **Retained** as edge/hosting layer (Cloudflare Pages with SSR/Pages Functions; D19 resolved to Cloudflare) |
-| "Future expansion path (Supabase/Midtrans)" | **Promoted to recommended production architecture** (Supabase PostgreSQL/Auth/Storage + Midtrans + Resend) |
+| "Future expansion path (Supabase/Midtrans)" | **Approved production architecture baseline** — Supabase PostgreSQL/Auth/Storage (D20/D25/D34, Owner Approved) + Astro Hybrid/Cloudflare (D21, Owner Approved); payment/email vendors remain pending (D22/D23) |
 | Sprint 6 pre-launch deployment package (`LAUNCH_READINESS.md`) | **No public pre-launch / preview site launch**; staging internal only; production launch gate applies to the full platform |
 
 Approved brand, stack, PWA, accessibility, navigation, and category taxonomy decisions are unchanged:
@@ -60,10 +65,10 @@ Guest / Admin ──▶ Cloudflare DNS · WAF · TLS · CDN · Turnstile
       ├─ Storage: product-media (public published), vouchers (private)
       └─ Edge Functions (or Cloudflare Cron): expiry sweeps, outbox worker, reconciliation
                         │                       │
-             ┌──────────▼─────────┐   ┌─────────▼──────────────┐
-             │ Midtrans Snap (D22)│   │ Resend email (D23)     │
-             │ Snap, webhook API  │   │ delivery webhooks      │
-             └────────────────────┘   └────────────────────────┘
+             ┌──────────▼────────────────────┐   ┌─────────▼─────────────────────┐
+             │ Midtrans Snap (D22 — pending)  │   │ Resend email (D23 — pending)  │
+             │ Snap, webhook API              │   │ delivery webhooks             │
+             └────────────────────────────────┘   └───────────────────────────────┘
                         │
       Cloudflare Web Analytics · Google Search Console · Sentry (optional)
 ```
@@ -75,17 +80,37 @@ Full component responsibilities, options comparison, and rationale: `docs/BOOKIN
 | Layer | Choice | Status / Decision |
 |-------|--------|-------------------|
 | Frontend | Astro 5 + React 19 + TypeScript + Tailwind, existing dependencies | Retained (AD-6) |
-| Rendering | Hybrid: prerender public evergreen + SSR catalog/transactional/admin via `@astrojs/cloudflare` | Recommended D21 (extends AD-8) |
-| Hosting/edge | Cloudflare Pages + Pages Functions, WAF, Turnstile, DNS/TLS | AD-7 retained; D19 resolved to Cloudflare |
-| Database/Auth/Storage | Supabase Pro (PostgreSQL + Auth + Storage, Singapore region) | Recommended D20 (Owner approval: cost/vendor) |
-| Payment gateway | Midtrans Snap primary, `PaymentProvider` abstraction; Xendit alternative | Recommended D22 (Owner merchant account) |
-| Transactional email | Resend primary (`EmailProvider` abstraction), Postmark alternative | Recommended D23 |
-| WhatsApp | Click-to-chat inquiry CTA now; automated WhatsApp Business API deferred | Recommended D24 |
-| Admin auth | Supabase Auth + mandatory TOTP MFA + RBAC table + RLS | Recommended D25 |
-| Customer accounts | Guest booking + reference/email access at launch; optional accounts post-launch | D26 (Owner decision) |
-| Background jobs | Supabase pg_cron + Edge Function (or Cloudflare Cron Trigger) | Recommended D30 |
-| Media | Supabase Storage with server validation + responsive variants | Recommended D34 |
-| Analytics/SEO | Cloudflare Web Analytics (cookieless) + Google Search Console; Sentry optional | Recommended D31 |
+| Rendering | Hybrid: prerender evergreen public pages, SSR only for justified dynamic/transactional/server-only routes; via Cloudflare adapter | **Owner Approved D21** (extends AD-8); adapter spike in Sprint 7 |
+| Hosting/edge | Cloudflare Pages + Pages Functions (or Workers Static Assets per adapter), WAF, Turnstile, DNS/TLS | AD-7 retained; D19 resolved to Cloudflare |
+| Database | Supabase PostgreSQL, Singapore region, Pro as proposed plan for PITR/backup | **Owner Approved D20**; **M31 cost/plan approval is a pending provisioning gate** |
+| Admin auth | Supabase Auth + mandatory TOTP MFA + server-side RBAC + PostgreSQL RLS; no open registration | **Owner Approved D25**; M26 admin identity/role designation gate |
+| Media storage | Supabase Storage — public `product-media` separated from private `vouchers` (deny anonymous access) | **Owner Approved D34**; Sprint 7 policy foundation only |
+| Background jobs/recovery | pg_cron and/or Edge Functions per justified workload; PITR; weekly encrypted logical export; RPO ≤15 min / RTO ≤4 h recovery objectives | **Owner Approved D30**; targets not verified achievements until restore testing; M31 gate pending |
+| Payment gateway | Midtrans Snap primary, `PaymentProvider` abstraction; Xendit alternative | **Pending D22** (not approved) |
+| Transactional email | Resend primary (`EmailProvider` abstraction), Postmark alternative | **Pending D23** (not approved) |
+| WhatsApp | Click-to-chat inquiry CTA now; automated WhatsApp Business API deferred | **Pending D24** (not approved) |
+| Customer accounts | Guest booking + reference/email access at launch; optional accounts post-launch | **Pending D26** (not approved) |
+| Analytics/SEO | Cloudflare Web Analytics (cookieless) + Google Search Console; Sentry optional | **Pending D31** (not approved) |
+
+### 4.1 Decision, Gate & Scope Classification
+
+- **Approved architecture baseline (decided):** AD-1..AD-21 (with AD-9 superseded by AD-20), D16–D19, and
+  **D20, D21, D25, D30, D34 Owner Approved** (source: `docs/DECISION_LOG.md` §4a; explicit Owner directive).
+- **Pending business/vendor/legal decisions (not approved):** D22 payment gateway/merchant onboarding, D23
+  transactional email provider/sender, D24 WhatsApp automation, D26 customer accounts, D27 payment policy,
+  D28 cancellation/refund/reschedule policy, D29 voucher/reminder timing, D31 analytics/privacy, D32 business
+  contact/sender identity, D33 data retention/privacy/DSAR, D35 tax/currency display. Do not implement these
+  providers/policies by assumption.
+- **Infrastructure provisioning gates (not satisfied):** **M31** Supabase/Cloudflare plan & cost approval
+  remains **Open and NOT approved** — architecture approval (D20/D30) does not authorize provisioning or billing.
+  **M26** initial admin identity/role designation remains **Open**. Staging credentials/access are not created.
+  **Production infrastructure, credentials, cutover, and deployment require separate Owner authorization.**
+- **Sprint implementation scope:** Sprint 7 is limited to **local development + protected staging only after
+  required gates**, migration/schema/RLS foundation, Supabase Auth/MFA/RBAC foundation, minimal protected admin
+  shell, Astro Hybrid/Cloudflare SSR spike, storage policy foundation, CI/security/secret/bundle checks, and
+  setup/evidence documentation (`docs/SPRINT_PLAN.md`, `docs/SPRINT7_PREBUILD_PACKAGE.md`). **Production
+  provisioning is explicitly excluded from Sprint 7.** **Sprint 7 BUILD MODE is NOT AUTHORIZED**; separate Owner
+  authorization is required before implementation. No hosted resources exist or are claimed to exist.
 
 ## 5. Rendering & Routing Map
 
@@ -139,7 +164,10 @@ Full standards: `docs/SECURITY_STANDARDS.md`; threats: `docs/THREAT_MODEL.md`.
   logs, retention policy, privacy policy required before collecting data.
 - **Payments**: signature-verified webhooks only, server-side amount validation, idempotency, reconciliation jobs,
   audited refunds.
-- **Backups/DR**: Supabase Pro daily backup + PITR; weekly encrypted logical export; quarterly restore drill.
+- **Backups/DR**: D30 Owner Approved baseline — pg_cron and/or Edge Functions per justified workload; PITR; weekly
+  encrypted logical export; recovery objectives RPO ≤15 min, RTO ≤4 h. PITR/backup capability requires M31
+  plan/cost approval before verification and provisioning; **targets are not verified achievements until restore
+  testing proves them** (planned Sprint 15/17).
 
 ## 8. Performance, Accessibility & Quality Targets
 
@@ -170,9 +198,17 @@ Final adapter/deployment detail verified in Sprint 7 technical spike (risk track
 
 ## 11. Decisions Requiring Confirmation
 
-See `docs/DECISION_LOG.md`: D20 (Supabase), D21 (hybrid rendering), D22 (Midtrans), D23 (Resend), D24 (WhatsApp),
-D25 (admin auth model), D26 (customer accounts), D27 (payment policy), D28 (refund/cancellation policy),
-D30 (jobs/backups), D31 (analytics), D33 (retention), D34 (storage), D35 (tax).
+- **Owner Approved architecture baseline** (`docs/DECISION_LOG.md` §4a): D20 Supabase PostgreSQL/Singapore/Pro
+  proposed, D21 Astro Hybrid/Cloudflare Pages, D25 Supabase Auth + TOTP MFA + RBAC + RLS, D30 background jobs/
+  PITR/weekly encrypted export/RPO-RTO objectives, D34 Supabase Storage public/private separation.
+- **Pending Owner decisions (not approved):** D22 (Midtrans), D23 (Resend), D24 (WhatsApp), D26 (customer
+  accounts), D27 (payment policy), D28 (refund/cancellation policy), D29 (voucher/reminder), D31 (analytics),
+  D32 (business contact/sender identity), D33 (retention/privacy), D35 (tax/currency).
+- **Provisioning gates:** M31 infrastructure cost/plan approval (Open — NOT approved), M26 admin identity/role
+  designation (Open), staging access, separate Owner authorization for production provisioning/cutover, and
+  separate Owner authorization for **Sprint 7 BUILD MODE (not authorized)**.
+- **Sprint 7 scope:** local + protected staging only after gates; no production provisioning, deployment, or
+  production credentials (`docs/SPRINT_PLAN.md`, `docs/SPRINT7_PREBUILD_PACKAGE.md`).
 
 ## 12. Cross-References
 
@@ -182,3 +218,4 @@ D30 (jobs/backups), D31 (analytics), D33 (retention), D34 (storage), D35 (tax).
 - `docs/ADMIN_OPERATIONS_WORKFLOW.md`, `docs/THREAT_MODEL.md`, `docs/SECURITY_STANDARDS.md`
 - `docs/SEO_STANDARDS.md`, `docs/SPRINT_PLAN.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/QA_CHECKLIST.md`
 - `docs/LAUNCH_READINESS.md`, `docs/DECISION_LOG.md`, `docs/MISSING_INFO_ASSUMPTIONS.md`
+- `docs/SPRINT7_PREBUILD_PACKAGE.md` — Sprint 7 controlled pre-build package (scope, gates, QA matrix)
