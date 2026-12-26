@@ -1,5 +1,11 @@
 # BaliGO Product Title Engineering & Market-Proven Product Intelligence Standard
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** Full-platform direction per AD-13..AD-21 (AD-20 supersedes AD-9).
+> Title/product standards still apply to public discovery/SEO, now within the full booking/payment/admin platform.
+> Statements below that cite AD-9 exclusions or prohibit backend/database/auth/payment/booking scope are historical
+> and superseded; active architecture is in `docs/TECHNICAL_ARCHITECTURE.md` and
+> `docs/BOOKING_COMMERCE_ARCHITECTURE.md`.
+
 > Sprint 0 planning document. Mandatory evidence-based title selection and optimization procedure. All requirements trace to approved Product Owner decisions (AD-1..AD-12, D16..D19) and this standard's governance.
 
 ---
@@ -308,7 +314,7 @@ This system integrates into:
 - **AD-1..AD-12**: All specifications align with approved Product Owner decisions. Any conflict must be escalated rather than resolved by agent assumption.
 - **D16 WCAG 2.2 AA**: Accessibility standards apply to title display (readability, contrast, focus order).
 - **D17 BaliGO Curated Standard**: Internal quality framework; title engineering supports curation pillars (Authenticity, Quality & Experience, Safety & Responsibility, Local Connection, Transparency, Guest Satisfaction).
-- **AD-9 MVP Exclusions**: No booking engine, payments, auth, analytics in MVP — title standard covers website SEO and customer-facing display only.
+- ~~**AD-9 MVP Exclusions**~~: **SUPERSEDED by AD-20** — booking, payments, admin, backend services are in scope; title standard covers SEO/display and product data used by the platform.
 - **AD-10 Categories**: Eight customer-facing categories (Tours, Activities, Culinary, Retreats, Mobility, Hospitality, Culture & Local Experiences, Workshops & Classes). Nature is NOT a customer-facing primary category; retained only as secondary discovery dimension.
 
 ### Scope Control
@@ -317,8 +323,8 @@ This system integrates into:
 - **No Git initialization** before M12 resolution (Sprint 2).
 - **No dependency installation** without authorization.
 - **No deployment or infrastructure changes**.
-- **No backend services, databases, authentication, payments, booking engines, or supplier portals**.
-- **No change to approved Product Owner decisions** (AD-1..AD-12, D16..D19) without explicit authorization.
+- ~~**No backend services, databases, authentication, payments, booking engines, or supplier portals**~~ — historical Sprint 0 prohibition, **superseded by AD-20**; BUILD MODE Sprints 7–18 implement these per approved sprint scope.
+- **No change to approved Product Owner decisions** (AD-1..AD-21, D16..D35) without explicit authorization.
 - **No invented business, legal, supplier, operational, or contact information**.
 - **No marking Sprint 0 as approved** or authorizing Sprint 1 without explicit PO sign-off.
 - **No silent conversion of proposals to approved decisions**.
@@ -399,7 +405,7 @@ This standard is complete when:
 | AD-6 Tech Stack | Title rendering in Astro/React/TS/Tailwind; platform-specific variants |
 | AD-7 Hosting | CSP and caching considerations for PWA title display |
 | AD-8 Architecture | Static-first; title generation at build time vs. client-side |
-| AD-9 MVP Exclusions | Title standard covers SEO/display only; no booking/payment data in titles |
+| AD-9 MVP Exclusions | **SUPERSEDED by AD-20**; historical note: title standard previously covered SEO/display only |
 | AD-10 Categories | Eight customer-facing categories (nature removed from primary navigation/filter) |
 | AD-11 PWA | Title display in install prompts, offline fallback; not forced on every device |
 | AD-12 Navigation | Search Pill WHAT select has 9 options (All + 8 categories); no nature value |

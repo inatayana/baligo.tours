@@ -1,18 +1,27 @@
 # Product & Platform Specification — BaliGO Pre-Launch Website
 
+> **SUPERSEDED IN PART (BGO-ARCH-01, 2026-12-26):** This Sprint 0 specification describes the historical pre-launch
+> static website and former AD-9 exclusions. The governing platform specification is now AD-13..AD-21 plus the
+> consolidated architecture/workflow documents (`docs/BOOKING_COMMERCE_ARCHITECTURE.md`,
+> `docs/TECHNICAL_ARCHITECTURE.md`, `docs/PRODUCT_DATA_MODEL.md`, `docs/DATABASE_SCHEMA.md`,
+> `docs/BOOKING_STATE_MACHINE.md`, `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`,
+> `docs/ADMIN_OPERATIONS_WORKFLOW.md`). Section 18 below is retained as a historical booking-model reference and is
+> superseded where it conflicts with `docs/BOOKING_STATE_MACHINE.md` / `docs/DATABASE_SCHEMA.md`. Historical brand,
+> taxonomy, UX, accessibility, and PWA-shape specifications remain valid.
+
 > Sprint 0 planning document. Authoritative specification of product behavior and platform capabilities.
 > All specifications trace to PRD requirements and approved Product Owner decisions (AD-1..AD-12, D16..D19).
 
 ## 1. Product and Platform Overview
 
-**Product**: BaliGO Pre-Launch Marketing Website  
-**Platform**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS)  
-**Hosting Baseline**: Cloudflare Pages (AD-7) — D19 comparison pending Sprint 2  
+**Product**: BaliGO Full Platform (historical baseline: Pre-Launch Marketing Website)  
+**Platform**: Static-first public content + hybrid SSR transactional layer (Astro + React + TypeScript + Tailwind CSS)  
+**Hosting Baseline**: Cloudflare Pages (AD-7) — D19 resolved to Cloudflare (recommended)  
 **Domain**: baligo.tours (AD-4)  
-**Architecture**: Static-first, islands (AD-8)  
+**Architecture**: Static-first public content/islands (AD-8) + server-side transactional platform (AD-20)  
 **Primary Language**: English (AD-5)  
-**MVP Exclusions**: Supabase/Auth, Midtrans, booking engine, user auth (AD-9)  
-**PWA Status**: Approved product requirement (AD-11), implementation details pending  
+**MVP Exclusions (AD-9)**: **SUPERSEDED by AD-20** — backend/DB, admin auth/RBAC, booking engine, payment gateway, notifications, e-voucher are in scope for production launch  
+**PWA Status**: Approved product requirement (AD-11); public content only, never caches private/transactional routes  
 **Accessibility**: WCAG 2.2 AA approved (D16)
 
 ## 2. Information Architecture
@@ -570,9 +579,16 @@ Root
 | Offline fallback page | Cached tour list, contact info, "You're offline" |
 | Form submit offline | Disabled, "Submit when online" (future: background sync) |
 
-## 17. Platform Constraints and MVP Limitations
+## 17. Platform Constraints and MVP Limitations (HISTORICAL — SUPERSEDED)
 
-### Technical Constraints
+> **SUPERSEDED by AD-20 (BGO-ARCH-01):** The tables below record the historical Sprint 0 static-website MVP
+> constraints. They are **not active scope instructions**. Active platform constraints and capabilities are defined
+> in `docs/TECHNICAL_ARCHITECTURE.md`, `docs/BOOKING_COMMERCE_ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`,
+> `docs/BOOKING_STATE_MACHINE.md`, `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`, and
+> `docs/SPRINT_PLAN.md`: backend/DB, admin auth/RBAC, booking engine, payment gateway, notifications, e-voucher, and
+> SSR catalog are in scope for production launch.
+
+### Technical Constraints (historical)
 | Constraint | Impact | Mitigation |
 |------------|--------|------------|
 | Static-only (Astro) | No server-side logic | Client-side filtering, placeholder forms |
@@ -582,20 +598,20 @@ Root
 | Cloudflare Pages limits | 25MB asset, 1000 files | Optimize images, lazy-load |
 | iOS Safari PWA limits | No background sync, limited SW | Progressive enhancement |
 
-### MVP Limitations (Explicit)
-| Limitation | AD Reference | Future Resolution |
+### MVP Limitations (Explicit — historical)
+| Limitation | AD Reference | Future Resolution (historical) |
 |------------|--------------|-------------------|
-| No booking engine | AD-9 | Post-MVP |
-| No payments | AD-9 | Post-MVP |
-| No user accounts | AD-9 | Post-MVP |
-| No admin/CMS | Future scope (not AD-9) | Post-MVP |
-| No analytics | Future scope (not AD-9) | Post-MVP |
-| No SSR | Future scope (not AD-8) | Post-MVP |
-| Saved/Trips/Profile non-functional | AD-12 | Requires auth |
-| Contact form placeholder | D8 | Real endpoint |
-| PWA details pending | AD-11 | Sprint 4 |
-| CSP/caching pending | D11/D12 | Sprint 4/5 |
-| Hosting comparison | D19 | Sprint 2 |
+| No booking engine | AD-9 (superseded) | In scope per AD-15/AD-20 — see `docs/BOOKING_STATE_MACHINE.md` |
+| No payments | AD-9 (superseded) | In scope per AD-16/AD-20 — see `docs/PAYMENT_AND_REFUND_FLOW.md` |
+| No user accounts | AD-9 (superseded) | Admin auth/RBAC in scope; guest checkout launch, customer accounts D26 |
+| No admin/CMS | Future scope (historical) | In scope per AD-20 — see `docs/ADMIN_OPERATIONS_WORKFLOW.md` |
+| No analytics | Future scope (historical) | In scope for SEO/discovery monitoring per AD-19/D31 |
+| No SSR | Future scope (historical) | Hybrid SSR catalog/transactional per D21 (`TECHNICAL_ARCHITECTURE.md`) |
+| Saved/Trips/Profile non-functional | AD-12 | Accounts optional D26; Trips booking lookup without account; Saved/Profile honestly labeled until accounts |
+| Contact form placeholder | D8 (superseded) | Real inquiry endpoint + WhatsApp/email CTAs per AD-18 |
+| PWA details pending | AD-11 | Public content PWA implemented; private routes never cached |
+| CSP/caching pending | D11/D12 | Platform CSP/caching plan in `SECURITY_STANDARDS.md` |
+| Hosting comparison | D19 | Resolved (recommended): Cloudflare retained |
 
 ### Content Limitations
 - All copy TBD (M1–M6, M7–M11)
@@ -605,7 +621,14 @@ Root
 
 ## 18. Product → Offer / Variant → Booking Configuration → Booking → Confirmation → E-Voucher Architecture (Architecture Baseline)
 
-**Status**: Architecture baseline for post-MVP booking expansion. **NOT** an implemented booking engine. MVP limits remain (AD-9): no booking engine, no payments, no auth in MVP.
+**Status**: HISTORICAL architecture baseline for post-MVP booking expansion (2026-12-20). **SUPERSEDED (2026-12-26)
+by AD-13..AD-21 and `docs/BOOKING_STATE_MACHINE.md`, `docs/PAYMENT_AND_REFUND_FLOW.md`,
+`docs/NOTIFICATION_AND_E_VOUCHER.md`, `docs/DATABASE_SCHEMA.md`** — the full booking/payment/admin/e-voucher platform
+is now in scope for production launch (AD-20 supersedes AD-9). Retained as reference for the product → offer →
+booking → confirmation → e-voucher hierarchy and vendor-data protection principles; where semantics conflict
+(e.g., "payment immediately on booking", "10-minute hold", "confirmation = payment settled"), the consolidated
+documents govern (admin verification precedes payment; hold starts at admin approval; confirmation + voucher issued
+on verified payment after approval).
 
 ### Hierarchy
 ```

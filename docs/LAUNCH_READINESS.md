@@ -1,172 +1,146 @@
-# Launch Readiness — BaliGO First Production Deployment
+# Launch Readiness — BaliGO Full Platform Production Launch
 
-> BGO-S6-LAUNCH-READINESS-01 deliverable. Owner decision package + deployment readiness status.
-> **Nothing in this document deploys, merges, or publishes anything.** Every LR item below requires explicit Owner approval before the corresponding action is taken.
+> BGO-ARCH-01 consolidated launch gate. Supersedes the Sprint 6 pre-launch static-site launch package as the
+> active launch track (AD-20). The previous LR-01..LR-24 package is retained as historical input in git history;
+> its sample-catalog/pre-launch-preview options are withdrawn.
+> **Status**: PLANNING — no deployment, merge, preview publication, or production configuration performed.
 
----
+## 1. Launch Policy (AD-20)
 
-## 1. Executive Summary
+- **One production launch** of the complete platform (discovery + booking + payment + admin + notifications +
+  e-voucher) at `https://baligo.tours`.
+- **No public pre-launch / preview / soft-launch website** with placeholder commercial products. The existing
+  static site is the UI/SEO foundation only and is not publicly deployed as an interim commercial site.
+- Internal environments: local + protected staging (Cloudflare Access/password, `noindex`, separate Supabase
+  project, Midtrans sandbox, test data) — never indexed, never public commercial.
+- Testing/residual QA proceeds alongside development; the launch gate is strict at Sprint 18 (Owner + Architect).
+- Only approved, operationally verified, real products from the catalog may be published (AD-14/AD-19).
 
-The codebase is **technically ready for a first controlled deployment** to Cloudflare Pages: builds are reproducible (`npm ci` verified), the full check chain (lint, TypeScript, CSP hash injection, SEO audit gate) passes, the PWA works offline (browser-verified), accessibility is clean in automated audits, and security headers ship in the build output.
+## 2. Launch Gate Prerequisites
 
-What is **not** ready is the **content**: the live site would publish sample tours, a non-functional demo contact form, placeholder legal pages, and placeholder brand assets. Every one of those gaps is an Owner decision (below), not an engineering task. Publishing "as-is" is *possible* today only because every placeholder is honestly labeled — the Owner must decide whether that is acceptable for a first controlled launch or whether specific items must land first.
+### A. Business & Content (Owner)
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-A1 | Final product catalog: operationally verified + Owner approved; complete descriptions, images with rights, itineraries, durations, prices, inclusions/exclusions, meeting/pickup, availability rules, cancellation policy (M24/M25/M34) | Pending | Owner/suppliers |
+| LR-A2 | Supplier/operator records verified (internal) | Pending | Owner |
+| LR-A3 | Working contact channels live: business WhatsApp number, business email, support hours, address (M22/M3/D32) | Pending | Owner |
+| LR-A4 | Privacy Policy approved/published (M5) — **mandatory** before collecting PII | Pending | Owner/legal |
+| LR-A5 | Terms of Service incl. booking/payment/cancellation/refund terms approved/published (M6/M21) | Pending | Owner/legal |
+| LR-A6 | Cancellation/refund/reschedule policy finalized (D28/M21) and reflected in checkout/voucher/legal | Pending | Owner/legal |
+| LR-A7 | Legal registration/tourism licences & trademark status documented as required (M13/M14) | Pending | Owner/legal |
+| LR-A8 | Brand assets: logo, og:image, PWA icons, final palette approval (M8/M9/M16) | Pending | Owner |
+| LR-A9 | FAQ/final static copy approved (M1/M4/M7/M11) | Pending | Owner |
+| LR-A10 | Tax/receipt rules confirmed (M23/D35) | Pending | Owner/accountant |
+| LR-A11 | Voucher/notification template copy approved (M29/D29) | Pending | Owner |
+| LR-A12 | Product publication approval recorded for every published item | Pending | Owner |
 
-**Recommended minimum launch bar (Owner call, LR-24):** final contact channel (LR-02) + final tour content or explicit approval of the sample catalogue (LR-01) + indexing policy (LR-14). Everything else can ship as an approved placeholder or be noindexed/deferred.
+### B. Commerce & Payments
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-B1 | Midtrans merchant account live, KYC approved, production keys in Owner custody (M19/D22) | Pending | Owner |
+| LR-B2 | Payment policy configured: full/deposit, deadline, retry limit, accepted methods (D27/M20) | Pending | Owner |
+| LR-B3 | Refund approval threshold & goodwill policy configured (M27) | Pending | Owner |
+| LR-B4 | Production live verification: small real payment confirmed, receipt/voucher delivered, live refund tested and reconciled | Pending | Sprint 18 |
+| LR-B5 | Reconciliation/exception workflow operational; daily finance checklist assigned | Pending | Owner/Finance |
 
----
+### C. Infrastructure & Security
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-C1 | Production Supabase project (region Singapore, Pro plan, backups/PITR) with migrations applied; staging separate | Pending (D20/M31) | Owner approval + Architect/eng |
+| LR-C2 | Cloudflare Pages production project, custom domain `baligo.tours`, DNS/HTTPS/HSTS, WAF/Turnstile | Pending | Owner dashboard + eng |
+| LR-C3 | Production secrets configured (Supabase service role, Midtrans server key/webhook secret, Resend key, DNS records) — server-only, owner custody | Pending | Owner + eng |
+| LR-C4 | Admin accounts provisioned with MFA (M26); least-privilege roles; test accounts disabled | Pending | Owner |
+| LR-C5 | CSP/security headers verified on production (static + SSR); no CSP violations | Pending | Sprint 18 |
+| LR-C6 | Backup restore drill passed; RPO/RTO recorded (D30) | Pending | Sprint 15/17 |
+| LR-C7 | No open Critical/High security findings; threat-model controls verified (`THREAT_MODEL.md`) | Pending | Sprint 15/17 |
+| LR-C8 | Privacy/retention/DSAR process documented and live (D33/M28) | Pending | Owner/legal |
+| LR-C9 | Incident response runbook, contacts, rollback procedure confirmed | Pending | Sprint 15/17 |
+| LR-C10 | Independent penetration test (recommended, pending Owner approval) | Optional | Owner |
 
-## 2. Verification Status Levels (how each claim was verified)
+### D. SEO, Analytics & Discovery
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-D1 | Production-bound build passes SEO audit (metadata/canonical/structured data/sitemap/links) | Pending | Sprint 16 |
+| LR-D2 | Only indexable approved content in sitemap; private/transactional routes noindex + robots rules correct | Pending | Sprint 16 |
+| LR-D3 | Google Search Console + Bing verified; sitemap submitted | Pending | Sprint 16/18 |
+| LR-D4 | Analytics configured per approved privacy stance (D31) | Pending | Owner + eng |
+| LR-D5 | Redirects/404/410 policy verified; no placeholder content | Pending | Sprint 16/17 |
+| LR-D6 | Core Web Vitals lab targets met on key templates; field monitoring post-launch | Pending | Sprint 17 |
 
-| Level | Meaning | Evidence in this repo |
-|---|---|---|
-| **Source-verified** | Read in the source code | Code review comments in commits |
-| **Build-verified** | Verified in `dist/` after `npm run build` | `scripts/audit-seo.mjs` (runs in the build, fails the build), CSP hash injection output |
-| **Browser-verified** | Executed in a real local browser against `dist/` served with `dist/_headers` enforced | `QA_CHECKLIST.md` Sprint 4–6 harness results (25/25 functional, 15-route axe, 7/7 offline) |
-| **CI-verified** | Will run on GitHub Actions | `.github/workflows/ci.yml` (npm ci, lint, tsc, build) — **triggers on push/PR to `main` only; first real run happens at merge** |
-| **Production-unverified** | Not verifiable until a real deployment exists | All Cloudflare Pages behavior (header delivery, CDN caching, domain, HTTPS, HSTS effect) |
+### E. Operations & QA
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-E1 | All Sprint 7–17 acceptance criteria met with evidence in `QA_CHECKLIST.md` | Pending | Sprint 17 |
+| LR-E2 | E2E sandbox suite passes all states incl. failure/refund/late payment | Pending | Sprint 17 |
+| LR-E3 | Cross-browser/device + WCAG 2.2 AA manual QA passed | Pending | Sprint 17 |
+| LR-E4 | Admin/Ops/Finance/Support UAT completed and signed off | Pending | Owner/staff |
+| LR-E5 | SOP training delivered; escalation matrix confirmed; support hours defined | Pending | Owner |
+| LR-E6 | Go-live rehearsal completed; rollback plan validated | Pending | Sprint 17 |
 
-No production, real-device, or real-user (CrUX/INP field) verification has been performed. **Deployed-header behavior and production performance remain explicitly unverified until after first deployment.**
+### F. Authorization & Governance
+| # | Requirement | Status | Owner action |
+|---|-------------|--------|--------------|
+| LR-F1 | Owner approval of architecture baseline + decisions D20–D35 as applicable | Pending | Owner |
+| LR-F2 | Owner authorization to begin Sprint 7 (BUILD MODE) | Pending | Owner |
+| LR-F3 | Production launch authorization (Owner + Architect per AGENTS.md gate) written in DECISION_LOG | Pending | Owner + Architect |
+| LR-F4 | No unresolved scope conflicts with AD-1..AD-21 | Pending | Architect review |
 
----
+## 3. Go-Live Sequence (Sprint 18)
 
-## 3. Owner Decision Package
+1. Freeze code/content; final CI green; production-bound SEO audit green.
+2. Provision/verify production env vars & secrets; production Supabase migrations applied; backup confirmed.
+3. Deploy production build to Cloudflare Pages (merge approved changes to `main` — Owner authorization).
+4. Configure/verify custom domain, HTTPS/HSTS, WAF/Turnstile, headers/CSP.
+5. Publish approved catalog/content through the admin workflow (only verified + Owner-approved products).
+6. Run production smoke tests (below), including one real small-value payment + refund.
+7. Verify emails deliver (inbox not spam; SPF/DKIM/DMARC), voucher verifies/redeems.
+8. Verify Search Console/analytics/monitoring/alerts; confirm on-call/rollback owner.
+9. Record launch evidence and written Owner + Architect sign-off in `DECISION_LOG.md`.
+10. Announce launch; begin hypercare window (daily review for first 2 weeks).
 
-Format per decision: current state → why it matters → options (where a genuine choice exists) → recommendation + rationale → impact if deferred → blocks launch?
+## 4. Production Smoke Test Checklist (execute and record evidence)
 
-### A. Content & Business Facts (must not be fabricated — Owner-supplied)
+- [ ] `curl -sI https://baligo.tours/` → 200; CSP/security headers present (static AND SSR route)
+- [ ] Home, tours listing, one product, one category, contact, about render on mobile + desktop
+- [ ] Booking request submitted → reference returned → admin sees it in queue
+- [ ] Admin approves → guest receives payment email with correct amount/deadline/link
+- [ ] Live small-value payment via Midtrans succeeds → webhook verified → booking CONFIRMED
+- [ ] Confirmation + receipt + e-voucher email received; voucher verifies and redeems; second redeem rejected
+- [ ] Live refund processed and reconciled; booking REFUNDED; voucher cancelled; email received
+- [ ] Invalid webhook/replay rejected or no-op (test safely in staging; production log check)
+- [ ] Admin MFA login; role permission spot checks; audit log entries created
+- [ ] Unpublished/unknown product URL → 404/410; never indexed
+- [ ] `/sitemap-index.xml`, `/robots.txt`, GSC verification; noindex on private routes
+- [ ] Monitoring/alert test; backup/PITR active
+- [ ] Rollback procedure confirmed (Cloudflare deployment rollback + DB migration rollback plan)
 
-**LR-01 — Final tour catalogue content (M2)** — *BLOCKS LAUNCH (per recommendation)*
-- **State**: 3 sample tours (`src/content/tours/*.md`), each marked with a `PLACEHOLDER` comment: sample data for scaffolding; final copy, images, and operational details pending PO.
-- **Why**: The tour listing/detail pages are the product. Publishing invented tours, prices, or itineraries would be fabricating commercial claims (prohibited).
-- **Options**: (a) Owner supplies final catalogue before launch; (b) Owner explicitly approves publishing the sample catalogue as-is (each page already says "Pre-launch sample catalogue"); (c) reduce public exposure (see LR-14) until content lands.
-- **Recommendation**: (a) or (b) — but it must be an explicit Owner choice. The technical pipeline (content collection, slug validation, SEO metadata) is ready; adding a tour is: add a Markdown file, add its slug to `public/sw.js` precache, bump `CACHE_NAME` (all documented in-file).
-- **Deferred impact**: Site publishes sample products; brand risk if visitors mistake samples for bookable offers. Mitigated by explicit "Contact for pricing" + sample disclaimers.
-- **Blocks launch**: Yes (decision required; either outcome is shippable).
+## 5. Rollback & Incident Readiness
 
-**LR-02 — Contact channel (M3)** — *BLOCKS LAUNCH (per recommendation)*
-- **State**: `/contact/` has a **frontend-only demo form** (no message is sent — labeled "Demo: no backend submission"). No address, email, phone, or WhatsApp anywhere on the site.
-- **Why**: A public business site with no working contact channel cannot serve its purpose (lead capture is the site's stated role).
-- **Options**: (a) Owner supplies real contact details (email/WhatsApp/address) and we publish them alongside the form; (b) approve launching with the demo form + its honest labeling and no other channel; (c) wire a form endpoint — **new scope** (backend/service), requires a privacy policy (LR-05) first and explicit approval.
-- **Recommendation**: (a) — minimal, zero engineering, unblocks the site's core purpose. (c) is out of current MVP scope.
-- **Deferred impact**: Site is informational-only; leads are lost.
-- **Blocks launch**: Yes (decision required).
+- **Code rollback**: Cloudflare Pages deployment rollback to previous verified deployment; database migrations
+  are forward-compatible (expand/contract) so app rollback remains safe.
+- **Data recovery**: Supabase PITR/daily backup restore per RTO/RTO; restore drill evidence required pre-launch.
+- **Payment incident**: pause booking/payment via feature flag/setting if gateway compromised/failing; keep
+  existing confirmed bookings supported manually; communicate via email/WhatsApp; reconcile after recovery.
+- **Email incident**: outbox persists; admin can resend; use WhatsApp/phone fallback for urgent confirmed bookings.
+- **Security incident**: follow `THREAT_MODEL.md`/`SECURITY_STANDARDS.md` incident response; preserve logs;
+  Owner/legal notification obligations.
 
-**LR-03 — Homepage hero copy (M1)** — *Does not block*
-- **State**: Approved tagline AD-3 ("Discover Bali Beyond the Ordinary") + factual descriptor copy; the full hero headline/subheadline design copy is pending.
-- **Recommendation**: approve current factual copy or supply final copy (a content-only edit).
-- **Deferred impact**: Cosmetic; current copy is honest and on-brand.
+## 6. Post-Launch Hypercare (first 2 weeks)
 
-**LR-04 — FAQ content (M4)** — *Does not block (already noindexed)*
-- **State**: `/faq/` shell with a "content in preparation" note; `noindex` and excluded from the sitemap.
-- **Recommendation**: publish final Q&A (then remove `noindex` + the sitemap filter entry — a 2-line change, documented in `SEO_STANDARDS.md` §5), or leave the shell noindexed at launch.
-- **Deferred impact**: None while noindexed.
+- Daily review: new bookings/approvals SLA, payment exceptions, notification failures, refunds, uptime/errors.
+- Search Console coverage/errors; analytics sanity; Core Web Vitals field data accumulation.
+- Owner/content fixes through normal publish workflow; no direct production DB edits.
+- Weekly go/no-go review to exit hypercare; incident log reviewed; backlog prioritized.
 
-**LR-05 — Privacy Policy text (M5, legal review)** — *Owner/legal call*
-- **State**: `/privacy/` noindexed shell; the pre-launch site **collects no user data** (no backend, no analytics, no cookies, no tracking).
-- **Why**: If the site stays data-free, a privacy policy is a best practice rather than a legal necessity in most regimes — but only the Owner's legal counsel can confirm for the operating jurisdiction.
-- **Recommendation**: publish approved policy text before launch if any data capture (analytics, form endpoint, CRUX is passive) is ever planned; otherwise the noindexed shell is defensible short-term.
-- **Deferred impact**: Legal exposure risk assessment is outside engineering scope; flag for counsel.
-- **Blocks launch**: Owner/legal to determine.
+## 7. Decisions Requiring Confirmation
 
-**LR-06 — Terms of Service text (M6, legal review)** — same structure as LR-05 (noindexed shell; nothing is sold through the pre-launch site).
+All items in Section 2 pending; specifically launch-blocking Owner actions: LR-A1..A9, LR-B1..B5, LR-C1..C4/C7..C9,
+LR-E4/E5, LR-F1..F3. Owner decisions D20–D35 and missing info M5/M6/M13/M14/M19–M22/M24–M27/M31–M34.
 
-**LR-07 — Footer copyright line (M7)** — *Does not block*
-- **State**: "© BaliGO — Destination & Hospitality" (approved brand AD-1/AD-2 only; no year, no legal entity).
-- **Recommendation**: Owner confirms or supplies the final form (e.g., year + legal entity name from M13).
+## 8. Cross-References
 
-**LR-08 — Brand assets: logo, og:image, final favicon (M8)** — *Does not block (placeholders shipped, marked)*
-- **State**: Text wordmark in header (not an image asset); placeholder `public/favicon.svg` (pink rounded square + "B", explicitly marked "placeholder pending M8"); **no og:image** — social shares render without an image; hero/tour images are honest "coming soon" blocks.
-- **Recommendation**: supply final assets (logo SVG/PNG, 1200×630 og:image, favicon) before or shortly after launch. og:image is the highest-value missing asset for link sharing.
-- **Deferred impact**: Degraded social/link previews; favicon is functional but placeholder-branded.
-
-**LR-09 — Final color palette (M9)** — *Does not block; approval recommended*
-- **State**: Interactive small-text elements use `--color-brand-600` `#C8044C` (5.87:1, WCAG AA) since BGO-S5-PERF-04 because the primary `#FA055F` measures **3.99:1 on white** (fails the 4.5:1 AA text threshold — the old design-token claim of 4.5:1 was wrong and has been corrected in `DESIGN_TOKENS.md`). `#FA055F` is retained for large/bold text (logo, h1), decorative accents, and focus rings (passes the 3:1 large-text/UI rule). D16 (WCAG 2.2 AA) is the approved constraint that drove this.
-- **Options**: (a) approve the current split (pink for display, brand-600 for interactive); (b) choose a different AA-passing brand pink (needs a design pass + re-audit).
-- **Recommendation**: (a) — already implemented, audited (axe 0 violations), and derived from an existing approved token.
-- **Deferred impact**: None technically; M9 stays open until the Owner blesses the palette formally.
-
-**LR-10 — Social media handles (M11)** — *Does not block* — none on the site; supply handles to add to the footer, or publish without.
-
-**LR-11 — Legal/business identity on About (M13, M14)** — *Does not block (content is generic by design)*
-- **State**: `/about/` uses only approved facts (brand, descriptor, tagline, 8 categories, pre-launch status). No company registration, address, or trademark claims — correctly not fabricated.
-- **Recommendation**: Owner supplies verified identity text when ready; until then the page makes no business claims, which is safe.
-
-### B. PWA (AD-11 — approved requirement)
-
-**LR-12 — PWA icons + installability (M16)** — *Does not block launch; blocks PWA installability*
-- **State**: `manifest.json` references 8 PNG icons (`/icons/icon-*.png`) that **do not exist** (console 404 on load; PWA not installable). No icons have been invented (correct — brand assets).
-- **Recommendation**: Owner supplies icon PNGs (72–512, incl. 192 + 512 maskable) → drop into `public/icons/` → installability works with no code change. Alternatively, if icons will take time, remove the icon array temporarily — **Owner call, not recommended** (installability is an approved requirement AD-11).
-- **Deferred impact**: No install prompt anywhere (per Rule 13, never guaranteed on all browsers anyway); one console 404 per page load (documented in QA checklist).
-
-**LR-13 — Offline fallback content (M17)** — *Does not block*
-- **State**: Generic but functional offline page ("You are currently offline…"), precached and **browser-verified (7/7 offline tests)**: precached pages serve full content offline; uncached routes serve the fallback.
-- **Recommendation**: optional branding pass on the fallback copy; functionally complete.
-
-### C. Site & Strategy
-
-**LR-14 — Pre-launch indexing policy** — *BLOCKS LAUNCH (per recommendation)*
-- **State**: Site is fully crawlable (`Allow: /` + sitemap with all 10 indexable URLs) while content is sample/pending.
-- **Options**: (a) **Launch indexed as-is** — every page honestly labels sample content; fastest, matches "controlled launch of a pre-launch site"; (b) **Hold indexing** — add `noindex` for all pages (one `_headers` rule) until final content lands, then flip; sitemap can stay (harmless) or be deferred; (c) CF Pages "serve but discourage" via `X-Robots-Tag` header — same effect as (b), header-level.
-- **Recommendation**: (a) if the Owner approves LR-01(b) sample publishing and wants early SEO presence; (b) if launch is a technical milestone before content. Either is a 1-line change; must be an explicit Owner decision because it affects what Google indexes for the domain long-term.
-- **Deferred impact**: If no decision is made, the site launches crawlable by default — the de-facto current policy.
-
-**LR-15 — Category URL pattern `/categories/{slug}/`** — *Does not block; approval requested*
-- **State**: Implemented in BGO-S5-CONTENT-SEO-03 (data-driven, only for categories with ≥1 tour, fully linked, in sitemap). New URLs relative to the approved Sprint 1 sitemap inventory.
-- **Recommendation**: approve (or propose an alternative pattern — a rename is cheap now, expensive after indexing).
-
-**LR-16 — Contact form disposition** — *Blocks nothing by itself; pairs with LR-02*
-- **State**: Demo form, frontend-only, honest labeling. Options folded into LR-02.
-
-**LR-17 — Caching strategy for hashed assets** — *Does not block; recommended approval*
-- **State**: Governance keeps caching details explicitly pending. `/_astro/*` files are content-hashed but currently served with default (short-lived) caching → repeat visitors revalidate assets unnecessarily.
-- **Recommendation**: add one `_headers` rule: `/_astro/*  Cache-Control: public, max-age=31536000, immutable`. Safe (hash-named files change URLs when content changes). Requires Owner approval because caching strategy is a pending-decision area per governance.
-
-**LR-18 — HSTS subdomain readiness** — *Deployment-day checklist item (not a content decision)*
-- **State**: HSTS ships with `includeSubDomains` (1-year browser cache). `SECURITY_STANDARDS.md` §2 documents the prerequisites. Before flipping DNS/deploying: confirm every current and planned subdomain of `baligo.tours` serves valid HTTPS (including any `www`, staging, or preview subdomains). `preload` is deliberately not sent.
-
-**LR-19 — Domain, DNS, and Cloudflare Pages project (Owner dashboard actions)** — *BLOCKS LAUNCH (mechanically)*
-- **State**: Nothing deployed; no Pages project exists yet. Engineering cannot perform these (they are account actions).
-- **Owner steps (documented for the deployer)**: create Pages project from the GitHub repo (production branch `main` after merge), build command `npm run build`, build output `dist`, root `/`, Node version from `.nvmrc` (24; alternatively set `NODE_VERSION=24` env), add custom domain `baligo.tours` (+ `www` redirect decision), verify SSL/HTTPS, then run the production smoke test list in `QA_CHECKLIST.md` §Launch.
-
-**LR-20 — Toolchain vulnerability disposition (npm audit: 10 findings)** — *Does not block (build-time only); Owner acknowledgment requested*
-- **State**: All findings are in **build-time toolchain dependencies** (astro, esbuild, svgo, css-what, domutils, zod chains). **None ship to the browser** — the output is static HTML/CSS/JS. The advisories target Astro features this site does not use (server rendering, server islands, image endpoints, MDX, View Transitions). The automated fix (`astro@7`) is a **breaking major upgrade**.
-- **Recommendation**: acknowledge and ship; schedule a post-launch upgrade task (astro 5 → 7 migration with re-verification). Do **not** force-upgrade during launch prep.
-
-**LR-21 — Analytics & Google Search Console** — *Does not block; opt-in*
-- **State**: None implemented (correct default — the site collects nothing; adding analytics requires the privacy decision LR-05 first).
-- **Recommendation**: submit `sitemap-index.xml` in Search Console after launch (free, no user tracking). Analytics only if the Owner approves a tool + the privacy policy covers it.
-
-**LR-22 — Merge to `main` + branch protection** — *BLOCKS LAUNCH (mechanically)* — Owner action. Note: CI runs on push/PR to `main`, so the merge itself triggers the first full CI pass (npm ci, lint, tsc, build with both audit gates).
-
-**LR-23 — Deployment authorization** — *BLOCKS LAUNCH* — the final gate per AGENTS.md §5. Owner (or Owner + Architect per the gate table).
-
-**LR-24 — Launch minimum bar** — *Owner call that selects between the options above*: recommended minimum = LR-02 (real contact channel) + LR-01 decision (final catalogue or explicit sample approval) + LR-14 (indexing choice). All other items can launch as approved-placeholders or stay noindexed/deferred.
-
----
-
-## 4. Deployment Readiness Summary
-
-| Area | Status | Evidence |
-|---|---|---|
-| Build reproducibility | ✅ `npm ci` verified (Node 24, `.nvmrc`, CI aligned) | BGO-S6 run |
-| Build + SEO audit gate | ✅ 14 pages, 0 problems, 305 internal refs | `scripts/audit-seo.mjs` in every build |
-| CSP + security headers | ✅ Source/build/browser-verified; **production-unverified** | QA_CHECKLIST Sprint 5–6 |
-| Hydration, search, filters, forms | ✅ Browser-verified (25/25) | QA_CHECKLIST |
-| Offline / PWA core | ✅ Browser-verified (7/7 offline tests, SW cache-key fix) | BGO-S6 evidence |
-| Accessibility (automated) | ✅ axe 0/15 routes, Lighthouse 100 | BGO-S5-PERF-04 |
-| Accessibility (manual: screen reader, keyboard-only, devices) | ⚠️ NOT PERFORMED | Residual |
-| Performance | ✅ Lab: CLS 0, desktop 100, mobile 91–97; INP field data pending post-launch | QA_CHECKLIST |
-| Content (tours, contact, legal, brand) | ⛔ **OWNER-PENDING** | LR-01…LR-13 |
-| Cloudflare Pages project, DNS, HTTPS, HSTS | ⛔ **OWNER ACTION** | LR-18, LR-19 |
-| Merge + deploy authorization | ⛔ **OWNER ACTION** | LR-22, LR-23 |
-
-**Verdict**: technically ready; content-readiness is an Owner decision package, and the deployment mechanics (LR-19/22/23) are Owner dashboard/gate actions.
-
----
-
-## 5. Decisions Requiring Confirmation
-
-All LR-01…LR-24 items above. The task-mandated decisions that cannot be delegated or assumed: LR-01, LR-02, LR-14, LR-24 (content/contact/indexing/minimum-bar), plus the mechanical gates LR-19, LR-22, LR-23.
-
-**Document Status:** BGO-S6-LAUNCH-READINESS-01 — prepared for Owner review; no deployment, merge, or configuration change performed.
-**Dependencies:** MISSING_INFO_ASSUMPTIONS (M1–M18), DECISION_LOG (D16–D19), QA_CHECKLIST.md (launch checklist), SECURITY_STANDARDS.md §2 (HSTS), SEO_STANDARDS.md (indexing policy).
+- `docs/SPRINT_PLAN.md` (Sprints 17–18), `docs/ACCEPTANCE_CRITERIA.md`, `docs/QA_CHECKLIST.md`
+- `docs/SECURITY_STANDARDS.md`, `docs/THREAT_MODEL.md`
+- `docs/SEO_STANDARDS.md`, `docs/PRODUCT_DATA_MODEL.md`, `docs/BOOKING_STATE_MACHINE.md`
+- `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`, `docs/ADMIN_OPERATIONS_WORKFLOW.md`
+- `docs/DECISION_LOG.md`, `docs/MISSING_INFO_ASSUMPTIONS.md`

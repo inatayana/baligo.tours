@@ -1,99 +1,91 @@
-# BaliGO Digital Platform — Pre-Launch Website
+# BaliGO — Destination & Hospitality Platform
 
-> BaliGO — Destination & Hospitality. Pre-launch marketing website for Bali tours and experiences (`baligo.tours`).
-> **Current status: implementation complete through Sprint 5; launch readiness package pending Owner decisions** (see `docs/LAUNCH_READINESS.md`).
+> BaliGO (`baligo.tours`) is a Bali tourism DMC, travel agent, and experience marketplace/reseller.
+> Target platform: public product discovery (SEO-first), booking requests, admin verification, online payment,
+> customer notifications, and automatic e-vouchers — one end-to-end journey to production launch (AD-20).
+>
+> **Current status:** Architecture consolidation complete (`BGO-ARCH-01`, PLAN MODE — documentation only).
+> Implementation of the full platform roadmap has **not** started; Sprint 7 begins only after Owner approval of
+> the architecture baseline and Owner decisions (`docs/DECISION_LOG.md`). The existing Astro static site is the
+> UI/SEO foundation and is **not** a public pre-launch deployment.
 
-## Quick Start
+## Quick Start (existing frontend)
 
 | Command | What it does |
 |---|---|
-| `npm ci` | Install exact locked dependencies |
+| `npm ci` | Install exact locked dependencies (Node 24 via `.nvmrc`) |
 | `npm run dev` | Local dev server (Astro) |
-| `npm run build` | Production build → `astro build` → CSP hash injection (`scripts/update-csp-hashes.mjs`) → SEO audit gate (`scripts/audit-seo.mjs`); output in `dist/` |
-| `npm run clean` | Remove regenerable build artifacts only — `dist/`, `.astro/`, `node_modules/.vite` (Vite dep cache). Preserves all source/content/deps; use `-- --dry-run` to preview. Regenerate via `npm run build` / `astro sync`; safe to run anytime no dev server is running |
-| `npm run lint` | ESLint (CI step) |
+| `npm run build` | `astro build` → CSP hash injection → SEO audit gate; output in `dist/` |
+| `npm run clean` | Remove regenerable build artifacts only (`dist/`, `.astro/`, Vite dep cache) |
+| `npm run lint` | ESLint |
 | `npx tsc --noEmit` | TypeScript check |
 | `npx astro sync` | Regenerate Astro types |
 
-- **Runtime**: Node 24 (`.nvmrc`; same version used by CI and verified by all Sprint 4–5 build/browser QA evidence).
-- **Hosting target**: Cloudflare Pages — build command `npm run build`, output directory `dist`, root `/` (dashboard configuration is an Owner action; see `docs/QA_CHECKLIST.md` production launch checklist).
-- **Approved scope** (AD-1..AD-12): static-first Astro + React islands, Tailwind, PWA, English-first, 8-category taxonomy. No backend, auth, payments, or booking engine.
+- **Frontend stack**: Astro + React + TypeScript + Tailwind CSS (AD-6), Raspberry Red visual identity, Sora
+  headings + Plus Jakarta Sans body, WCAG 2.2 AA target (D16), PWA (AD-11), mobile-first navigation with Global
+  Search Pill and bottom nav (AD-12).
+- **Target platform architecture**: Cloudflare Pages (static + SSR/Pages Functions) + Supabase PostgreSQL/Auth/
+  Storage + Midtrans Snap + Resend transactional email + e-vouchers. See `docs/BOOKING_COMMERCE_ARCHITECTURE.md`
+  and `docs/TECHNICAL_ARCHITECTURE.md`.
+- **No interim preview website or placeholder commercial products** — staging is internal/protected; production
+  launch is a single gated event.
 
-The sections below are the original Sprint 0 planning documentation, kept for history.
+## Platform Scope (AD-13..AD-21)
 
-## 1. Project Overview
+- **Commercial model**: BaliGO + verified suppliers/operators; only real products with verified operational
+  information; final catalog/commercial content requires Owner approval.
+- **Booking**: guest submits request → admin verifies availability/feasibility → approve/reject → approved booking
+  proceeds to payment per policy; admin-managed availability (no real-time supplier API initially).
+- **Payment**: online gateway (Midtrans recommended); booking status synchronized with verified payment status via
+  authenticated webhook/server verification; never trust client success; reconciliation, expiry, cancellation,
+  refund, failure, duplicate prevention.
+- **Confirmation & e-voucher**: automatic voucher only after confirmation conditions; tracked delivery; resend,
+  cancellation, reissue, redemption and fraud-prevention rules.
+- **Communication**: WhatsApp Business primary inquiry channel (click-to-chat), business email alternative,
+  working inquiry CTAs; email dependable transactional channel; WhatsApp Business API automation deferred pending
+  cost/benefit.
+- **SEO**: built-in from the start; index only approved/valid content; noindex (not robots disallow) for
+  incomplete pages that must be crawlable; dynamic sitemap/metadata/structured data tied to product lifecycle.
+- **Governance**: AD-9 (old MVP exclusions) is superseded by AD-20 — backend, database, admin auth/RBAC, booking,
+  payment, notifications, and e-voucher are in scope for production launch.
 
-## 1. Project Overview
+## Documentation Map
 
-BaliGO is a digital platform for booking tours in Bali, Indonesia. This Sprint 0 deliverable covers the **pre-launch marketing website**: a static-first, public-facing site that introduces the brand, showcases tour destinations, captures leads, and prepares the foundation for the future booking engine.
+### Core Architecture & Platform (BGO-ARCH-01)
+| Document | Purpose |
+|---|---|
+| `docs/TECHNICAL_ARCHITECTURE.md` | Consolidated technical architecture, rendering/routing, stack decisions |
+| `docs/BOOKING_COMMERCE_ARCHITECTURE.md` | Platform components, backend/payment options comparison, recommendation |
+| `docs/PRODUCT_DATA_MODEL.md` | Product fields, lifecycle (draft→verified→approved→published), pricing/media/SEO |
+| `docs/DATABASE_SCHEMA.md` | PostgreSQL tables, enums, RPCs, RLS, retention/backups |
+| `docs/BOOKING_STATE_MACHINE.md` | Booking states, transitions T1–T24, permissions, holds, deadlines, idempotency |
+| `docs/PAYMENT_AND_REFUND_FLOW.md` | Gateway integration, webhook verification, reconciliation, refunds |
+| `docs/NOTIFICATION_AND_E_VOUCHER.md` | Outbox/email architecture, WhatsApp policy, voucher spec/redemption |
+| `docs/ADMIN_OPERATIONS_WORKFLOW.md` | Roles/RBAC and daily operational runbooks |
+| `docs/THREAT_MODEL.md` | Threats, trust boundaries, mitigations, verification |
+| `docs/SECURITY_STANDARDS.md` | Platform security, privacy, CSP, backups, audit standards |
+| `docs/SEO_STANDARDS.md` | Lifecycle-aware SEO, URL/canonical/structured-data/sitemap/indexing rules |
+| `docs/SPRINT_PLAN.md` | Full platform roadmap Sprints 7–18 with governance per sprint |
+| `docs/ACCEPTANCE_CRITERIA.md` | Acceptance criteria for Sprints 7–18 |
+| `docs/QA_CHECKLIST.md` | Historical static QA + full platform QA checklist (Part 2) |
+| `docs/LAUNCH_READINESS.md` | Full platform launch gate, prerequisites, go-live/smoke/rollback |
+| `docs/MISSING_INFO_ASSUMPTIONS.md` | Missing info M1–M35, assumptions, pending decisions |
+| `docs/DECISION_LOG.md` | AD-1..AD-21, D16–D35, supersessions, sign-off register |
 
-This is **not** the booking platform. Booking, payments, user accounts, and admin dashboards are future scope and are explicitly excluded from this sprint.
+### Historical Sprint 0–5 Baseline (retained)
+Brand/design/product specs: `BRAND_BUSINESS_ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `DESIGN_TOKENS.md`,
+`DESIGN_HANDOFF_PACKAGE.md`, `WIREFRAMES.md`, `COMPONENT_SPECS.md`, `PAGE_SPECS_*.md`, `RESPONSIVE_BEHAVIOR.md`,
+`ACCESSIBILITY_ANNOTATIONS.md`, `CONTENT_MATRIX.md`, `SITEMAP.md`, `USER_JOURNEYS.md`, `VISUAL_*.md`,
+`BASELINE_LOCK_AND_SPRINT_2_OWNER_APPROVAL_PACKAGE.md`, `REPO_STRUCTURE.md`, `DEVELOPMENT_STANDARDS.md`,
+`TITLE_ENGINEERING_STANDARD.md`, `HERO_COPY_PROPOSALS.md`, `PRD.md`, `PPS.md`. Older documents describe the
+pre-platform MVP and are superseded where they conflict with AD-13..AD-21 / the consolidated documents above.
 
-## 2. Approved Technology Stack
+## Approval & Next Step
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| Framework | **Astro** (static site generator) | Static-first page generation, island architecture |
-| UI components | **React** + TypeScript | Interactive islands (forms, menus, toggles) |
-| Styling | **Tailwind CSS** + CSS Variables | Utility-first styling with design tokens |
-| Hosting | **Cloudflare Pages** | Static hosting, edge delivery |
-| Version control | **GitHub** | Source control, CI/CD |
-| Language | **TypeScript** | Type safety across Astro + React |
+1. Owner reviews BGO-ARCH-01 documentation and approves architecture defaults D20–D35 (or specifies alternatives)
+   and records consequential decisions in `docs/DECISION_LOG.md`.
+2. Owner resolves/schedules missing information (content, legal, gateway merchant account, contacts, admin users).
+3. Owner authorizes Sprint 7 (Platform Foundation) in BUILD MODE.
 
-### Explicitly excluded (future scope, not implemented now)
-
-- Supabase (PostgreSQL, Auth, RLS, Edge Functions)
-- Midtrans Snap / any payment processing
-- User authentication / accounts
-- Booking engine / reservation system
-
-**PWA** is an approved product requirement (AD-11). Implementation details (service worker, offline, CSP, caching) remain pending.
-
-## 3. Goals (Sprint 0)
-
-- Define and approve the complete technical and product specification
-- Establish repository structure, branching, and development standards
-- Produce sitemap, wireframes, design system, and content matrix
-- Define sprint breakdown, dependencies, and acceptance criteria
-- Identify all missing information and assumptions for Product Owner sign-off
-
-## 4. Non-Goals (Explicitly Out of Scope)
-
-- No code implementation
-- No dependency installation
-- No database creation
-- No booking or payment implementation
-- No deployment
-- No invention of business, legal, or pricing information
-
-## 5. Deliverables
-
-```
-docs/
-  ACCEPTANCE_CRITERIA.md
-  BRAND_BUSINESS_ARCHITECTURE.md
-  CONTENT_MATRIX.md
-  DECISION_LOG.md
-  DESIGN_SYSTEM.md
-  DEVELOPMENT_STANDARDS.md
-  MISSING_INFO_ASSUMPTIONS.md
-  PPS.md
-  PRD.md
-  QA_CHECKLIST.md
-  REPO_STRUCTURE.md
-  SECURITY_STANDARDS.md
-  SEO_STANDARDS.md
-  SITEMAP.md
-  SPRINT_PLAN.md
-  TECHNICAL_ARCHITECTURE.md
-  WIREFRAMES.md
-README.md
-AGENTS.md
-```
-
-## 6. Approval Workflow
-
-1. Product Owner reviews this Sprint 0 documentation package
-2. Product Owner approves or requests changes to unresolved decisions (see `docs/MISSING_INFO_ASSUMPTIONS.md`)
-3. Upon explicit approval, Sprint 1 (Product & Design Readiness) may begin
-4. **No approval, no coding.**
+**No deployment, merge, dependency installation, or application code change is authorized by this documentation
+baseline.**

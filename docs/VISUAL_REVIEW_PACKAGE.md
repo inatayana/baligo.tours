@@ -1,5 +1,9 @@
 # Visual Review Package — BaliGO.tours
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** References to AD-9 disabled booking CTAs are historical and
+> **superseded by AD-13..AD-21** (AD-20). Visual direction and brand tokens remain valid; active booking/payment/
+> admin/e-voucher flows are specified in the consolidated platform documents.
+
 > **Owner Review Required Before Coding Begins**
 > Concrete visual references and rendered mockups for Owner approval.
 > 

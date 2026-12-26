@@ -1,147 +1,184 @@
-# Technical Architecture — BaliGO Pre-Launch Website
+# Technical Architecture — BaliGO Full Platform
 
-> Sprint 0 planning document. Describes the target architecture without implementing it.
+> BGO-ARCH-01 consolidated document. Supersedes the Sprint 0 "Pre-Launch Website" architecture while preserving
+> approved decisions that remain applicable (AD-1..AD-8, AD-10..AD-12, D16–D19).
+> **Status**: RECOMMENDED PRODUCTION ARCHITECTURE — planning only, pending Owner approval of D20–D34
+> (`docs/DECISION_LOG.md`). No application code or infrastructure changed by BGO-ARCH-01.
+> Detailed booking/commerce design: `docs/BOOKING_COMMERCE_ARCHITECTURE.md` (single source of truth).
 
-## 1. Architecture Principles
+## 1. Scope & Supersession
 
-- **Static-first**: All pages pre-rendered at build time; deployed as static assets to Cloudflare Pages.
-- **Islands architecture**: Astro for HTML/Content, React islands only where interactivity is required (nav toggle, contact form, FAQ accordion).
-- **Progressive enhancement**: Core content and navigation work without JavaScript.
-- **Future-expansion ready**: Architecture separates presentation from data layer so Supabase/Auth/booking can be added later without rewriting the frontend.
+| Previous baseline | Consolidated position |
+|-------------------|-----------------------|
+| Sprint 0 pre-launch static marketing website | **Superseded**: single end-to-end journey to a production booking/payment/admin/e-voucher platform (AD-20) |
+| AD-9 "No Supabase/Auth, no Midtrans, no booking engine, no user auth in MVP" | **Superseded by AD-20**; backend, DB, admin auth/RBAC, booking, payment gateway, notifications, e-voucher are in scope for the production launch |
+| AD-8 "Static-first, islands architecture" | **Retained for public content/rendering**: static-first public pages + islands; transactional features are server-side (DB + server routes), never static-only |
+| AD-7 Cloudflare Pages | **Retained** as edge/hosting layer (Cloudflare Pages with SSR/Pages Functions; D19 resolved to Cloudflare) |
+| "Future expansion path (Supabase/Midtrans)" | **Promoted to recommended production architecture** (Supabase PostgreSQL/Auth/Storage + Midtrans + Resend) |
+| Sprint 6 pre-launch deployment package (`LAUNCH_READINESS.md`) | **No public pre-launch / preview site launch**; staging internal only; production launch gate applies to the full platform |
 
-## 2. High-Level Architecture
+Approved brand, stack, PWA, accessibility, navigation, and category taxonomy decisions are unchanged:
+AD-1 BaliGO · AD-2 Destination & Hospitality · AD-3 Discover Bali Beyond the Ordinary · AD-4 baligo.tours ·
+AD-5 English · AD-6 Astro + React + TypeScript + Tailwind CSS · AD-10 eight categories (Nature = discovery theme) ·
+AD-11 PWA · AD-12 mobile-first UX/navigation (Search Pill WHERE/WHEN/WHAT/WHO, bottom nav Discover/Explore/
+Saved/Trips/Profile, desktop top nav, safe areas, 44px touch targets) · D16 WCAG 2.2 AA · D17 Curated Standard ·
+D18 one-week sprints.
+
+## 2. Architecture Principles
+
+1. **Static-first public content, transactional server layer.** Home/about/legal/FAQ are prerendered; catalog and
+   transactional pages are SSR from the system of record.
+2. **PostgreSQL is the single source of truth** for products, availability, bookings, payments, vouchers, customers.
+3. **Server-authoritative money & capacity** — pricing, holds, deadlines, state transitions enforced in DB transactions.
+4. **Never trust the browser** for payment success, price, availability, or role.
+5. **No payment without verified availability** (AD-15; see `docs/BOOKING_STATE_MACHINE.md` §1).
+6. **Idempotency everywhere** — booking submit, payment attempts, webhooks, voucher issuance, notifications, refunds.
+7. **Security by default** — RLS, least privilege, MFA admin, secrets server-only, audit logs, CSP.
+8. **SEO from day one built into lifecycle** — only approved, verified published products are indexable (AD-19).
+9. **One journey to production launch** — no interim public preview or temporary commercial site (AD-20).
+10. **Operable by a small team** — managed services, documented runbooks, admin UI for all operations.
+
+## 3. High-Level Architecture
 
 ```
-Client (Browser)
-    │
-    ▼
-Cloudflare Pages (CDN / Edge)
-    │  serves static HTML/CSS/JS
-    ▼
-Build: astro build  →  dist/
-    │
-    ▼
-Source: Astro (.astro) + React (.tsx) + Tailwind + TS
+Guest / Admin ──▶ Cloudflare DNS · WAF · TLS · CDN · Turnstile
+                        │
+                        ▼
+      Cloudflare Pages — Astro 5 hybrid app (AD-6/AD-7)
+      ├─ Static prerender: /, /about/, /faq/, /legal, /404, /offline/
+      ├─ SSR (Pages Functions): /tours, /tours/[slug], /categories/[slug],
+      │   /contact, /booking/*, /voucher/*, /trips/*, /admin/*
+      ├─ Server routes: /api/* (booking, payment webhook, voucher, inquiry,
+      │   admin actions, health), /sitemap-index.xml (dynamic)
+      ├─ Middleware: session auth, role checks, security headers, nonce CSP
+      └─ Existing PWA: caches public assets/pages only (never admin/API/booking)
+                        │ server-only keys over HTTPS
+                        ▼
+      Supabase (Singapore ap-southeast-1) — D20
+      ├─ PostgreSQL: system of record, RLS, RPC functions, triggers, pg_cron
+      ├─ Auth: admin email+password + TOTP MFA, sessions (cookie via @supabase/ssr)
+      ├─ Storage: product-media (public published), vouchers (private)
+      └─ Edge Functions (or Cloudflare Cron): expiry sweeps, outbox worker, reconciliation
+                        │                       │
+             ┌──────────▼─────────┐   ┌─────────▼──────────────┐
+             │ Midtrans Snap (D22)│   │ Resend email (D23)     │
+             │ Snap, webhook API  │   │ delivery webhooks      │
+             └────────────────────┘   └────────────────────────┘
+                        │
+      Cloudflare Web Analytics · Google Search Console · Sentry (optional)
 ```
 
-### Data Flow (Sprint 0 — Static Only)
+Full component responsibilities, options comparison, and rationale: `docs/BOOKING_COMMERCE_ARCHITECTURE.md`.
 
-- All content is authored in Markdown/MDX or hardcoded in Astro frontmatter.
-- No external API calls at build or runtime.
-- Form submissions (contact/lead capture) are handled by a serverless function endpoint **deferred to a future sprint** — in Sprint 0 the form is a static UI with a "coming soon" state.
+## 4. Technology Decisions Summary
 
-### Future Expansion Path (Not Implemented Now)
+| Layer | Choice | Status / Decision |
+|-------|--------|-------------------|
+| Frontend | Astro 5 + React 19 + TypeScript + Tailwind, existing dependencies | Retained (AD-6) |
+| Rendering | Hybrid: prerender public evergreen + SSR catalog/transactional/admin via `@astrojs/cloudflare` | Recommended D21 (extends AD-8) |
+| Hosting/edge | Cloudflare Pages + Pages Functions, WAF, Turnstile, DNS/TLS | AD-7 retained; D19 resolved to Cloudflare |
+| Database/Auth/Storage | Supabase Pro (PostgreSQL + Auth + Storage, Singapore region) | Recommended D20 (Owner approval: cost/vendor) |
+| Payment gateway | Midtrans Snap primary, `PaymentProvider` abstraction; Xendit alternative | Recommended D22 (Owner merchant account) |
+| Transactional email | Resend primary (`EmailProvider` abstraction), Postmark alternative | Recommended D23 |
+| WhatsApp | Click-to-chat inquiry CTA now; automated WhatsApp Business API deferred | Recommended D24 |
+| Admin auth | Supabase Auth + mandatory TOTP MFA + RBAC table + RLS | Recommended D25 |
+| Customer accounts | Guest booking + reference/email access at launch; optional accounts post-launch | D26 (Owner decision) |
+| Background jobs | Supabase pg_cron + Edge Function (or Cloudflare Cron Trigger) | Recommended D30 |
+| Media | Supabase Storage with server validation + responsive variants | Recommended D34 |
+| Analytics/SEO | Cloudflare Web Analytics (cookieless) + Google Search Console; Sentry optional | Recommended D31 |
 
-| Future Feature | Integration Point | Sprint 0 Placeholder |
-|---------------|-------------------|----------------------|
-| Supabase Auth / DB | Edge functions or client SDK | Static auth links, no backend |
-| Booking engine | Midtrans Snap + Supabase RLS | "Book Now" CTAs link to external/placeholder |
-| Payments | Midtrans Snap | Payment button disabled / coming soon |
-| Analytics | Sentry / Plausible | No analytics script injected |
-| **PWA** | **Approved product requirement (AD-11)** | **Service worker / offline implementation details pending** |
+## 5. Rendering & Routing Map
 
-## 3. Tech Stack Detail
+| Route | Rendering | Indexability | Notes |
+|-------|-----------|--------------|-------|
+| `/`, `/about/`, `/faq/`, `/privacy/`, `/terms/`, `/404` | Static prerender (existing) | Only when content approved; FAQ/legal currently noindex until approved | Existing structure retained |
+| `/tours/` | SSR from published products + CDN cache; purge on publish | Indexable | Search/filter server-backed or hybrid |
+| `/tours/[slug]/` | SSR; 404/410 for non-published; 301 from redirects table | Indexable only `PUBLISHED` | Versioned product data |
+| `/categories/[slug]/` | SSR only for categories with ≥1 published product | Indexable when generated | URL pattern `/categories/{slug}/` (LR-15 recommend approve) |
+| `/contact/` | Static shell + working `POST /api/inquiries` | Indexable | Real delivery via DB + outbox; WhatsApp/email CTAs |
+| `/booking/*`, `/trips/*`, `/voucher/*` | SSR, per-session token/reference | `noindex`, not cached, not in sitemap, robots disallow | PII-minimized |
+| `/admin/*` | SSR authenticated | `noindex` + robots disallow + WAF/Access | Never cached by SW/CDN |
+| `/api/*` | Server routes | `noindex`, robots disallow | Webhooks, booking ops, admin APIs, health |
+| `/sitemap-index.xml`, `/robots.txt` | Dynamic sitemap (published products/categories/pages) + static robots | — | Build/route audit in CI |
+| `/sw.js`, `/manifest.json` | Static | — | No-cache headers retained |
 
-### Astro
-- Version: **pinned during Sprint 2; do not assume "latest stable (Astro 4.x)" without verification**
-- Output: `static` adapter (`adapter-static`)
-- Markdown/MDX support for tour pages and blog content
-- Image optimization via Astro Assets (`<Image />`)
-- Content collections: review current conventions before implementation (Sprint 2)
-
-### React
-- Used only for interactive islands: `client:load`, `client:visible`, `client:idle` hydration directives
-- TypeScript for all `.tsx` component files
-- No global React router; Astro handles routing via file-based pages
-
-### Tailwind CSS + CSS Variables
-- **Tailwind v4 CSS-first configuration and official integration options to be reviewed in Sprint 2; do not blindly retain legacy Tailwind v3 configuration assumptions**
-- Design tokens exposed as CSS variables (`--color-primary`, `--spacing-4`, etc.)
-- Tailwind config extends theme with BaliGO design tokens
-- Arbitrary values avoided where a design token exists
-
-### TypeScript
-- `astro.config.mjs` with TypeScript
-- All React components typed
-- `strict: true` in `tsconfig.json`
-
-## 4. Directory-Level Architecture (Source)
+## 6. Repository Structure (Evolved)
 
 ```
 src/
-  pages/          # Astro pages (file-based routing)
-  components/     # Astro + React components
-  layouts/        # Shared page layouts
-  content/        # Markdown/MDX collections (tours, blog)
-  assets/         # Images, fonts, icons
-  styles/         # Global CSS + CSS variables
-  scripts/        # Build-time utility scripts
+  pages/                  # Astro pages incl. admin/, booking/, trips/, voucher/, api/
+  pages/api/              # Server endpoints (webhooks, inquiries, booking, admin)
+  components/             # Astro + React components (public + admin)
+  layouts/                # BaseLayout, DefaultLayout, AdminLayout
+  content/                # Existing static content (taxonomy, static pages)
+  lib/
+    server/               # db clients, auth/session, rbac, payments, email, voucher, seo
+    shared/               # validation schemas (zod), money, time, constants
+  middleware.ts           # Auth/session, security headers, CSP nonce, noindex for private routes
+supabase/
+  migrations/             # Versioned SQL schema + RPC + RLS + seed categories
+  functions/              # Edge Functions (outbox worker, expiry, reconciliation)
+scripts/                  # existing build/CSP/SEO audit scripts (extended for platform)
+public/                   # _headers, robots.txt, sw.js, manifest.json, static assets
 ```
 
-## 5. Build & Deploy Pipeline (Planned)
+Existing Sprint 2–5 source remains the UI foundation; no secondary preview application is created.
 
-1. `git push` to GitHub `main` branch
-2. Cloudflare Pages detects push, runs `npm run build` (`astro build`)
-3. Static output deployed to edge network
-4. Preview deployments for pull requests
+## 7. Security & Compliance Architecture (summary)
 
-CI/CD configuration is defined in Sprint 0 but implemented in Sprint 2.
+Full standards: `docs/SECURITY_STANDARDS.md`; threats: `docs/THREAT_MODEL.md`.
 
-## 6. Performance Targets
+- **Admin auth**: Supabase Auth, mandatory TOTP MFA, no self-signup, server-side session cookies, role checks on
+  every request/RPC, RLS second layer, `is_active` enforcement, audit logs.
+- **Secrets**: Cloudflare encrypted env vars (production/preview separate), Supabase service role only server-side,
+  gateway/email keys never in browser bundles.
+- **Transport/headers**: HTTPS + HSTS retained; CSP updated for SSR (nonce) and static (build hashes); security
+  headers emitted by Astro middleware for SSR responses (Cloudflare `_headers` only applies to static assets).
+  Minimal allowlist for Midtrans Snap/Supabase; no `unsafe-inline`.
+- **Data protection**: RLS default-deny, PII minimization, masked support views, private voucher bucket, redacted
+  logs, retention policy, privacy policy required before collecting data.
+- **Payments**: signature-verified webhooks only, server-side amount validation, idempotency, reconciliation jobs,
+  audited refunds.
+- **Backups/DR**: Supabase Pro daily backup + PITR; weekly encrypted logical export; quarterly restore drill.
 
-| Metric | Target |
-|--------|--------|
-| LCP | ≤ 2.5s |
-| CLS | ≤ 0.1 |
-| **INP** | **≤ 200ms** |
-| Build time | < 2 minutes |
-| Page weight (initial) | < 500KB gzipped |
+## 8. Performance, Accessibility & Quality Targets
 
-> **Documentation Debt**: Previous versions of this document and `DEVELOPMENT_STANDARDS.md` referenced FID < 100ms as a Core Web Vitals target. Per Rule 13 (Technical Corrections), the approved target is **INP ≤ 200ms**. FID references in `DEVELOPMENT_STANDARDS.md` §6 are preserved as documentation debt for a future approved update.
+| Area | Target |
+|------|--------|
+| Core Web Vitals | LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms (Rule 13) |
+| Accessibility | WCAG 2.2 AA (D16): keyboard, screen reader, focus, contrast, 200% zoom, reduced motion |
+| Mobile | 44px touch targets (AD-12), safe areas, no horizontal scroll; booking flow unobstructed |
+| PWA | AD-11 retained; public content offline; never caches private/transactional routes; install prompt not guaranteed on all devices |
+| SEO | All indexable public pages pass metadata/canonical/structured-data/sitemap audit in CI (AD-19) |
+| Reliability | Payment webhook idempotency, outbox delivery, expiry/reconciliation jobs, backup restore tested |
 
-### LCP Asset Prioritization
-- Do not blindly lazy-load the hero/LCP image. Prioritize the LCP asset appropriately (e.g., `fetchpriority="high"`, preload).
-- Lazy-load non-critical below-the-fold images (`loading="lazy"`).
+## 9. Hosting Decision D19 — Resolved Recommendation
 
-## 7. Security Considerations (Sprint 0)
+Cloudflare remains the hosting/edge platform (AD-7). For hybrid SSR + static, the recommended deployment is
+Cloudflare with Astro's Cloudflare adapter (`@astrojs/cloudflare`) using Pages Functions (or Workers Static Assets
+if adapter version requires — still Cloudflare). Static assets and prerendered pages stay on Cloudflare CDN;
+server routes execute at edge close to Supabase Singapore region. No migration away from Cloudflare is proposed.
+Final adapter/deployment detail verified in Sprint 7 technical spike (risk tracked in `docs/SPRINT_PLAN.md`).
 
-- No secrets stored in frontend code
-- No API keys committed to repository
-- No user data collected or stored (static only)
-- CSP headers configured via Cloudflare Pages `_headers`
+## 10. Existing Work Retained
 
-## 8. Accessibility Targets
+- Existing Astro/React/Tailwind scaffold, design tokens (Raspberry Red, Sora + Plus Jakarta Sans), components,
+  Search Pill, bottom nav, PWA service worker/manifest structure, design system.
+- Existing CSP hash-injection build step and `scripts/audit-seo.mjs` (extended for dynamic routes/lifecycle rules).
+- Existing SEO foundation (canonicals, sitemaps, noindex rules, JSON-LD) extended to platform routes.
+- Existing tests/QA evidence retained as historical baseline; full-platform QA supersedes launch readiness.
 
-- **Approved target: WCAG 2.2 AA conformance (D16)**
-- Semantic HTML (`<header>`, `<nav>`, `<main>`, `<footer>`, `<section>`)
-- Keyboard-navigable menus and forms
-- Sufficient color contrast (4.5:1 minimum)
-- Focus-visible styles on all interactive elements
-- Keyboard operation, focus visibility, contrast, labels, error identification, semantic structure per WCAG 2.2 requirements
+## 11. Decisions Requiring Confirmation
 
-## 9. Hosting Architecture Comparison (D19 — Pending Review)
+See `docs/DECISION_LOG.md`: D20 (Supabase), D21 (hybrid rendering), D22 (Midtrans), D23 (Resend), D24 (WhatsApp),
+D25 (admin auth model), D26 (customer accounts), D27 (payment policy), D28 (refund/cancellation policy),
+D30 (jobs/backups), D31 (analytics), D33 (retention), D34 (storage), D35 (tax).
 
-**Baseline**: Cloudflare Pages (AD-7 approved)
+## 12. Cross-References
 
-**Comparison to document in Sprint 2**:
-
-| Aspect | Cloudflare Pages | Cloudflare Workers |
-|--------|------------------|-------------------|
-| Static deployment model | Native static hosting | Requires Workers KV/R2 for assets |
-| Routing & server-side capabilities | Limited (functions) | Full edge compute |
-| Headers & CSP | Via `_headers` file | Programmatic via Workers |
-| PWA compatibility | Service worker via static files | Full control via Workers |
-| Preview deployments | Native Git integration | Manual or CI/CD |
-| Operational complexity | Low | Medium-High |
-| Cost | Free tier generous | Pay-per-request |
-
-**Decision**: Not made on behalf of Product Owner. Documented for Sprint 2 review.
-
-## 10. Decisions Requiring Confirmation
-
-- [ ] Exact Astro version pinning (Sprint 2)
-- [ ] React hydration strategy per island (`client:load` vs `client:visible`)
-- [ ] Image optimization strategy (Astro Assets vs manual optimization)
-- [ ] Whether to use MDX for tour content or plain Markdown + frontmatter
-- [ ] Tailwind v4 vs v3 configuration approach (Sprint 2 review)
-- [ ] Hosting architecture: Cloudflare Pages vs Workers (D19, Sprint 2)
+- `docs/BOOKING_COMMERCE_ARCHITECTURE.md` — full architecture & option comparison (source of truth)
+- `docs/PRODUCT_DATA_MODEL.md`, `docs/DATABASE_SCHEMA.md` — data
+- `docs/BOOKING_STATE_MACHINE.md`, `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md` — workflows
+- `docs/ADMIN_OPERATIONS_WORKFLOW.md`, `docs/THREAT_MODEL.md`, `docs/SECURITY_STANDARDS.md`
+- `docs/SEO_STANDARDS.md`, `docs/SPRINT_PLAN.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/QA_CHECKLIST.md`
+- `docs/LAUNCH_READINESS.md`, `docs/DECISION_LOG.md`, `docs/MISSING_INFO_ASSUMPTIONS.md`

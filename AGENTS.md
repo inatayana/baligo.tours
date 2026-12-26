@@ -9,11 +9,12 @@
 - **Descriptor**: Destination & Hospitality
 - **Tagline**: Discover Bali Beyond the Ordinary
 - **Master Brand**: BaliGO (no MADE brand)
-- **Approved Architecture**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS)
+- **Approved Architecture**: Static-first public content + hybrid SSR transactional layer (Astro + React + TypeScript + Tailwind CSS); full platform architecture consolidated in `docs/TECHNICAL_ARCHITECTURE.md` / `docs/BOOKING_COMMERCE_ARCHITECTURE.md`
 - **Hosting Baseline**: Cloudflare Pages (AD-7)
 - **Primary Language**: English (AD-5)
+- **Platform Status**: Full tourism booking/payment/admin/e-voucher platform (AD-13..AD-21); old AD-9 MVP exclusions superseded by AD-20
 
-## 2. Approved Product Owner Decisions (AD-1 through AD-12)
+## 2. Approved Product Owner Decisions (AD-1 through AD-21)
 
 | ID | Decision | Approved Value |
 |----|----------|----------------|
@@ -24,11 +25,20 @@
 | AD-5 | Primary Language | English |
 | AD-6 | Technology Stack | Astro + React + TypeScript + Tailwind CSS |
 | AD-7 | Hosting | Cloudflare Pages |
-| AD-8 | Architecture | Static-first, islands architecture |
-| AD-9 | MVP Exclusions | No Supabase/Auth, no Midtrans, no booking engine, no user authentication |
+| AD-8 | Architecture | Static-first, islands architecture (public content/rendering; transactional features server-side per AD-20) |
+| AD-9 | MVP Exclusions | **SUPERSEDED by AD-20** (historical: no Supabase/Auth, no Midtrans, no booking engine, no user authentication) |
 | AD-10 | Strategic Business Categories | Eight BaliGO-prefixed customer-facing categories: BaliGO Tours, BaliGO Experiences, BaliGO Activities, BaliGO Culinary, BaliGO Workshops & Classes, BaliGO Retreats, BaliGO Mobility, BaliGO Hospitality (Nature is a secondary discovery attribute, not a customer-facing primary category) |
-| AD-11 | PWA | Approved product requirement |
+| AD-11 | PWA | Approved product requirement (public content only; never cache private/transactional routes) |
 | AD-12 | Mobile-first UX/Navigation | Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets |
+| AD-13 | Commercial Model | Tourism DMC, travel agent, experience marketplace/reseller; BaliGO and/or verified suppliers/operators |
+| AD-14 | Listing Integrity | Real products with verified operational info only; never fabricate product/supplier/operational info; Owner approves final catalog/commercial content |
+| AD-15 | Booking & Inventory | Admin-managed availability/confirmation; guest request → admin verify → approve/reject → payment; no real-time supplier inventory initially |
+| AD-16 | Payment & Commerce | Online payment gateway; verified server-side/webhook status; no client-trusted payment; duplicate prevention; reconciliation/cancel/expiry/refund/failure design |
+| AD-17 | Confirmation & E-Voucher | Confirmation only after conditions; automatic tracked e-voucher with required content; resend/cancel/reissue/fraud rules |
+| AD-18 | Customer Communication | WhatsApp Business primary inquiry; business email alternative; working inquiry CTAs; no deceptive frontend-only form; reliable notifications; investigate WhatsApp API before automation; email dependable transactional |
+| AD-19 | SEO & Discovery | SEO from beginning; real catalog; taxonomy/canonical/metadata/structured data/internal linking/sitemap/indexability/content quality; index only approved content; noindex not robots substitute |
+| AD-20 | Platform Scope & Single Launch | Full discovery/booking/payment/admin/e-voucher platform; single end-to-end journey; no interim preview, placeholder commercial products, or soft-launch rebuild; backend/DB/auth/booking/payments/notifications in scope (supersedes AD-9) |
+| AD-21 | Documentation Consolidation | BGO-ARCH-01 PLAN MODE consolidation; no code/deps/infra/deploy/merge/preview; decisions documented with recommendations |
 
 ## 3. Additional Approved Decisions
 
@@ -37,21 +47,22 @@
 | D16 | WCAG 2.2 AA accessibility target | APPROVED |
 | D17 | BaliGO Curated Standard as internal quality framework | APPROVED |
 | D18 | Sprint cadence: one week per sprint | APPROVED |
-| D19 | Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers | PENDING REVIEW |
+| D19 | Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers | RESOLVED (recommended): Cloudflare retained (Pages + Pages Functions/Workers Static Assets per adapter); Owner acknowledgment requested |
+| D20–D35 | Full platform architectural/business decisions (backend, payment, email, WhatsApp, auth, accounts, policy, backups, analytics, retention, storage, tax) | See `docs/DECISION_LOG.md` §4 — pending Owner approval/acknowledgment |
 
 ## 4. Roles and Responsibilities
 
 ### Product Owner
 - Owns product vision, scope, and prioritization
 - Approves all AD decisions and sprint deliverables
-- Provides missing information (M1–M18) and resolves pending decisions (D1–D19)
-- Authorizes phase transitions (Sprint 0 → Sprint 1, documentation → application development)
-- Reviews and approves strategic direction and quality frameworks
+- Provides missing information (M1–M35) and resolves pending decisions (D20–D35)
+- Authorizes phase transitions (including Sprint 7 BUILD MODE and production launch)
+- Reviews and approves strategic direction, quality frameworks, catalog publication, and legal/policy content
 
 ### Architect
 - Maintains technical architecture documentation
-- Ensures architecture decisions align with AD-1..AD-12
-- Reviews technical implementation plans before Sprint 2+
+- Ensures architecture decisions align with AD-1..AD-21
+- Reviews technical implementation plans and each sprint deliverable
 - Documents architecture trade-offs and rationale
 - Escalates scope or architecture conflicts to Product Owner
 
@@ -67,45 +78,45 @@
 
 | Gate | Authority | Criteria |
 |------|-----------|----------|
-| Documentation Complete | Product Owner | All 19 docs exist, cross-references consistent, AD-1..AD-12 preserved |
-| Sprint 0 Sign-off | Product Owner | Documentation package approved, unresolved decisions documented |
-| Sprint 1 Start | Product Owner | Product & Design Readiness deliverables approved |
-| Sprint 2 Start | Product Owner + Architect | Engineering Foundation specs approved, Git initialized |
-| Application Development Start | Product Owner | Sprint 0 + Sprint 1 + Sprint 2 exit criteria met |
-| Deployment | Product Owner + Architect | Sprint 6 exit criteria met, production deployment authorized |
+| Documentation Complete | Product Owner | Architecture baseline docs consistent, AD-1..AD-21 preserved/supersession documented |
+| Sprint 0–5 | Product Owner | Historical gates completed (see `docs/QA_CHECKLIST.md`) |
+| Full Platform Baseline Approval | Product Owner | BGO-ARCH-01 docs accepted; D20–D35 defaults decided; AD-13..AD-21 acknowledged |
+| Sprint 7 Start (BUILD MODE) | Product Owner | Architecture baseline approved, infrastructure accounts/billing approved |
+| Production Launch | Product Owner + Architect | Sprint 17 exit criteria + `docs/LAUNCH_READINESS.md` all blockers cleared; written authorization recorded |
 
 ## 6. Phase-Based Authorization
 
 | Phase | Scope | Authorization |
 |-------|-------|---------------|
-| Sprint 0 | Documentation, architecture, planning | Documentation-only BUILD |
-| Sprint 1 | Product & Design Readiness | Design, wireframes, content strategy |
-| Sprint 2 | Engineering Foundation | Git, Astro scaffold, CI/CD, technical setup |
-| Sprint 3 | Core UI & Navigation | Search Pill, navigation, safe areas, touch targets |
-| Sprint 4 | Product Catalogue, Search & PWA | Tour catalogue, search, PWA service worker |
-| Sprint 5 | Content, SEO, Security & QA | Content integration, CSP, accessibility, performance |
-| Sprint 6 | Launch Readiness | Cross-browser testing, production deployment |
+| Sprints 0–5 | Documentation, design, static site foundation, static catalog/SEO/PWA | Historical (completed/closed) |
+| Sprint 6 | Pre-launch static site readiness | Historical; launch track **superseded by AD-20** — no public pre-launch deployment |
+| BGO-ARCH-01 | Architecture consolidation / roadmap | PLAN MODE — documentation only |
+| Sprints 7–10 | Platform foundation, product admin, pricing/availability, public DB catalog | BUILD MODE after Owner approval |
+| Sprints 11–14 | Booking engine, payments, notifications/e-voucher, cancellations/refunds | BUILD MODE per approved sprint |
+| Sprints 15–17 | Security/privacy, SEO/content launch readiness, E2E/UAT | BUILD MODE per approved sprint |
+| Sprint 18 | Production cutover & launch | Owner + Architect launch authorization |
 
-**Current Phase**: Sprint 5 — Content Integration, SEO, Security & QA (Sprint 4 closed at commit b8270ca)
+**Current Phase**: BGO-ARCH-01 Architecture Consolidation complete (PLAN MODE, documentation only). Awaiting Owner approval of architecture baseline/decisions and authorization to begin Sprint 7 in BUILD MODE. Starting repo baseline: branch `feature/sprint3-core-ui-navigation`, HEAD `311ce90` (after `59be957`).
 
 ## 7. Scope Control and Change Management
 
 - No scope expansion without explicit Product Owner approval
-- AD-1..AD-12 are immutable without Product Owner re-approval
-- New decisions (D16+) require Product Owner approval and decision log entry
-- Assumptions (A1..A10) remain assumptions until validated
-- Missing information (M1..M18) must be resolved before blocking sprints
+- AD-1..AD-21 are immutable without Product Owner re-approval; AD-9 is superseded by AD-20
+- New decisions (D20+) require Product Owner approval (or acknowledgment for technical defaults) and decision log entry
+- Assumptions (A1..A20) remain assumptions until validated
+- Missing information (M1..M35) must be resolved before blocking sprints
 - Proposals (strategic direction, quality frameworks) must be clearly labelled as "PROPOSED — pending PO approval"
 
 ## 8. Documentation Standards
 
-- H1 title + status blockquote (e.g., `> Sprint 0 planning document...`)
+- H1 title + status blockquote (e.g., `> BGO-ARCH-01 deliverable...`)
 - Tables for structured data (decisions, missing info, content matrix)
 - Backtick cross-references: `(see \`DESIGN_SYSTEM.md\`)`
 - "Decisions Requiring Confirmation" section in each doc
 - No invented legal, business, licensing, insurance, trademark, supplier, or operational facts
-- Preserve all approved decisions AD-1..AD-12 exactly as specified
-- Preserve all pending decisions (D1..D19) and missing info (M1..M18) with correct status
+- Preserve all approved decisions AD-1..AD-12 exactly as specified (with superseded markers where applicable per AD-20)
+- Preserve all pending decisions (D20..D35) and missing info (M1..M35) with correct status
+- One source of truth per domain: booking state = `docs/BOOKING_STATE_MACHINE.md`; payments/refunds = `docs/PAYMENT_AND_REFUND_FLOW.md`; architecture = `docs/BOOKING_COMMERCE_ARCHITECTURE.md` / `docs/TECHNICAL_ARCHITECTURE.md`; schema = `docs/DATABASE_SCHEMA.md`; product model = `docs/PRODUCT_DATA_MODEL.md`; notifications/voucher = `docs/NOTIFICATION_AND_E_VOUCHER.md`; admin ops = `docs/ADMIN_OPERATIONS_WORKFLOW.md`; threats = `docs/THREAT_MODEL.md`
 
 ## 9. Technical Corrections (Rule 13)
 
@@ -137,22 +148,21 @@ Internal quality and curation framework with six pillars:
 
 ## 12. Prohibited Actions
 
-- No application source code in documentation-only phases
-- No Git initialization before M12 resolution (Sprint 2)
-- No dependency installation without authorization
-- No deployment or infrastructure changes
-- No backend services, databases, authentication, payments, booking engines, or supplier portals
+- No application source code, dependency installation, infrastructure changes, or deployment during PLAN MODE (BGO-ARCH-01 baseline awaiting Sprint 7 authorization)
+- No public pre-launch/preview website, no placeholder commercial products, no temporary soft launch followed by rebuild (AD-20)
+- No deployment, merge to main, or production infrastructure changes without explicit Owner authorization
+- In BUILD MODE Sprints 7–18: backend, database, auth/RBAC, booking, payment, notifications, e-voucher ARE in scope per approved sprint (AD-20 supersedes AD-9); scope limited to approved sprint scope
 - No change to approved Product Owner decisions without explicit authorization
 - No invented business, legal, supplier, operational, or contact information
-- No marking Sprint 0 as approved or authorizing Sprint 1
+- No publishing unverified/unapproved products or placeholder commercial listings
 - No silent conversion of proposals to approved decisions
 - No representation of non-functional controls as completed features
 
 ## 13. PRD and PPS Consultation Requirement
 
-- All agents must consult `docs/PRD.md` and `docs/PPS.md` before proposing or implementing any product feature
-- Product requirements (`PRD-FR-xxx`, `PRD-NFR-xxx`) and platform specifications (`PPS-MOD-xxx`, `PPS-UI-xxx`, `PPS-PWA-xxx`) are authoritative
-- Any conflict with approved Product Owner decisions (AD-1..AD-12, D16..D19) must be escalated rather than resolved by agent assumption
+- All agents must consult `docs/PRD.md` and `docs/PPS.md` AND the consolidated platform documents (`docs/BOOKING_COMMERCE_ARCHITECTURE.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/PRODUCT_DATA_MODEL.md`, `docs/BOOKING_STATE_MACHINE.md`, `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`, `docs/DATABASE_SCHEMA.md`) before proposing or implementing any product feature
+- Product requirements (`PRD-FR-xxx`, `PRD-NFR-xxx`) and platform specifications (`PPS-MOD-xxx`, `PPS-UI-xxx`, `PPS-PWA-xxx`) remain authoritative where not superseded by AD-13..AD-21 and the consolidated documents; where older PRD/PPS text conflicts with AD-13..AD-21 (e.g., AD-9 exclusions), the consolidated Owner-approved scope governs
+- Any conflict with approved Product Owner decisions (AD-1..AD-21, D16..D35) must be escalated rather than resolved by agent assumption
 - Traceability IDs (`PRD-FR-xxx`, `PPS-MOD-xxx`, etc.) must be used in all implementation proposals
 
 ## 14. Verification Requirements

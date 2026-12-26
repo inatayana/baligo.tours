@@ -198,3 +198,185 @@ Status legend: **PASS** (verified at the stated level) · **FAIL** · **BLOCKED 
 - Sample tour content clearly marked as `[PLACEHOLDER]` (all three sample tours).
 - AGENTS.md Current Phase = Sprint 5 (Content Integration, SEO, Security & QA).
 - QA checklist separated into Code/Build Inspection vs Browser Validation; no claims of deployment or production readiness.
+
+---
+
+# PART 2 — FULL PLATFORM QA CHECKLIST (BGO-ARCH-01)
+
+> Applies to Sprints 7–18 (full booking/payment/admin/e-voucher platform). All items below are **PENDING** until
+> executed and evidenced. Historical Sprint 3–6 results above remain as the static-site baseline only.
+> Status legend: `[ ]` pending · `[x]` verified with evidence noted · `[ ] N/A` not applicable (reason).
+
+## Sprint 7 — Platform Foundation
+- [ ] Staging Supabase project + Cloudflare preview isolated; access-protected; noindex verified
+- [ ] Migrations apply cleanly to empty database and re-run reproducibly
+- [ ] RLS default-deny tests: anon cannot read/write internal tables
+- [ ] Admin login requires TOTP MFA; inactive admin blocked immediately
+- [ ] `has_permission`/role checks enforced on server (not UI only)
+- [ ] Hybrid SSR spike builds/deploys; prerendered routes remain static
+- [ ] Security headers + nonce CSP present on SSR test route; no CSP violations
+- [ ] No secrets in repo or client build output; env vars documented
+- [ ] Existing lint / tsc / build / SEO audit gate pass
+
+## Sprint 8 — Product Data & Admin Catalog
+- [ ] Product draft validation shows missing required fields
+- [ ] Content role cannot verify/approve/publish (negative tests)
+- [ ] Operations verification requires complete checklist; audit logged
+- [ ] Owner approval records approver/timestamp/note
+- [ ] Publish blocked for unverified/unapproved products
+- [ ] Editing critical field on published product creates new version; live unchanged
+- [ ] Media upload rejects invalid MIME/size/missing alt; generates variants
+- [ ] Supplier records internal-only; payout details restricted
+- [ ] Audit log append-only; before/after captured
+- [ ] Product lifecycle transition matrix tested (allowed + forbidden)
+
+## Sprint 9 — Pricing, Availability & Inventory
+- [ ] Quote calculation tested for all participant categories/options/add-ons/pickup surcharge
+- [ ] Client-side price tampering ignored by server
+- [ ] Concurrency test: two holds on capacity 1 → one succeeds, one rejected
+- [ ] Capacity invariant holds under repeated parallel runs; no negative availability
+- [ ] Hold expiry releases capacity and is reflected in calendar
+- [ ] Blackout dates/exceptions block slots correctly
+- [ ] Cut-off and advance-window rules enforced
+- [ ] Timezone: UTC storage + Asia/Makassar display verified around midnight boundaries
+- [ ] Admin capacity override requires reason and is audited
+- [ ] Money values are integer IDR; rounding/tax display matches D35 when approved
+
+## Sprint 10 — Public Catalog, Search & Content Platform
+- [ ] Only PUBLISHED products reachable at `/tours/{slug}/`; others 404/410
+- [ ] Unpublished/archived products absent from sitemap and search results
+- [ ] Category page generated/linked only with ≥1 published product
+- [ ] Metadata: unique title/description/canonical (trailing slash)/OG on every indexable page
+- [ ] JSON-LD valid: Product/TouristTrip + Offer (real price IDR), BreadcrumbList; no fake ratings
+- [ ] Dynamic sitemap updates on publish/unpublish; only indexable URLs included
+- [ ] Search/filter results correct; parameterized URLs canonical/noindex per standard
+- [ ] FAQ/legal pages noindex until approved; removed from noindex + added to sitemap only after approval
+- [ ] Product images have alt, dimensions, srcset; LCP image prioritized
+- [ ] Cache purge on publish verified; no stale unpublished content
+- [ ] No sample/placeholder products in production-bound build
+- [ ] SEO audit gate extended and passing
+
+## Sprint 11 — Booking Request & Admin Confirmation
+- [ ] Booking form submits → PENDING_CONFIRMATION with immutable price snapshot and reference
+- [ ] Payment attempt from PENDING_CONFIRMATION rejected (unsafe workflow blocked)
+- [ ] Double-submit with same idempotency key returns same booking
+- [ ] Admin approve → APPROVED_AWAITING_PAYMENT + ACTIVE hold + payment deadline
+- [ ] Admin reject → REJECTED with reason; no hold; notification queued
+- [ ] Capacity conflict at approval rejected; no oversell
+- [ ] Guest status page requires reference + email/token; IDOR tests pass for other bookings
+- [ ] Request expiry job transitions to EXPIRED
+- [ ] Inquiry endpoint persists + queues admin notification; Turnstile/rate limit active
+- [ ] WhatsApp CTA opens correct number with prefilled context; email alternative visible
+- [ ] Booking form keyboard/screen-reader accessible; 44px targets
+- [ ] Status history append-only with actor/reason/timestamp
+
+## Sprint 12 — Payment Integration
+- [ ] Server-created gateway transaction amount equals booking total
+- [ ] Client amount tamper ignored; gateway amount validated server-side
+- [ ] Valid webhook signature processed once; booking CONFIRMED + voucher created in one transaction
+- [ ] Invalid/missing signature rejected; security event logged; no state change
+- [ ] Duplicate/replayed webhook returns 200 no-op; no duplicate email/voucher
+- [ ] Browser success redirect alone never changes booking state
+- [ ] Failure/deny path → PAYMENT_FAILED; retry allowed before deadline (max attempts enforced)
+- [ ] Gateway expiry before deadline → APPROVED_AWAITING_PAYMENT retry allowed
+- [ ] Deadline expiry → EXPIRED; hold released; open attempts closed
+- [ ] Late payment after expiry/cancel → NOT revived; exception LATE_PAID; finance alert
+- [ ] Amount mismatch → not confirmed; exception; alert
+- [ ] Reconciliation job applies missed status via status API idempotently
+- [ ] CSP allowlist minimal; server key absent from client; Permissions-Policy reviewed
+- [ ] Sandbox E2E happy path, failure, expiry, retry verified
+
+## Sprint 13 — Notifications & E-Voucher
+- [ ] Outbox row created in same transaction as business event
+- [ ] Worker claims/retries with backoff; failed sends alert admin
+- [ ] Duplicate event key produces single send
+- [ ] Provider delivery/bounce webhook updates status
+- [ ] All required templates exist and reviewed (request, approved/payment, rejected, expired, failed, receipt,
+      confirmed+voucher, reminder, operational update, cancellation/refund, inquiries, admin alerts)
+- [ ] Voucher issued only on CONFIRMED; exactly one ACTIVE voucher (race test)
+- [ ] Voucher content complete: reference, product, date/time, participants, meeting/pickup, instructions, QR,
+      support contact, status
+- [ ] Verification page minimal-info, noindex, no-store, rate-limited; invalid/revoked shown correctly
+- [ ] Resend keeps voucher; reissue invalidates old token and issues new; both audited
+- [ ] Redemption staff-only, idempotent, sets REDEEMED/COMPLETED; duplicate rejected
+- [ ] Cancellation invalidates voucher immediately
+- [ ] Reminder jobs send once per booking/reminder event
+- [ ] SPF/DKIM/DMARC configured for sending domain; DMARC policy verified
+
+## Sprint 14 — Cancellation, Refund & Exceptions
+- [ ] Cancellation refund calculated from booking policy snapshot (boundary tests)
+- [ ] Cancellation cancels voucher and creates refund row; unpaid cancellation creates none
+- [ ] Refund approval role/threshold enforced; above threshold requires Owner
+- [ ] Refund sum cannot exceed captured payment (DB constraint + race test)
+- [ ] Refund completion only after gateway/bank verification; otherwise stays REFUND_PENDING
+- [ ] Refund failure alerts finance and remains retryable
+- [ ] Rejected refund restores CONFIRMED + reissued voucher only when valid
+- [ ] Manual bank transfer requires reference/proof and audit
+- [ ] Reschedule atomic: slot release/acquire and voucher reissue
+- [ ] No-show/completed transitions audited; voucher consistent
+- [ ] Exception queue surfaces late payment/excess/mismatch/refund failures
+- [ ] Expiry sweep job complete/idempotent; failure alerting works
+
+## Sprint 15 — Security, Privacy & Hardening
+- [ ] RLS matrix all tables passes (anon/auth/roles)
+- [ ] Auth: MFA enforced, lockout/backoff, session timeout, deactivation immediate
+- [ ] RBAC negative tests across all roles/routes/RPCs
+- [ ] Rate limits + Turnstile on booking/inquiry/login/voucher verify
+- [ ] SSR CSP nonces + security headers; static CSP hashes; 0 violations sweep
+- [ ] Private routes no-store + noindex + robots disallow (except noindex-crawl rule)
+- [ ] Secret scan clean; no service keys in client bundles
+- [ ] Privacy Policy + Terms approved/published; consent/marketing opt-in handled
+- [ ] Retention/anonymization jobs tested
+- [ ] Backup restore drill passed within RTO; PITR configured
+- [ ] Incident response runbook + contacts confirmed
+- [ ] Staging access-protected/noindex/separate keys verified
+- [ ] `npm audit` reviewed and disposition recorded
+
+## Sprint 16 — SEO, Content & Publication Readiness
+- [ ] Every published product operationally verified + Owner approved (spot audit all)
+- [ ] Zero placeholder/sample/coming-soon commercial content in production-bound build
+- [ ] Full SEO audit gate green on production-bound build
+- [ ] Structured data validated with real data; no fabricated reviews/ratings
+- [ ] Sitemap contains only indexable URLs; robots.txt does not hide noindex-needed pages
+- [ ] GSC + Bing verification prepared; sitemap submission staged; analytics per D31 privacy stance
+- [ ] Redirects from changed/legacy URLs are 301 without chains
+- [ ] Publish workflow updates page/sitemap/metadata and purges cache automatically
+- [ ] Final content reviewed by Owner (catalog, FAQ, legal, contact, about, brand assets)
+- [ ] Accessibility content pass (alt text, labels, contrast, touch targets)
+
+## Sprint 17 — E2E QA, UAT & Operational Readiness
+- [ ] Full E2E: public browse → request → admin approve → pay → confirm → email → voucher → redeem
+- [ ] E2E negative paths: reject, expire, payment fail/retry, cancel before/after pay, refund, reschedule, no-show
+- [ ] State machine matrix exhaustive (T1–T24 allowed/forbidden)
+- [ ] Cross-browser: Chrome, Safari, Firefox, Edge; mobile iOS Safari + Android Chrome
+- [ ] Responsive breakpoints 640/768/1024/1280 verified (historical residual closed)
+- [ ] WCAG 2.2 AA automated + manual: keyboard, screen reader, 200% zoom, reduced motion, contrast
+- [ ] 44px touch targets verified on devices incl. filter chips/SearchPill residual review
+- [ ] Core Web Vitals lab targets on public + booking pages (LCP/CLS; INP proxy)
+- [ ] PWA: public offline works; private routes never cached
+- [ ] UAT completed by Owner/Admin/Ops/Finance/Support with role test accounts; sign-offs recorded
+- [ ] SOP training delivered; incident/rollback runbooks reviewed
+- [ ] Zero open blocker/critical/high security defects
+- [ ] Go-live rehearsal completed (production-like config)
+
+## Sprint 18 — Production Launch Smoke Tests
+- [ ] `https://baligo.tours` live; HTTPS/HSTS; static + SSR routes load
+- [ ] CSP + security headers present on static AND SSR responses; 0 browser CSP violations
+- [ ] Home, tours, product, category, contact, booking flow render correctly on mobile + desktop
+- [ ] Booking request → admin approval → real payment (small live test) → confirmation email received
+- [ ] Payment webhook processed on production; receipt + voucher delivered; voucher verifies
+- [ ] Voucher redemption works for staff; second redeem rejected
+- [ ] Live refund test completed and reconciled
+- [ ] Admin MFA login verified; each role permission spot-checked
+- [ ] `/sitemap-index.xml` + `/robots.txt` correct; GSC property verified; sitemap submitted
+- [ ] Transactional email delivered (not spam), SPF/DKIM/DMARC pass
+- [ ] Unknown URL returns 404; archived/unpublished product returns 404/410
+- [ ] Monitoring/alerts active; backup/PITR status confirmed
+- [ ] Owner written launch approval recorded in DECISION_LOG
+- [ ] Post-launch hypercare owner + rollback procedure confirmed
+
+## Cross-Platform Evidence & Residual Items
+- [ ] `QA_CHECKLIST.md` evidence recorded per executed item (date, level: source/build/browser/CI/production)
+- [ ] `ACCEPTANCE_CRITERIA.md` fully traced to evidence
+- [ ] No claim of "done" without independent verification per AGENTS.md §14
+- [ ] Residual manual/field items documented (e.g., real-device INP/CrUX post-launch)

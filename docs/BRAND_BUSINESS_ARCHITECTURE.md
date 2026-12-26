@@ -1,5 +1,10 @@
 # Brand Business Architecture — BaliGO Pre-Launch Website
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** The "pre-launch website / not the booking platform" framing and AD-9
+> exclusions below are historical and **superseded by AD-13..AD-21** (AD-20). BaliGO's approved direction is the
+> full tourism DMC/travel agent/experience marketplace platform including booking, payment, admin, notifications,
+> and e-voucher. Brand decisions (AD-1..AD-4, AD-10, AD-17) remain valid. See `docs/BOOKING_COMMERCE_ARCHITECTURE.md`.
+
 > Sprint 0 planning document. Brand architecture, positioning, and visual identity for BaliGO.
 
 ## 1. Brand Positioning

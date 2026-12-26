@@ -1,123 +1,211 @@
-# Acceptance Criteria — BaliGO Pre-Launch Website
+# Acceptance Criteria — BaliGO Full Platform
 
-> Sprint 0 planning document. Acceptance criteria per sprint and per feature.
-> Planning only — no implementation.
+> BGO-ARCH-01 consolidated acceptance criteria. Historical Sprint 0–6 criteria are retained in summary; active
+> criteria cover the full platform roadmap (Sprints 7–18).
+> Format: **Given [context], When [action], Then [expected outcome].** All criteria in a sprint must pass for
+> the sprint to be complete.
 
-## 1. Acceptance Criteria Format
+## 1. Historical Sprints 0–6 (Completed / Superseded Launch Track)
 
-Each criterion follows: **Given [context], When [action], Then [expected outcome].**
+Sprint 0–5 criteria were completed per `docs/QA_CHECKLIST.md` and commit history. Sprint 6 launch-readiness criteria
+S6-1..S6-6 are **superseded as a standalone launch track by AD-20**; their quality checks (cross-browser, mobile,
+deployment smoke tests) are carried into Sprints 17–18 for the full platform. The previous "sample catalogue"
+acceptance path is withdrawn — only approved, operationally verified real products may be published (AD-14).
 
-All criteria must be met for a sprint to be considered complete.
-
-## 2. Sprint 0 — Discovery & Planning
-
-| ID | Criterion | Given | When | Then |
-|----|-----------|-------|------|------|
-| S0-1 | Documentation complete | All docs planned | PO reviews | All 19 documentation files exist (17 in `docs/` + `README.md` + `AGENTS.md`) |
-| S0-2 | Tech stack approved | Architecture doc | PO reviews | Astro + React + TS + Tailwind + Cloudflare Pages confirmed |
-| S0-3 | Scope locked | Sprint 0 plan | PO reviews | Booking, payments, auth, analytics explicitly excluded; PWA is approved requirement |
-| S0-4 | Unresolved decisions documented | Missing info doc | PO reviews | Every TBD item has owner and due date |
-| S0-5 | PRD and PPS complete | PRD.md and PPS.md exist | PO reviews | Product requirements and platform specification documented with traceability to AD-1..AD-12, D16..D19 |
-| S0-6 | Approval obtained | Full package | PO signs off | Written approval received; Sprint 1 may begin |
-
-## 3. Sprint 1 — Product & Design Readiness
+## 2. Sprint 7 — Platform Foundation
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S1-1 | Brand messaging approved | Brand doc | PO reviews | AD-1, AD-2, AD-3, AD-4, AD-12 approved and documented |
-| S1-2 | Product structure defined | Eight categories (AD-10) | PO reviews | BaliGO Tours, Experiences, Activities, Culinary, Workshops & Classes, Retreats, Mobility, Hospitality documented (Nature = proposed secondary discovery theme, not an approved primary category) |
-| S1-3 | Sitemap approved | Sitemap doc | PO reviews | Page hierarchy matches AD-12 navigation structure |
-| S1-4 | Wireframes approved | Wireframes doc | PO reviews | All page wireframes complete with AD-12 navigation |
-| S1-5 | User journey mapped | Key flows | PO reviews | Search, tour discovery, inquiry flows documented |
-| S1-6 | Content strategy approved | Content matrix | PO reviews | Content owners, due dates, status for all pages |
-| S1-7 | Design system approved | Design system doc | PO reviews | Colors, typography, components, accessibility specs approved |
-| S1-8 | AD-12 navigation spec approved | Navigation spec | PO reviews | Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets |
-| S1-9 | Accessibility target confirmed | WCAG 2.2 AA approved (D16) | PO reviews | Target documented in SECURITY_STANDARDS.md and DEVELOPMENT_STANDARDS.md |
+| S7-1 | Staging isolated | Separate Supabase/Cloudflare staging environment | Developer deploys | Staging is protected, noindexed, and never uses production data/keys |
+| S7-2 | Migrations reproducible | Empty database | Migrations applied fresh | Schema + seeds apply with zero errors; re-run is idempotent |
+| S7-3 | RLS default deny | Anonymous client | Queries internal tables directly | All reads/writes denied |
+| S7-4 | Admin MFA | Admin account provisioned | Login attempted without MFA | Access denied until TOTP MFA enrolled/verified |
+| S7-5 | RBAC foundation | Active admin with role | Calls `has_permission` / protected route | Allowed only for role permissions; inactive user denied immediately |
+| S7-6 | Hybrid SSR spike | Astro app with Cloudflare adapter | Build + deploy staging | Prerendered pages stay static; SSR route works; middleware security headers present |
+| S7-7 | Secrets safe | Production build output | Inspect client bundles/repo | No service-role/payment/email secrets present |
+| S7-8 | Baseline preserved | Existing public site | Run lint/tsc/build | All pass; existing SEO audit gate green |
 
-## 4. Sprint 2 — Engineering Foundation
-
-| ID | Criterion | Given | When | Then |
-|----|-----------|-------|------|------|
-| S2-1 | Git repository initialized | M12 resolved | `git init` | Repo exists with branch strategy, `.gitignore` |
-| S2-2 | Astro project scaffolded | Clean repo | `npm create astro` | Project structure matches REPO_STRUCTURE.md |
-| S2-3 | Build succeeds | Source code | `astro build` | `dist/` generated, zero build errors |
-| S2-4 | Typecheck passes | TS files | `tsc --noEmit` | No type errors |
-| S2-5 | CI/CD pipeline configured | GitHub repo | Push to feature branch | Cloudflare Pages preview deployment works |
-| S2-6 | Design system integrated | CSS variables | `npm run dev` | Tokens from DESIGN_SYSTEM.md available in Tailwind |
-| S2-7 | Content collections configured | `src/content/tours/` | `npm run dev` | Collection schema recognized |
-
-## 5. Sprint 3 — Core UI & Navigation
+## 3. Sprint 8 — Product Data & Admin Catalog
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S3-1 | Global Search Pill renders | Home page | Visit `/` | WHERE, WHEN, WHAT, WHO fields visible on mobile and desktop |
-| S3-2 | Mobile Bottom Navigation renders | Mobile viewport | Visit `/` | Discover, Explore, Saved, Trips, Profile tabs visible |
-| S3-3 | Desktop Top Navigation renders | Desktop viewport | Visit `/` | Top nav with logo, search, primary links visible |
-| S3-4 | iOS/Android safe areas handled | Mobile device | Visit `/` | Content not obscured by notches/home indicators |
-| S3-5 | Touch targets ≥ 44px | All interactive elements | Inspect elements | Minimum 44x44px verified |
-| S3-6 | Search flow unobstructed | Search pill | Interact with search | No modal/overlay blocks search input |
-| S3-7 | Booking flow unobstructed | Tour detail CTA | Click "Book" | No non-functional controls appear as completed |
-| S3-8 | Non-functional controls not represented | All UI | Visual inspection | Disabled/placeholder states clearly distinct |
-| S3-9 | Header/Footer components work | Any page | Navigate | Consistent across all pages |
-| S3-10 | Contact Form placeholder renders | Contact page | Visit `/contact` | Form fields (Name, Email, Subject, Message) visible; validation messages shown; submit shows placeholder state (no submission) |
-| S3-11 | Saved/Trips/Profile tabs non-functional state | Mobile viewport | Visit `/` | Tabs visible but muted; aria-disabled="true"; tooltip "Coming soon — requires account" on hover; click shows toast "This feature requires an account. Coming in a future release." |
-| S3-12 | Global Search Pill mobile collapsed/expanded | Mobile viewport | Visit `/` | Pill shows collapsed single-line; tap expands to 4 fields; tap outside collapses; focus managed |
-| S3-13 | Responsive breakpoints | All pages | Resize viewport | Layout adapts at 640px, 768px, 1024px, 1280px |
+| S8-1 | Draft creation | Content role | Creates product with required fields | Saved as DRAFT with validation status; audit logged |
+| S8-2 | Role gates | Content role | Attempts verify/approve/publish | Server rejects each action |
+| S8-3 | Operational verification | Operations role | Marks verified with checklist | Status becomes OPERATIONALLY_VERIFIED only when all required fields complete |
+| S8-4 | Owner approval | Owner role | Approves verified product | Status becomes OWNER_APPROVED with approver/timestamp/note |
+| S8-5 | Publish gate | Owner role | Publishes approved product | Status PUBLISHED; unverified/unapproved product cannot be published by any role |
+| S8-6 | Version safety | Published product | Critical field edited | New draft version created; live version unchanged until re-verified, re-approved, republished |
+| S8-7 | Media validation | Admin uploads image | File invalid/too large/missing alt text | Upload rejected with clear error; valid upload generates variants |
+| S8-8 | Supplier records | Admin creates supplier | Saved | Internal-only; never exposed via public API/view |
+| S8-9 | Audit trail | Any lifecycle transition | Check audit log | Actor, action, before/after, timestamp recorded; append-only |
 
-## 6. Sprint 4 — Product Catalogue, Search & PWA
+## 4. Sprint 9 — Pricing, Availability & Inventory
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S4-1 | Content collection configured | Astro config | `npm run dev` | `src/content/tours/` recognized with eight-category schema (AD-10 approved slugs only; `nature` excluded — PROPOSED) |
-| S4-2 | Tour listing renders | `/tours` | Visit page | All tours from collection display as cards with filters |
-| S4-3 | Tour detail renders | `/tours/[slug]` | Visit valid slug | Correct tour title, description, facts, CTA shown |
-| S4-4 | Filter bar works | Tours listing | Select filters | Results update (client-side for static build) |
-| S4-5 | Search functionality | Search pill | Enter query | Results filter (client-side for static build) |
-| S4-6 | Invalid slug 404s | `/tours/nonexistent` | Visit page | 404 page displayed |
-| S4-7 | PWA service worker registers | Production build | Visit site | SW registered, caches static assets |
-| S4-8 | Offline fallback works | Offline mode | Visit cached page | Fallback content displayed |
-| S4-9 | Web app manifest valid | Production build | Inspect manifest | BaliGO branding, icons, theme color correct |
-| S4-10 | Install prompt behavior | Supported browser | Visit site | Prompt appears per browser heuristics (not forced on every device) |
-| S4-11 | CSP headers configured | Cloudflare Pages | Deploy | CSP headers present in response |
-| S4-12 | Caching strategy active | Production build | Inspect headers | Static assets cached, HTML not cached |
+| S9-1 | Server quote | Valid product/date/participants | `quote_booking` called | Returns itemized integer-IDR total matching configured rules |
+| S9-2 | Tamper resistance | Client modifies price/quantity | Booking/quote request submitted | Server ignores client price and recomputes from DB |
+| S9-3 | Capacity lock | Slot capacity 1, no bookings | Two concurrent hold requests | Exactly one succeeds; second rejected; no oversell |
+| S9-4 | Hold expiry | Active hold | Deadline passes / expiry job runs | Hold released; capacity available again |
+| S9-5 | Blackout | Slot blacked out via exception | Quote/booking attempted | Slot unavailable; admin override audited |
+| S9-6 | Cut-off & advance window | Booking inside cut-off or beyond max advance days | Quote requested | Rejected with clear reason |
+| S9-7 | Calendar accuracy | Admin opens availability calendar | Date range viewed | Shows capacity, active holds, confirmed counts, blackouts correctly |
+| S9-8 | Timezone correctness | Activity date/time near midnight UTC | Stored/displayed | Stored UTC; business display Asia/Makassar; no date shift |
 
-## 7. Sprint 5 — Content Integration, SEO, Security & QA
+## 5. Sprint 10 — Public Catalog, Search & Content Platform
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S5-1 | All content finalized | PO supplies content | Build | No placeholder text remains |
-| S5-2 | SEO meta tags per page | Any page | View source | `<title>`, `<meta description>`, Open Graph tags present |
-| S5-3 | Sitemap generated | Build output | `astro build` | `sitemap.xml` in `dist/` |
-| S5-4 | Robots.txt generated | Build output | `astro build` | `robots.txt` in `dist/` |
-| S5-5 | Lighthouse performance | Production build | Lighthouse audit | LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms |
-| S5-6 | Accessibility audit | Any page | Axe / manual check | WCAG 2.2 AA passed |
-| S5-7 | Security audit | Build output | Inspect | No secrets, no user data, CSP active |
-| S5-8 | Cross-browser prep | Test matrix | Document | Chrome, Safari, Firefox, Edge test plan ready |
+| S10-1 | Lifecycle gating | Product in DRAFT/VERIFIED/APPROVED/UNAVAILABLE/ARCHIVED | Public URL requested | Not accessible as bookable page (404/410 per policy); absent from sitemap |
+| S10-2 | Published page | Product PUBLISHED | `/tours/{slug}/` visited | Renders real data (title, price, itinerary, inclusions/exclusions, meeting info, images, booking CTA) |
+| S10-3 | Category pages | Category has ≥1 published product | `/categories/{slug}/` visited | Renders; category with zero published products is not generated/indexed |
+| S10-4 | SEO metadata | Any indexable page | Inspect HTML | Unique title, description, canonical (trailing slash), OG tags present |
+| S10-5 | Structured data | Published product | Validate JSON-LD | TouristTrip/Product + Offer (real price/currency), BreadcrumbList valid; no fabricated ratings |
+| S10-6 | Dynamic sitemap | Published products change | Sitemap generated | Contains only indexable public URLs; updates on publish/unpublish |
+| S10-7 | Search/filter | Guest filters/searches | Results shown | Server/hybrid results correct; filtered URLs canonicalized or noindexed per standard; URL params follow M18 |
+| S10-8 | Content pages workflow | Legal/FAQ draft | Not approved | noindexed, excluded from sitemap; after Owner approval/publish → indexable |
+| S10-9 | Image delivery | Published page with images | Inspect `<img>` | Alt text, dimensions, responsive srcset, LCP image prioritized appropriately |
+| S10-10 | Publish cache purge | Product published/unpublished | Public page fetched after purge | Fresh state served; no stale unpublished content |
+| S10-11 | No placeholders | Production-bound build | Review content | No sample/demo products or placeholder commercial claims |
 
-## 8. Sprint 6 — Launch Readiness
+## 6. Sprint 11 — Booking Request & Admin Confirmation Engine
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S6-1 | Cross-browser testing | Production URL | Test Chrome, Safari, Firefox, Edge | No layout breakage |
-| S6-2 | Mobile device testing | Production URL | Test iOS Safari, Android Chrome | Touch targets ≥44px, no horizontal scroll |
-| S6-3 | Production deployment | `main` branch | Cloudflare Pages deploy | Site live at `https://baligo.tours` |
-| S6-4 | DNS configured | Domain registrar | `baligo.tours` | Resolves to Cloudflare Pages |
-| S6-5 | Launch sign-off | Full QA complete | PO signs off | Written approval for launch |
-| S6-6 | Post-launch monitoring | Production | Verify | Analytics/error tracking (if approved) active |
+| S11-1 | Request submission | Published product, valid inputs | Guest submits | Booking created `PENDING_CONFIRMATION` with immutable price snapshot; reference generated; admin + guest notifications queued |
+| S11-2 | No payment before approval | `PENDING_CONFIRMATION` booking | Payment endpoint called | Rejected by server |
+| S11-3 | Idempotent submit | Same idempotency key | Submitted twice | Same booking returned; no duplicate |
+| S11-4 | Admin approval | Slot available | Admin approves | `APPROVED_AWAITING_PAYMENT`; ACTIVE hold until deadline; deadline recorded |
+| S11-5 | Admin rejection | Admin rejects with reason | Action saved | `REJECTED`; no hold; guest notified with reason |
+| S11-6 | Capacity conflict | Slot filled after request | Admin tries to approve | Approval rejected with capacity error; no oversell |
+| S11-7 | Guest isolation | Booking A exists | Guest B tries to access A's status page | Access denied; no data leaked (IDOR test) |
+| S11-8 | Request expiry | `request_expires_at` passes | Expiry job runs | Transitions to `EXPIRED`; audited |
+| S11-9 | Inquiry real delivery | Guest submits inquiry | Server responds | Inquiry persisted, admin notification queued; no fake-only form |
+| S11-10 | Accessibility | Booking form on mobile | Keyboard/screen reader/touch test | WCAG 2.2 AA compliant; 44px targets; forms labeled with error identification |
+| S11-11 | Status history | Any transition | History queried | Append-only record with actor/reason/timestamp |
 
-## 9. Definition of Done (Per Sprint)
+## 7. Sprint 12 — Payment Integration
 
-- All acceptance criteria met
-- Code reviewed and merged to `develop`
-- Build passes in CI
-- Deployed preview accessible
-- QA checklist signed off by developer
-- PO review completed (for content-bearing sprints)
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S12-1 | Server transaction | `APPROVED_AWAITING_PAYMENT` booking | Guest clicks Pay | Payment attempt created with server amount; gateway transaction created; booking `PAYMENT_PROCESSING` |
+| S12-2 | Amount integrity | Tampered client amount | Payment initiated | Gateway amount equals DB booking total; tamper ignored |
+| S12-3 | Webhook signature | Valid signed webhook | Received | Processed once; state updated per transition table |
+| S12-4 | Invalid signature | Bad/missing signature | Webhook received | Rejected 401; security logged; no state change |
+| S12-5 | Duplicate webhook | Same event replayed | Webhook received | HTTP 200 no-op; no duplicate confirmation/email/voucher |
+| S12-6 | Browser distrust | Guest returns with success param | Page loaded | Status read from DB only; not confirmed by URL parameter |
+| S12-7 | Paid confirmation | Verified PAID event, booking eligible | Transaction commits | `CONFIRMED`, hold consumed, voucher created exactly once, notifications queued |
+| S12-8 | Failed/expired/retry | Gateway failure/expiry before deadline | Events processed | State follows T11/T12/T15; retry allowed up to limit; hold retained until deadline |
+| S12-9 | Expiry | Deadline passes unpaid | Expiry job + gateway status | `EXPIRED`; hold released; attempts cancelled/expired |
+| S12-10 | Late payment | Payment verified after EXPIRED/CANCELLED | Event processed | Booking NOT revived; exception `LATE_PAID` recorded; finance alerted; refund path available |
+| S12-11 | Amount mismatch | Webhook amount ≠ attempt amount | Processed | Not confirmed; `AMOUNT_MISMATCH` exception; alert |
+| S12-12 | Reconciliation | Simulated missed webhook | Reconciliation job runs | Status queried from gateway and applied idempotently |
+| S12-13 | Secrets | Client bundle/CSP | Inspect | Server key never present client-side; CSP allowlist minimal |
 
-## 10. Decisions Requiring Confirmation
+## 8. Sprint 13 — Notifications & E-Voucher
 
-- [ ] Whether Lighthouse CI is enforced as a gate
-- [ ] Whether accessibility testing uses automated tooling (axe) or manual only
-- [ ] Exact Lighthouse score thresholds
-- [ ] Whether cross-browser testing includes real devices or emulators only
-- [ ] Proposed strategic direction: "BaliGO Curated Standard"
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S13-1 | Outbox reliability | Business event occurs | Transaction commits | Notification row enqueued atomically; worker sends or retries with backoff |
+| S13-2 | Duplicate prevention | Same event key enqueued twice | Worker runs | Only one email sent |
+| S13-3 | Email delivery tracking | Provider accepts and delivers | Webhook events processed | Status updated (SENT → DELIVERED/BOUNCED); bounce alerts admin |
+| S13-4 | Confirmation content | Booking CONFIRMED | Email received | Includes booking ref, amount/paid receipt, product/date, voucher link/summary |
+| S13-5 | Voucher uniqueness | Confirmation transaction | Executed twice/racing | Exactly one ACTIVE voucher for booking |
+| S13-6 | Voucher only when confirmed | Non-confirmed booking | Voucher lookup attempted | No voucher exists |
+| S13-7 | Voucher content | Voucher generated | Viewed | Contains reference, product, date/time, participants, meeting/pickup, redemption instructions, QR/verify URL, support contact |
+| S13-8 | Verification privacy | Public verify page accessed | Token valid/invalid | Minimal info shown; invalid/revoked shows invalid; rate-limited; noindex |
+| S13-9 | Resend/reissue | Admin resends/reissues | Action executed | Resend keeps voucher; reissue invalidates old token, issues new, emails guest, audited |
+| S13-10 | Redemption | Staff scans/enters ACTIVE voucher | Redeem action | Voucher REDEEMED, booking COMPLETED, logged; second attempt rejected |
+| S13-11 | Cancellation invalidates | Booking cancelled/refund pending | Voucher verify/redeem attempted | Shows CANCELLED; redemption blocked |
+| S13-12 | Reminders | H-2/H-1 schedule reached | Reminder job runs | Email queued once per booking/reminder event key |
+| S13-13 | WhatsApp CTA | Product/contact page | CTA clicked | Opens WhatsApp chat with correct business number + prefilled context; email alternative visible |
+
+## 9. Sprint 14 — Cancellation, Refund & Exceptions
+
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S14-1 | Policy calculation | Confirmed booking with policy snapshot | Cancellation requested | Refund %/amount computed from snapshot; preview shown before confirmation |
+| S14-2 | Cancellation effects | Guest/admin cancels paid booking | Confirmed | Booking `REFUND_PENDING`; voucher cancelled immediately; refund row created |
+| S14-3 | Unpaid cancel | Booking not yet paid | Cancelled | `CANCELLED`; hold released; no refund row |
+| S14-4 | Refund authority | Finance role within threshold | Approves refund | Allowed; above threshold requires Owner approval |
+| S14-5 | Refund cap | Payment 1,000,000 IDR | Refund attempts > captured/previous refunds | Rejected by server/DB constraint |
+| S14-6 | Refund completion | Gateway/bank confirms funds returned | Complete action | Only then `REFUNDED`; guest notified; audited |
+| S14-7 | Refund failure | Provider refund failed | Processed | Stays `REFUND_PENDING`; finance alerted; retry supported |
+| S14-8 | Refund rejection | Refund rejected with reason | Transition T20 | Booking returns `CONFIRMED`; voucher reissued; guest notified |
+| S14-9 | Manual refund proof | Gateway refund unavailable | Finance records bank transfer | Requires reference + proof; no state change until verified complete |
+| S14-10 | Reschedule | New slot available | Reschedule executed | Atomic slot release/acquire; voucher reissued; emails sent |
+| S14-11 | No-show/completed | Activity date reached | Admin marks outcome | Booking terminal state; audited; voucher consistent |
+| S14-12 | Exceptions queue | Any drift/late payment/refund failure | Admin views finance | Exception visible with details and resolve action |
+| S14-13 | Expiry automation | Deadlines pass | Scheduled job | All eligible bookings expire/holds release; failure alerts logged |
+
+## 10. Sprint 15 — Security, Privacy & Hardening
+
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S15-1 | RLS matrix | All tables | Automated role-by-role access tests | No unauthorized read/write; default deny passes |
+| S15-2 | CSP/headers | Static and SSR routes | Inspect responses | CSP without unsafe-inline; required security headers on all routes; 0 violations in browser sweep |
+| S15-3 | Rate limits/anti-abuse | Scripted spam on booking/inquiry/login | Attempted | Turnstile/rate limits throttle/block; legitimate flow unaffected |
+| S15-4 | Secret hygiene | Repo + built client assets | Secret scan | No secrets committed or shipped to client |
+| S15-5 | Privacy pages | Data collected by platform | Privacy/terms viewed | Approved legal text published (no longer placeholder); consent handled per policy |
+| S15-6 | Backup restore | Backups exist | Restore drill executed | Restore succeeds within RTO; evidence recorded |
+| S15-7 | Retention | Data older than retention period | Retention job runs | Anonymized/deleted per policy while preserving required financial records |
+| S15-8 | Audit | Admin actions performed | Audit log viewed | Complete immutable trail; role-restricted access |
+| S15-9 | Incident runbook | Documented scenarios | Tabletop/drill | Roles, contacts, steps, notification obligations clear |
+| S15-10 | Staging isolation | Staging URL | Anonymous access attempt | Protected (Access/password), noindex, no production keys/data |
+
+## 11. Sprint 16 — SEO, Content & Publication Readiness
+
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S16-1 | Approved catalog only | Production-bound content | Published | Every published product is operationally verified + Owner approved |
+| S16-2 | Zero placeholders | Production-bound build | Content review | No placeholders/sample data/coming-soon commercial listings |
+| S16-3 | SEO audit | Production-bound build | SEO gate runs | All indexable pages pass unique metadata/canonical/sitemap/structured-data/internal-link checks |
+| S16-4 | Indexability | Private/transactional/legal-pending pages | Crawler inspection | Correct noindex/meta/robots behavior; no critical page blocked from crawling |
+| S16-5 | Search Console/analytics | Production domain setup prepared | Verification performed | GSC verified, sitemap submitted, analytics tracking per approved privacy stance |
+| S16-6 | Redirects | Legacy/changed URLs | Requested | 301 to approved targets; no redirect chains; 404/410 correct |
+| S16-7 | Publication workflow | Owner/Publisher publishes approved product | Action executed | Public page + sitemap + metadata update automatically; cache purged |
+| S16-8 | Accessibility content | Images/forms/CTAs | Audit | Alt text, labels, contrast, touch targets, booking CTAs meet D16/AD-12 |
+
+## 12. Sprint 17 — E2E QA, UAT & Operational Readiness
+
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S17-1 | Full E2E | Staging with sandbox payments | End-to-end suite runs | Public → request → approve → pay → confirm → email → voucher → redeem → cancel/refund all pass |
+| S17-2 | State machine exhaustive | Every transition T1–T24 | Automated/scripted tests | Allowed transitions work; forbidden transitions rejected |
+| S17-3 | Cross-browser/device | Chrome/Safari/Firefox/Edge + iOS/Android | Manual/automated QA | No layout/function breakage; 44px targets; no horizontal scroll |
+| S17-4 | Accessibility manual | Public + booking + admin | Keyboard/SR/zoom/reduced motion | WCAG 2.2 AA verified |
+| S17-5 | Performance | Key public/booking pages | Lighthouse/field-proxy | CLS ≤0.1, LCP ≤2.5s target, INP design/TBT proxy reviewed |
+| S17-6 | Role UAT | Owner/Admin/Ops/Finance/Support test accounts | Complete role scenarios | Each role completes tasks without engineering help; sign-off recorded |
+| S17-7 | Runbooks/training | SOP + incident/rollback docs | Walkthrough | Staff confirm understanding; contacts/owners assigned |
+| S17-8 | Defect gate | Defect log | Launch review | Zero open blocker/critical/high security defects |
+| S17-9 | Five-day rehearsal | Staging production-like config | Go-live dry run | Checklist executed; issues resolved; go/no-go recommendation prepared |
+
+## 13. Sprint 18 — Production Cutover & Launch
+
+| ID | Criterion | Given | When | Then |
+|----|-----------|-------|------|------|
+| S18-1 | Production config | Owner-approved production secrets/DNS | Deployed | Site live at `https://baligo.tours`; HTTPS/HSTS; SSR + static routes work |
+| S18-2 | Production payment | Live gateway keys | Real small-value booking completed | Verified payment confirms; receipt/voucher delivered; live refund test completed |
+| S18-3 | Production smoke tests | Live platform | Smoke checklist run | All critical paths pass (public, booking, payment, emails, voucher, admin, redirects, sitemap/robots, headers) |
+| S18-4 | Security headers live | Production responses | Inspected | CSP/security headers active on static + SSR; no CSP violations |
+| S18-5 | Monitoring/alerts | Production | Simulated failure | Alerts reach owners; dashboard/uptime active |
+| S18-6 | Backups live | Production DB | Backup status checked | Automated backup/PITR active; restore procedure available |
+| S18-7 | Launch authorization | Launch gate review | Owner + Architect sign | Written approval recorded in DECISION_LOG; launch declared |
+
+## 14. Definition of Done (Every Sprint)
+
+- All sprint acceptance criteria met and independently verified (not only self-reported).
+- Tests added/updated and passing; CI green (lint, tsc, build, SEO audit, migration check, security tests where applicable).
+- Staging deployed/protected and verified; no production deployment without Owner authorization.
+- Security/privacy/RBAC implications reviewed against `THREAT_MODEL.md` and `SECURITY_STANDARDS.md`.
+- Documentation updated (state machine, schema, SEO, ops runbook, decision log) where behavior changed.
+- Owner decisions recorded; any new consequential decision logged with recommendation.
+- No placeholder/demo commercial content in production-bound paths.
+- Evidence recorded in `QA_CHECKLIST.md` (what was verified and at what level).
+
+## 15. Decisions Requiring Confirmation
+
+- [ ] Owner acceptance of this acceptance-criteria baseline and authorization to begin Sprint 7
+- [ ] Policy-dependent criteria (payment deadline, cancellation tiers, refund threshold) pending D27/D28
+- [ ] Whether an independent penetration test is commissioned before launch (recommended)
+- [ ] Final launch gate signatories (Owner + Architect per governance)

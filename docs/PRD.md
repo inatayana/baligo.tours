@@ -1,5 +1,12 @@
 # Product Requirements Document — BaliGO Pre-Launch Website
 
+> **SUPERSEDED IN PART (BGO-ARCH-01, 2026-12-26):** This Sprint 0 PRD describes the historical pre-launch static
+> website and the former AD-9 exclusions. The governing product scope is now the full platform per AD-13..AD-21
+> (`docs/DECISION_LOG.md`). Where this document conflicts with AD-13..AD-21 or the consolidated platform documents
+> (`docs/BOOKING_COMMERCE_ARCHITECTURE.md`, `docs/PRODUCT_DATA_MODEL.md`, `docs/BOOKING_STATE_MACHINE.md`,
+> `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`, `docs/SPRINT_PLAN.md`), those documents
+> govern. Historical brand/taxonomy/UX/accessibility requirements remain valid.
+
 > Sprint 0 planning document. Authoritative source for product requirements.
 > All requirements trace to approved Product Owner decisions (AD-1..AD-12, D16..D19).
 
@@ -21,7 +28,7 @@
 
 | ID | Objective | Metric | Target |
 |----|-----------|--------|--------|
-| PRD-OBJ-01 | Launch pre-launch marketing website | Sprint 6 deployment to baligo.tours | Live at https://baligo.tours |
+| PRD-OBJ-01 | Launch the full platform to production (supersedes pre-launch website objective per AD-20) | Sprint 18 production launch of discovery + booking + payment + admin + e-voucher platform | Live at https://baligo.tours |
 | PRD-OBJ-02 | Core Web Vitals performance | LCP, CLS, INP | LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms |
 | PRD-OBJ-03 | Accessibility compliance | WCAG 2.2 AA audit | Pass (D16 Approved) |
 | PRD-OBJ-04 | PWA installability | Lighthouse PWA score | ≥ 90 (AD-11 Approved) |
@@ -58,27 +65,37 @@
 | PRD-UN-01 | Search experiences by location, date, activity, travelers | P0 | AD-12 Search Pill |
 | PRD-UN-02 | Browse curated categories with transparent supplier info | P0 | AD-10, D17 |
 | PRD-UN-03 | View detailed tour info (description, highlights, facts, price) | P0 | Sprint 4 |
-| PRD-UN-04 | Submit inquiry/contact without authentication | P0 | Contact Form (placeholder) |
+| PRD-UN-04 | Submit inquiry/contact without authentication | P0 | Real inquiry endpoint + WhatsApp/email CTAs (AD-18; supersedes placeholder form) |
 | PRD-UN-05 | Save experiences for later (future) | P1 | Saved tab (disabled MVP) |
 | PRD-UN-06 | Plan multi-day itinerary (future) | P1 | Trips tab (disabled MVP) |
 | PRD-UN-07 | Access offline cached content | P1 | PWA (AD-11) |
 
 ## 5. Business Requirements
 
+> **Scope note (BGO-ARCH-01):** Rows marked **SUPERSEDED by AD-20** record the historical Sprint 0 MVP baseline and
+> are no longer active instructions. Active requirements are AD-13..AD-21 plus the consolidated platform documents
+> (`docs/BOOKING_COMMERCE_ARCHITECTURE.md`, `docs/PRODUCT_DATA_MODEL.md`, `docs/BOOKING_STATE_MACHINE.md`,
+> `docs/PAYMENT_AND_REFUND_FLOW.md`, `docs/NOTIFICATION_AND_E_VOUCHER.md`, `docs/SPRINT_PLAN.md`,
+> `docs/DECISION_LOG.md`): BaliGO is a tourism DMC/travel agent/marketplace (AD-13); real, verified, Owner-approved
+> products only (AD-14); admin-verified booking workflow (AD-15); online payment gateway with server-verified
+> status, reconciliation and refunds (AD-16); automatic tracked e-vouchers (AD-17); WhatsApp/email inquiries and
+> reliable notifications (AD-18); SEO built-in with lifecycle-gated indexing (AD-19); single production launch with
+> backend/DB/admin auth/booking/payments in scope (AD-20).
+
 | ID | Requirement | Source | Priority |
 |----|-------------|--------|----------|
-| PRD-BR-01 | No booking engine in MVP | AD-9 | P0 |
-| PRD-BR-02 | No payment processing (Midtrans) | AD-9 | P0 |
-| PRD-BR-03 | No user authentication/accounts | AD-9 | P0 |
-| PRD-BR-04 | No Supabase/Auth backend | AD-9 | P0 |
-| PRD-BR-05 | No admin/CMS dashboard | Future scope (not AD-9) | P1 |
+| PRD-BR-01 | ~~No booking engine in MVP~~ **SUPERSEDED by AD-20** — booking engine in scope | AD-9 → AD-20 | Historical |
+| PRD-BR-02 | ~~No payment processing (Midtrans)~~ **SUPERSEDED by AD-20** — payment gateway in scope | AD-9 → AD-16/AD-20 | Historical |
+| PRD-BR-03 | ~~No user authentication/accounts~~ **SUPERSEDED by AD-20** — admin auth/RBAC in scope; guest checkout at launch, customer accounts optional (D26) | AD-9 → AD-20 | Historical |
+| PRD-BR-04 | ~~No Supabase/Auth backend~~ **SUPERSEDED by AD-20** — Supabase Postgres/Auth/Storage recommended (D20) | AD-9 → AD-20 | Historical |
+| PRD-BR-05 | Admin/CMS dashboard (now in scope per AD-20; historical "future scope") | AD-20 | P0 |
 | PRD-BR-06 | Eight strategic BaliGO categories | AD-10 | P0 |
-| PRD-BR-07 | PWA as approved product requirement | AD-11, D17 | P0 |
+| PRD-BR-07 | PWA as approved product requirement (public content only; never cache private/transactional routes) | AD-11, D17 | P0 |
 | PRD-BR-08 | WCAG 2.2 AA accessibility | D16 | P0 |
 | PRD-BR-09 | One-week sprint cadence | D18 | P0 |
-| PRD-BR-10 | Cloudflare Pages hosting baseline | AD-7, D19 | P0 |
-| PRD-BR-11 | Contact form as non-functional placeholder | AD-9, D8 | P0 |
-| PRD-BR-12 | "Contact for pricing" default | D9 (recommended) | P0 |
+| PRD-BR-10 | Cloudflare Pages hosting baseline (Cloudflare retained; D19 resolved) | AD-7, D19 | P0 |
+| PRD-BR-11 | ~~Contact form as non-functional placeholder~~ **SUPERSEDED by AD-18** — real inquiry persistence + delivery; no deceptive form | AD-9/D8 → AD-18 | Historical |
+| PRD-BR-12 | ~~"Contact for pricing" default~~ **SUPERSEDED by AD-14/AD-16** — published bookable products show approved real prices (inquiry-only listings may flag contact-for-pricing) | D9 → AD-14/AD-16 | Historical |
 | PRD-BR-13 | BaliGO Curated Standard framework | D17 | P1 |
 
 ## 6. Functional Requirements

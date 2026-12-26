@@ -1,5 +1,9 @@
 # PAGE_SPECS_PRODUCT_DETAIL.md — Product Detail Design Specification
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** References below to a disabled "Book This Tour" CTA under AD-9 are
+> historical and **superseded by AD-13..AD-21** (AD-20). Published, operationally verified, Owner-approved products
+> now have an active booking flow plus working inquiry CTAs (AD-15/AD-16/AD-18); see `docs/BOOKING_STATE_MACHINE.md`.
+
 > Sprint 1 Product & Design Readiness deliverable. Detailed page specification for visual mockup creation.
 
 ## Status

@@ -1,12 +1,16 @@
 # BALIGO.tours — Baseline Lock & Sprint 2 Owner Approval Package
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** AD-9 MVP exclusions and the "no backend/booking/payments" statements
+> in this historical Sprint 2 package are **superseded by AD-13..AD-21** (AD-20). Current architecture is in
+> `docs/TECHNICAL_ARCHITECTURE.md`, `docs/BOOKING_COMMERCE_ARCHITECTURE.md`, and `docs/SPRINT_PLAN.md`.
+
 *(Plan Mode / Documentation & Engineering Readiness — documentation baseline **LOCKED** by Owner directive (2026-12-20); no Git init, no production coding, no deployment)*
 
 ---
 
 ## 1. Accepted Baseline
 
-Sprint 0 Documentation Closure is **ACCEPTED** by Owner directive (recorded in `docs/DECISION_LOG.md` Section 6; closure package reference `docs/SPRINT_0_CLOSURE_REPORT.md`). Established direction preserved:
+Sprint 0 Documentation Closure is **ACCEPTED** by Owner directive (recorded in `docs/DECISION_LOG.md` Section 6; closure package reference `SPRINT_0_CLOSURE_REPORT.md`). Established direction preserved:
 
 - Brand: BaliGO — Destination & Hospitality (AD-1, AD-2); tagline "Discover Bali Beyond the Ordinary" (AD-3); domain baligo.tours (AD-4); English (AD-5).
 - Stack: Astro + React + TypeScript + Tailwind CSS (AD-6); Cloudflare Pages hosting baseline (AD-7); static-first islands architecture (AD-8).

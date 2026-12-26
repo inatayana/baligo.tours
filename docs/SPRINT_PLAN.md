@@ -1,240 +1,354 @@
-# Sprint Plan — BaliGO Pre-Launch Website
+# Sprint Plan — BaliGO Full Platform Roadmap
 
-> Sprint 0 planning document. Sprint breakdown, timeline, and dependencies.
-> Planning only — no implementation.
+> BGO-ARCH-01 consolidated roadmap. Replaces the Sprint 0–6 pre-launch website plan as the active delivery plan.
+> **Status**: PLANNING ONLY — no implementation authorized until Owner approves this roadmap and D20–D35 defaults.
+> **Single track**: existing repository → full production booking/payment/admin/e-voucher platform → one production
+> launch (AD-20). No preview-site track, no placeholder commercial catalog, no temporary soft launch.
+> Cadence: one week per sprint (D18). Timeline is an estimate, not a guaranteed launch date.
 
-## 1. Sprint Overview
+## 1. Historical Baseline (Completed/Closed)
 
-| Sprint | Focus | Goal | Duration |
-|--------|-------|------|----------|
-| Sprint 0 | Discovery & Planning | Documentation, architecture, planning, risk and assumption register | 1 week |
-| Sprint 1 | Product & Design Readiness | Brand, messaging, product structure, sitemap, wireframes, user journey, content strategy, design approval | 1 week |
-| Sprint 2 | Engineering Foundation | Git baseline, Astro project scaffold, technical foundation and engineering setup | 1 week |
-| Sprint 3 | Core UI & Navigation | Global Search Pill, bottom navigation, desktop top nav, safe areas, touch targets, unobstructed flows | 1 week |
-| Sprint 4 | Product Catalogue, Search & PWA | Tour catalogue, search/filter, PWA service worker, caching, offline strategy | 1 week |
-| Sprint 5 | Content Integration, SEO, Security & QA | Content population, SEO meta, sitemap, CSP, security audit, accessibility, performance | 1 week |
-| Sprint 6 | Launch Readiness | Final QA, cross-browser/device testing, stakeholder review, production deployment | 1 week |
+| Sprint | Focus | Outcome | Status |
+|--------|-------|---------|--------|
+| Sprint 0 | Discovery & Planning | Documentation baseline, AD-1..AD-12, D16–D19 | Closed/Accepted |
+| Sprint 1 | Product & Design Readiness | Brand, taxonomy, sitemap, wireframes, design system | Closed |
+| Sprint 2 | Engineering Foundation | Git, Astro/React/Tailwind scaffold, CI/CD | Closed |
+| Sprint 3 | Core UI & Navigation | Search Pill, bottom nav, top nav, safe areas, 44px targets | Closed at `b8270ca` |
+| Sprint 4 | Product Catalogue, Search, PWA | Static catalog, filters, PWA service worker | Closed at `e1896e4` |
+| Sprint 5 | Content, SEO, Security, QA | SEO meta/sitemap/robots, CSP, a11y/perf audits | Closed at `a82b8e6` |
+| Sprint 6 | Pre-Launch Readiness | Launch readiness package (`59be957`), maintenance `311ce90` | **SUPERSEDED as launch track by AD-20** — the static site is retained as UI/SEO foundation; no public pre-launch deployment |
 
-**Total estimated timeline: 7 weeks** (estimated delivery plan, not a guaranteed launch date)
+**Current repository baseline for this roadmap:** branch `feature/sprint3-core-ui-navigation`, HEAD `311ce90`
+(one maintenance commit after `59be957`). Existing static site remains buildable throughout; it is not published
+as an interim preview.
 
-## 2. Sprint 0 — Discovery & Planning (Current)
+## 2. Full Platform Roadmap (Sequential Sprints)
 
-**Goal:** Complete and approved documentation package.
+| Sprint | Theme | Primary outcome | Est. |
+|--------|-------|-----------------|------|
+| Sprint 7 | Platform Foundation | Supabase prod/staging, schema/RLS baseline, admin auth/RBAC, hybrid Astro+Cloudflare spike | 1–2 wks |
+| Sprint 8 | Product Data & Admin Catalog | Product versions, media, suppliers, verification/approval lifecycle, audit log | 1–2 wks |
+| Sprint 9 | Pricing, Availability & Inventory | Pricing engine, options/add-ons/pickup zones, availability calendar, capacity slots/holds | 1–2 wks |
+| Sprint 10 | Public Catalog & Content Platform | DB-driven product/category SSR, search/filter, dynamic sitemap, SEO/structured data, content pages workflow | 1–2 wks |
+| Sprint 11 | Booking Engine & Admin Confirmation | Booking request flow, quote snapshot, admin approve/reject, state machine, guest status page, inquiry endpoint | 1–2 wks |
+| Sprint 12 | Payment Integration | Midtrans Snap sandbox, payment attempts, webhook verification, idempotency, confirmation transaction | 1–2 wks |
+| Sprint 13 | Notifications & E-Voucher | Outbox worker, Resend templates, e-voucher generation/delivery/verify/resend, reminders, WhatsApp CTAs | 1–2 wks |
+| Sprint 14 | Cancellation, Refund & Exceptions | Cancellation policies, refund requests/approval/processing, expiry/reconciliation jobs, finance dashboard | 1–2 wks |
+| Sprint 15 | Security, Privacy & Hardening | Threat model verification, rate limits/Turnstile/WAF, CSP SSR, backup/restore drill, retention, privacy policy | 1–2 wks |
+| Sprint 16 | SEO, Content & Publication Readiness | Approved catalog/content, media, legal/FAQ publish, SEO audit, Search Console/analytics, redirects | 1–2 wks |
+| Sprint 17 | E2E QA, UAT & Operational Readiness | Full test matrix, payment sandbox E2E, accessibility/perf/device QA, SOP training, go-live rehearsal | 1–2 wks |
+| Sprint 18 | Production Cutover & Launch | Production config/live payment verification, launch gate, smoke tests, monitoring, hypercare | 1 wk |
 
-### Deliverables
-- [ ] README.md — project overview
-- [ ] TECHNICAL_ARCHITECTURE.md — Astro + React architecture
-- [ ] SITEMAP.md — page hierarchy
-- [ ] WIREFRAMES.md — wireframe descriptions
-- [ ] DESIGN_SYSTEM.md — design tokens, CSS variables
-- [ ] CONTENT_MATRIX.md — content inventory
-- [ ] REPO_STRUCTURE.md — repository layout
-- [ ] DEVELOPMENT_STANDARDS.md — coding standards
-- [ ] SPRINT_PLAN.md — this document
-- [ ] ACCEPTANCE_CRITERIA.md — acceptance criteria
-- [ ] MISSING_INFO_ASSUMPTIONS.md — unresolved decisions
-- [ ] BRAND_BUSINESS_ARCHITECTURE.md — brand architecture
-- [ ] DECISION_LOG.md — decision register
-- [ ] SECURITY_STANDARDS.md — security standards
-- [ ] SEO_STANDARDS.md — SEO & performance standards
-- [ ] QA_CHECKLIST.md — QA checklist
-- [ ] PRD.md — Product Requirements Document
-- [ ] PPS.md — Product & Platform Specification
-- [ ] AGENTS.md — agent instructions
+**Indicative total: ~14–20 weeks.** Dependencies below are explicit; sprints may extend or be split if the
+1-week cadence proves unrealistic, but scope stays within AD-13..AD-21.
 
-### Exit Criteria
-- Product Owner approves all documentation (including Sprint 0 documentation closure package, recorded as ACCEPTED in `DECISION_LOG.md` Section 6)
-- All unresolved decisions documented with owners and due dates
-- Sprint 0 closure package accepted by Owner (DECISION_LOG.md Section 6)
+## 3. Sprint Governance Details
 
-## 3. Sprint 1 — Product & Design Readiness
+Each sprint follows: **Goal · Scope · Dependencies · Deliverables · Acceptance criteria · Tests · Owner decisions ·
+Residual risks · Definition of Done.**
 
-**Goal:** Approved product and design specifications ready for engineering implementation.
+### Sprint 7 — Platform Foundation & Data Layer
+- **Goal**: Secure, versioned backend foundation connected to the existing Astro app without breaking the current build.
+- **Scope**: Provision Supabase staging + production projects (region Singapore); migration tooling and baseline
+  schema (enums, admin_users, suppliers, categories, products/versions shell, audit_logs, site_settings); RLS
+  baseline with `has_permission()`; Supabase Auth admin access + mandatory TOTP MFA; storage buckets; encrypted
+  env/secrets setup for Cloudflare; Astro `@astrojs/cloudflare` hybrid SSR technical spike (one test route +
+  middleware security headers/nonce CSP); CI steps for lint/tsc/build/migration dry-run; confirm D19 adapter path.
+- **Dependencies**: Owner approval of D20/D21/D25/D30/M31; Cloudflare + Supabase account access; existing repo.
+- **Deliverables**: Supabase projects + migration repo structure; baseline SQL migrations + RLS tests; admin login
+  with MFA working on staging-only `/admin` shell; hybrid build spike deployed to protected staging; environment
+  and secrets documentation update.
+- **Acceptance criteria**: Staging build deploys with SSR route; anonymous access to admin returns login; admin
+  without MFA cannot access; RLS default-deny verified by automated tests; production keys absent from client
+  bundle; existing public build remains green.
+- **Tests**: `npm run build`, lint, tsc; SQL migration apply on fresh DB; RLS negative tests (anon read/write
+  denied on internal tables); auth/MFA login test; secret scan; staging noindex header test.
+- **Owner decisions required**: D20, D21, D25, D30, M31; confirm admin user list (M26 initial).
+- **Residual risks**: Cloudflare adapter/Pages Functions compatibility; Supabase region latency; cost plan
+  approval delay.
+- **Definition of Done**: All ACs pass; migrations reproducible; no secrets committed; staging protected and
+  noindexed; architecture docs updated; Owner review of foundation.
 
-### Tasks
-- Brand messaging and positioning finalized (AD-1 through AD-3)
-- Product structure defined: eight strategic categories (AD-10)
-- Sitemap and page hierarchy approved
-- Wireframes for all pages completed and reviewed
-- User journey maps for key flows (search, tour discovery, inquiry)
-- Content strategy and content matrix approved
-- Design system (colors, typography, components) approved
-- Mobile-first UX/navigation specification approved (AD-12)
-- Accessibility target confirmed (WCAG 2.2 AA approved; D16)
+### Sprint 8 — Product Data Model & Admin Catalog
+- **Goal**: Admin team can create, verify, approve, and publish real products with versioning and audit.
+- **Scope**: Full product schema migrations (versions, media, itinerary, inclusions, options, participant
+  categories, add-ons, pickup zones, FAQs, themes, cancellation policy link); suppliers CRUD (internal);
+  admin Product UI (list/filter by lifecycle, editor with validation, image upload to Storage with variants);
+  operational verification checklist; Owner approval + publish gate; product version history; audit logging;
+  staging seed data (clearly marked test data, never public).
+- **Dependencies**: Sprint 7; D34 storage; M25 supplier data; M34 approver.
+- **Deliverables**: Working admin catalog on staging; migrations; RLS/RPC for product lifecycle; publish checklist
+  enforcement; audit log entries.
+- **Acceptance criteria**: Content role can draft/submit but cannot verify/approve/publish; Operations can verify;
+  Owner can approve/publish; publishing a non-verified product is rejected by server; editing published critical
+  field creates new version without changing live version; every transition audited; media upload rejects invalid
+  file types/sizes and requires alt text.
+- **Tests**: RPC state-transition tests incl. forbidden transitions; RLS per-role matrix tests; file-upload
+  validation tests; audit log assertions; validation of required fields.
+- **Owner decisions required**: D34; M24/M25 supplier/product sample data; M34.
+- **Residual risks**: Product data entry effort by Owner/suppliers; image licensing/quality; schema change churn.
+- **DoD**: ACs + tests pass; staging walkthrough with Owner; no placeholder products publishable to public.
 
-### Exit Criteria
-- Product Owner signs off on brand, product structure, sitemap, wireframes, design system
-- All design decisions documented in DECISION_LOG.md
-- Content matrix complete with owners and due dates
+### Sprint 9 — Pricing, Availability & Inventory
+- **Goal**: Server-authoritative pricing and capacity management with concurrency-safe holds.
+- **Scope**: Pricing engine (participant categories, options, add-ons, pickup zone surcharge, tax display, integer
+  IDR, snapshot); `quote_booking` RPC; availability rules + exceptions + lazy capacity slot generation; admin
+  availability calendar (capacity, holds, confirmed, blackouts, overrides); inventory hold/release/consume logic
+  with row locking and invariant tests; setting for cut-off/advance window; product availability auto-hide rule.
+- **Dependencies**: Sprint 8 (product options/pricing); D27/D35 policy inputs (defaults acceptable for staging).
+- **Deliverables**: Pricing + availability RPCs/migrations; admin availability UI; unit/integration tests for
+  quote and capacity concurrency.
+- **Acceptance criteria**: Quote computed only server-side and matches DB; tampered client price ignored; no
+  oversell under concurrent hold creation (concurrency test); blackout blocks slot; cut-off enforced; hold expiry
+  releases capacity; admin override audited; published product with no future availability can be flagged
+  temporarily unavailable.
+- **Tests**: Property/unit tests for money math (rounding, min/max participants); concurrency test (parallel holds
+  against capacity 1); calendar edge cases (timezone Asia/Makassar, DST-free); RLS/RPC permission tests.
+- **Owner decisions required**: D27 (deadline), D35 (tax/rounding), M35; pricing/pm rules M24.
+- **Residual risks**: Availability rules complexity vs admin usability; timezone mistakes; capacity model needs
+  changes for multi-operator later.
+- **DoD**: ACs/tests pass; staging demo of quote + calendar + oversell prevention.
 
-## 4. Sprint 2 — Engineering Foundation
+### Sprint 10 — Public Catalog Migration, Search & Content Platform
+- **Goal**: Public website renders published products/categories from the database with full SEO compliance,
+  replacing static placeholder catalog.
+- **Scope**: SSR `/tours/`, `/tours/[slug]/`, `/categories/[slug]/` from published versions; 404/410 for
+  non-published; redirects table support; server-backed search/filter (or hybrid) with URL params (M18); dynamic
+  sitemap route; metadata/JSON-LD (`TouristTrip`/`Product`/`Offer`/`BreadcrumbList`); existing `audit-seo.mjs`
+  extended to platform; content pages (FAQ/legal) DB workflow with approval + noindex-until-approved; remove
+  sample Markdown dependency from public build path; media rendering with `srcset`/dimensions/alt; cache policy
+  + purge endpoint on publish.
+- **Dependencies**: Sprint 9 (pricing/availability for public price/CTA), Sprint 8 (published products), AD-19.
+- **Deliverables**: SSR catalog/category/detail pages on staging; dynamic sitemap; content page workflow; SEO
+  tests; redirect handling.
+- **Acceptance criteria**: Only `PUBLISHED` products are accessible/indexed; draft/verified/approved/unpublished
+  return 404/410 and absent from sitemap; category with zero published products not generated; metadata unique
+  and canonical trailing-slash; JSON-LD validates and uses only real approved fields (no fake ratings); images
+  have alt/dimensions; search filter works and canonicalizes filtered views; no placeholder prices/products in
+  public output.
+- **Tests**: SEO audit on built/SSR output; route status tests per lifecycle; structured-data validator; search
+  URL param tests; visual/CWV regression on catalog; link/canonical tests.
+- **Owner decisions required**: LR-15 category URL approval; M18 convention; M2/M24 real content (staging can use
+  clearly isolated test data that is never publicly deployed); D26 hints for Saved/Trips/Profile links.
+- **Residual risks**: SSR caching invalidation bugs; SEO regressions during migration; content not ready delays
+  public readiness (not engineering).
+- **DoD**: ACs/tests pass; SEO gate green; no sample/placeholder content in production-bound build.
 
-**Goal:** Git baseline, Astro project scaffold, technical foundation and engineering setup.
+### Sprint 11 — Booking Request & Admin Confirmation Engine
+- **Goal**: End-to-end booking request → admin verification → approval/rejection with state machine and holds.
+- **Scope**: Booking schema (bookings, participants, status history, holds, customers, access tokens); booking
+  form/flow on product detail (date/time/participants/add-ons/pickup/contact); server validation + quote match;
+  `create_booking_request` (T1), `admin_approve_booking` (T2), `admin_reject_booking` (T3), cancellation (T4);
+  idempotency keys; request expiry job (T5); guest booking status page (`/trips/{reference}` with email/token
+  verification); working inquiry endpoint `/api/inquiries` + WhatsApp/email CTAs; admin booking queue/detail;
+  booking notifications queued to outbox table (worker in Sprint 13; temporary staging-only log transport allowed
+  but not production launch).
+- **Dependencies**: Sprint 9 (capacity), Sprint 10 (product pages), Sprint 7 (auth/RBAC).
+- **Deliverables**: Booking flow, admin confirmation workflows, guest status page, inquiry API, tests.
+- **Acceptance criteria**: Payment cannot be initiated from `PENDING_CONFIRMATION`; admin approval creates hold
+  with deadline; reject/cancel release/no-hold correctly; race where slot fills before approval is rejected; guest
+  cannot view another booking (IDOR tests); duplicate submit returns same booking; all transitions audited; inquiry
+  is persisted and admin notified (real, no fake delivery); booking form accessible (WCAG 2.2 AA) and mobile 44px.
+- **Tests**: State transition matrix tests; idempotency tests; IDOR/rate-limit tests; form validation/accessibility
+  tests; inquiry delivery test; expiry job test.
+- **Owner decisions required**: Target admin response SLA (default 48h), D27 deadline, support contact copy.
+- **Residual risks**: Admin response discipline; spam booking volume; scope creep into payments (kept next sprint).
+- **DoD**: ACs pass on staging; admin UAT of request handling; docs/state machine unchanged or updated.
 
-### Technical Tasks
-- Initialize Git repository (once M12 resolved)
-- Initialize Astro project with React and Tailwind integrations
-- Configure TypeScript, Tailwind, CSS variables (design system tokens)
-- Set up ESLint, Prettier, Husky, lint-staged
-- Configure CI/CD pipeline for Cloudflare Pages
-- Establish branch strategy and commit conventions
-- Create `BaseLayout.astro` and `DefaultLayout.astro`
-- Set up content collections structure (`src/content/tours/`)
-- Configure Astro integrations (React, Tailwind, Image, Sitemap)
+### Sprint 12 — Payment Integration (Sandbox → Production-Ready)
+- **Goal**: Verified online payment that confirms bookings safely and idempotently.
+- **Scope**: `PaymentProvider` interface + Midtrans Snap implementation; payment_attempts/payment_events/
+  reconciliation_exceptions; `begin_payment_attempt` (T6/T15); Snap checkout page/redirect server-created
+  transaction; webhook endpoint with SHA-512 signature verification + raw body; `apply_payment_event` (T10–T13)
+  transactional confirmation + voucher creation hook; status API reconciliation job; failure/expiry/retry limits;
+  late-payment/excess exceptions; booking return page reading server status only; finance payments admin view.
+- **Dependencies**: Sprint 11 booking states; D22/M19 Midtrans sandbox credentials; D27 policy; D35 tax.
+- **Deliverables**: Sandbox payment flow with all normal/exception paths tested; webhook endpoint; reconciliation
+  job; admin payment view; payment tests.
+- **Acceptance criteria**: Server amount = booking total; tampered amount rejected; valid signed webhook confirms
+  exactly once; duplicate/replayed webhook no-op; invalid signature rejected; failed/expired/retry paths follow
+  state machine; late payment never revives booking; browser redirect alone never confirms; payment confirmation
+  and voucher issuance atomic; public key not exposed (CSP allowlist minimal).
+- **Tests**: Signature unit tests (valid/invalid/tampered); duplicate webhook idempotency; amount mismatch;
+  sandbox E2E happy path + failure + expire (sandbox); concurrency duplicate confirm; reconciliation job drift test.
+- **Owner decisions required**: D22/M19 merchant account & sandbox keys; D27 policy values; D35.
+- **Residual risks**: Gateway onboarding/KYC delay; production credentials availability; webhook network retries;
+  sandbox vs production behavior differences.
+- **DoD**: ACs pass in sandbox; reconciliation tested; security controls reviewed; production go-live checklist
+  documented (production keys only at Sprint 18).
 
-### Exit Criteria
-- `astro build` succeeds with zero errors
-- TypeScript typecheck passes (`tsc --noEmit`)
-- CI/CD pipeline runs on push
-- Preview deployment to Cloudflare Pages works
-- Repository structure matches REPO_STRUCTURE.md
+### Sprint 13 — Notification Outbox & E-Voucher System
+- **Goal**: Reliable transactional emails and automatic tracked e-vouchers.
+- **Scope**: Outbox worker (claim/lock/retry/backoff), Resend adapter + templates, delivery webhook handling,
+  notification admin view/resend; voucher schema + issuance inside confirmation transaction; voucher HTML/PDF +
+  private bucket; QR + public verification page (minimal data, rate-limited, noindex); `/voucher/{token}`;
+  booking status page download; resend/reissue/cancel/redemption (T22) admin actions; reminder scheduling
+  (H-2/H-1); WhatsApp click-to-chat CTAs with prefilled product context; template copy staging review.
+- **Dependencies**: Sprint 12 confirmation hook; D23/M22 sender domain/DNS; D29 voucher/reminder; D24 decision.
+- **Deliverables**: Email templates + outbox worker; voucher issuance/delivery/verify/redeem; admin voucher tools;
+  reminder job; notification monitoring.
+- **Acceptance criteria**: Every enqueued notification delivers or retries/alerts; duplicate events never produce
+  duplicate emails; confirmation email contains payment receipt + voucher link; voucher only exists for CONFIRMED
+  bookings and is unique per booking; verification page exposes minimal info and rate-limits; old voucher invalid
+  after reissue; redemption staff-only and idempotent; bounce updates status and alerts.
+- **Tests**: Outbox retry/backoff/idempotency tests; provider sandbox send tests; voucher unique constraint race
+  test; QR token verification tests; redeem duplicate tests; email link tests; reminder job tests.
+- **Owner decisions required**: D23/M22 (sender/domain), D29, D24; approved template copy; D32 contact details.
+- **Residual risks**: Deliverability (SPF/DKIM/DMARC setup), PDF generation runtime limits, email template approval
+  delays, malformed guest emails.
+- **DoD**: ACs pass staging with real provider sandbox; sample voucher/email reviewed by Owner; docs updated.
 
-## 5. Sprint 3 — Core UI & Navigation
+### Sprint 14 — Cancellation, Refund, Expiry & Exception Workflows
+- **Goal**: Operationally complete exception handling and finance reconciliation.
+- **Scope**: cancellation_policies schema + admin UI; `request_cancellation` (T18) with policy snapshot computation;
+  voucher cancellation; refunds workflow (finance approve/reject/processing/complete T19/T20/T21) incl. gateway
+  refund API and manual bank transfer proof; reschedule (T24) with atomic capacity transfer + voucher reissue;
+  mark completed/no-show (T22/T23); expiry sweep hardening; daily reconciliation + exception queue UI; settings
+  (thresholds/deadlines) admin; finance reports (bookings/payments/refunds/exceptions CSV); audit coverage.
+- **Dependencies**: Sprints 12–13; D28/M21 cancellation/refund policy; M27 threshold.
+- **Deliverables**: Refund & cancellation engine/UI; exception queue; reschedule; reports; tests.
+- **Acceptance criteria**: Refund computed from stored policy snapshot; cannot refund > captured; successful
+  refunds sum check enforced; unpaid cancellations need no refund; voucher cancelled immediately on cancellation;
+  rejected refund restores CONFIRMED with reissued voucher only when valid; manual refund requires proof/reference
+  and second-step confirmation; reschedule atomic (no partial capacity change); no-show/completed transitions
+  audited; exception queue surfaces all drift.
+- **Tests**: Policy calculation unit tests (boundaries), refund over-limit DB constraint test, refund idempotency,
+  reschedule concurrency, manual transfer workflow, permission matrix tests.
+- **Owner decisions required**: D28/M21 final policy + legal text; M27 threshold; refund receipt wording.
+- **Residual risks**: Policy ambiguity/edge cases; gateway refund API limits; manual transfer reconciliation
+  discipline.
+- **DoD**: ACs pass staging; finance UAT script completed; runbooks updated.
 
-**Goal:** Implement global navigation, search pill, and core UI components per AD-12.
+### Sprint 15 — Security, Privacy & Hardening
+- **Goal**: Close threat-model gaps and prove security, backup, and privacy readiness.
+- **Scope**: Implement/verify all `THREAT_MODEL.md` controls: rate limits, Turnstile on booking/inquiry, WAF rules,
+  login backoff, SSR nonce CSP + headers on all SSR routes, CSP allowlist review for Midtrans/Supabase, RLS/
+  Storage policy test suite in CI, secret scan + rotation procedure, PII redaction/logging, audit log review UI,
+  dependency audit, retention/anonymization jobs, privacy policy + terms published with Owner/legal content,
+  cookie/consent stance (cookieless analytics), backup restore drill, incident response runbook, staging access
+  hardening (Cloudflare Access/password, noindex, separate projects).
+- **Dependencies**: Sprints 7–14; M5/M6 legal text; M28/D33 retention; D31 analytics choice.
+- **Deliverables**: Security test suite + results; hardened headers/rate limits; privacy pages; restore-drill
+  evidence; incident runbook; dependency review.
+- **Acceptance criteria**: RLS test matrix 100% pass; no Critical/High threat items open; CSP has no unsafe-inline;
+  security headers present on SSR and static routes; Turnstile + rate limits block scripted spam; secrets absent
+  from client bundles/repo; restore from backup verified within RTO; privacy/terms approved and noindex removed
+  only after approval; retention jobs run; staging protected.
+- **Tests**: Automated security regression (authz, IDOR, injection, webhook replay, CSRF), ZAP/basic penetration
+  checklist, CSP violation browser sweep, backup restore drill, npm audit review, secret scanning.
+- **Owner decisions required**: D31, D33/M28, M5/M6/M13/M14; privacy/legal sign-off.
+- **Residual risks**: Legal review timing; third-party advisories; no professional pen-test unless Owner
+  commissions one (recommended before launch for payment platform).
+- **DoD**: Security checklist signed; restore drill recorded; no open Critical/High; docs updated.
 
-### Technical Tasks
-- Implement Global Search Pill (WHERE, WHEN, WHAT, WHO) — mobile and desktop
-- Implement Mobile Bottom Navigation: Discover, Explore, Saved, Trips, Profile
-- Implement Desktop Top Navigation
-- Implement iOS/Android safe area handling (CSS env())
-- Implement minimum 44px touch targets on all interactive elements
-- Ensure search and booking flows are unobstructed
-- Non-functional controls not represented as completed features
-- Create Header and Footer components
-- Create reusable UI components (Button, Card, Input, Accordion)
+### Sprint 16 — SEO, Content & Publication Readiness
+- **Goal**: Production-ready, Owner-approved catalog/content and complete SEO/discovery setup.
+- **Scope**: Owner-approved real products published through lifecycle (all required fields/media/meeting points/
+  itineraries/pricing/availability); final static content (home/about/FAQ/legal/contact, brand assets, PWA icons);
+  metadata/structured-data validation on production-bound build; dynamic sitemap full audit; Google Search Console
+  + Bing setup, analytics (Cloudflare Web Analytics), monitoring/alerts; redirects for any legacy URLs; OG images;
+  publication workflow rehearsal; content quality/SEO QA; noindex removal only for approved content.
+- **Dependencies**: Sprints 8–15; M1–M9, M11, M13–M16, M22, M24–M25; Owner content approval.
+- **Deliverables**: Approved production catalog/content; SEO/GSC/analytics configured (pre-launch verification);
+  final SEO audit evidence; publication checklist results.
+- **Acceptance criteria**: Only Owner-approved verified products published; zero placeholder content in
+  production-bound build; every indexable page has unique metadata/canonical; structured data valid; sitemap
+  contains only indexable public URLs; noindex applied only where intended (private/transactional/legal-if-needed);
+  robots.txt does not hide pages that need noindex; rich result/schema checks pass; image alt/optimization pass;
+  Search Console verification ready.
+- **Tests**: Production-mode SEO audit gate, structured-data test, sitemap diff, Lighthouse on key templates,
+  content QA checklist with Owner, broken-link scan, redirect tests.
+- **Owner decisions required**: Final catalog approval (M24/M34), legal/FAQ/contact (M4–M7, M22), brand assets
+  (M8/M9/M11/M16), indexing policy confirmation.
+- **Residual risks**: Content delays (main launch risk), SEO fluctuation post-launch, missing brand assets.
+- **DoD**: Owner signed content/publication checklist; SEO gate green on production-bound build.
 
-### Exit Criteria
-- Navigation works on all breakpoints (mobile, tablet, desktop)
-- Search pill renders and functions (UI only, search logic Sprint 4)
-- Bottom navigation works on mobile
-- Touch targets ≥ 44px verified
-- Safe areas handled correctly
-- No non-functional controls appear as completed
+### Sprint 17 — End-to-End QA, UAT & Operational Readiness
+- **Goal**: Prove the entire platform is launch-ready for customers, admins, and payments.
+- **Scope**: Full E2E test matrix on staging with Midtrans sandbox (all state transitions incl. failures/refunds/
+  late payments); cross-browser/device QA; WCAG 2.2 AA manual + automated audit across public + booking + admin;
+  Core Web Vitals on public and booking pages; load/abuse sanity; backup restore re-check; admin/ops/finance UAT
+  scripts with role accounts; SOP/training walkthroughs; launch runbook, rollback plan, incident contacts;
+  production configuration checklist prepared (env vars, domain, DNS, keys custody); dry-run go-live meeting.
+- **Dependencies**: Sprints 7–16; UAT participants (Owner/admin/finance/ops); sandbox credentials.
+- **Deliverables**: E2E test evidence; UAT sign-offs; updated runbooks; go-live checklist with owners; defect log
+  (no open blocker/critical); training completed.
+- **Acceptance criteria**: All Sprint 7–16 acceptance criteria re-verified end-to-end; all Critical/High defects
+  closed; payment sandbox E2E passes all states; notification delivery tracked; accessibility manual checks pass;
+  admin staff complete UAT tasks without engineering help; rollback procedure documented and feasible.
+- **Tests**: Playwright/browser E2E suite (public → booking → approve → pay → voucher → redeem → cancel/refund);
+  cross-browser; accessibility (axe + manual keyboard/SR); performance; security regression rerun; restore test.
+- **Owner decisions required**: UAT sign-off; launch go/no-go criteria confirmation; residual accepted risks.
+- **Residual risks**: Late defects; real device differences; staff readiness; third-party sandbox quirks.
+- **DoD**: Signed UAT; zero open blockers; launch checklist complete except deploy-day steps.
 
-## 6. Sprint 4 — Product Catalogue, Search & PWA
+### Sprint 18 — Production Cutover & Launch
+- **Goal**: Launch the full platform on `https://baligo.tours` with verified payments and monitoring.
+- **Scope**: Provision production secrets/keys (Owner custody), production Midtrans activation + small live
+  verification transaction + refund test per policy, DNS/Cloudflare production config, database migration to
+  production, publish approved catalog/content, run production smoke tests (public pages, booking flow, payment
+  webhook, emails, voucher verify/redeem, admin MFA, headers/CSP, sitemap/robots/Search Console, backups),
+  monitoring alerts on, launch gate sign-off.
+- **Dependencies**: Sprint 17; LR-22/LR-23 equivalents (Owner deployment authorization); production merchant
+  account live; production content published; legal/contact live.
+- **Deliverables**: Live platform; launch evidence report; post-launch monitoring plan; hypercare schedule.
+- **Acceptance criteria**: Production booking with real payment confirms, emails deliver, voucher verifies and
+  redeems; admin roles work; security headers/CSP active on production; sitemap/robots correct; Search Console
+  verified; no placeholder content; rollback plan ready; Owner written launch approval recorded.
+- **Tests**: Production smoke test list (all critical paths), live payment verification + refund, curl header
+  checks, webhook delivery check, backup check, monitoring alert test.
+- **Owner decisions required**: Final go-live authorization (Owner + Architect); production key custody; launch
+  communication.
+- **Residual risks**: Live payment edge cases; post-launch load; email deliverability warm-up; content fixes.
+- **DoD**: Launch gate signed; smoke tests passed; hypercare owner assigned; post-launch backlog initialized.
 
-**Goal:** Tour catalogue, search/filter functionality, and PWA implementation.
+## 4. Dependency Graph
 
-### Technical Tasks
-- Configure Astro content collection for tours (`src/content/tours/`)
-- Create `src/pages/tours.astro` listing page with filter bar
-- Create `src/pages/tours/[slug].astro` detail page
-- Create `TourCard.astro` reusable component
-- Implement search/filter functionality (client-side for static build)
-- Implement PWA: service worker registration (Workbox or custom)
-- Configure caching strategy (static assets, HTML, API responses)
-- Configure offline fallback and content
-- Add web app manifest with BaliGO branding
-- Configure CSP headers via Cloudflare Pages `_headers`
+```
+Sprint 7 (Foundation)
+  ├─▶ Sprint 8 (Products/Admin)
+  │      └─▶ Sprint 9 (Pricing/Availability)
+  │             └─▶ Sprint 10 (Public Catalog/SEO)
+  │                    └─▶ Sprint 11 (Booking Request/Admin)
+  │                           └─▶ Sprint 12 (Payments Sandbox)
+  │                                  └─▶ Sprint 13 (Notifications/Voucher)
+  │                                         └─▶ Sprint 14 (Cancel/Refund/Exceptions)
+  │                                                └─▶ Sprint 15 (Security/Privacy)
+  │                                                       └─▶ Sprint 16 (SEO/Content Launch)
+  │                                                              └─▶ Sprint 17 (E2E/UAT)
+  │                                                                     └─▶ Sprint 18 (Launch)
+  └─▶ (parallel) environment/CI hardening, test infrastructure, docs maintenance
+```
 
-### Content Tasks
-- Product Owner supplies tour Markdown files (frontmatter + body) for all eight categories
-- Placeholder images for tour cards
+External dependencies: Owner content/product/supplier data (critical path from Sprint 8), Midtrans merchant
+onboarding (must start by Sprint 7–8 to avoid Sprint 12 delay), DNS access for email domain (Sprint 12–13),
+legal review (Sprint 15–16), Cloudflare/Supabase billing approval (before Sprint 7).
 
-### Exit Criteria
-- Tour listing page renders all tours from collection with filters
-- Tour detail page renders correct content per slug
-- Search/filter works on static build
-- PWA installs on supported browsers (install prompt not required on every browser/device)
-- Service worker registers and caches assets
-- Offline fallback page works
-- CSP headers configured
-- 404 for invalid tour slugs
-
-## 7. Sprint 5 - Content Integration, SEO, Security & QA
-
-**Goal:** Content population, SEO, security hardening, accessibility, performance optimization.
-
-**Status (updated BGO-S5-CONTENT-SEO-03 + BGO-S5-PERF-04):** SEO meta, sitemap, robots, CSP, the technical content-integration structure, and the automated performance/accessibility audits are implemented and build-audited (see `QA_CHECKLIST.md` Sprint 5 results). Final content itself (tours, FAQ, legal, about story, contact details) remains blocked on Product Owner input (M2–M6, M8, M16); manual accessibility QA and real-device/field verification remain for Sprint 6.
-
-### Technical Tasks
-- Full content integration (replace all placeholders with final content) — **structure complete; final content blocked on PO (M2–M6)**
-- Add SEO meta tags (title, description, Open Graph) per page — ✅ done (all 14 pages, unique, build-audited; og:image pending M8)
-- Configure `sitemap.xml` and `robots.txt` generation — ✅ done (sitemap auto-generated; robots.txt static with `/offline/` disallowed)
-- Implement CSP headers via Cloudflare Pages `_headers` — ✅ done in source + build output + local browser verification (deployed behavior pending)
-- Performance audit and optimization (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — ✅ automated (BGO-S5-PERF-04): Lighthouse mobile+desktop on 5 routes — **CLS 0 everywhere**, desktop performance 100, mobile 91–97; LCP 2.6 s in lab-simulated 4G (0.1 s over target; unthrottled ~0.3–0.7 s); INP not lab-measurable (field metric) — TBT proxy 30–290 ms mobile; real-device field verification post-launch
-- Accessibility audit (WCAG 2.2 AA target; D16 approved) — ✅ automated (BGO-S5-PERF-04): axe-core 0 violations across all 15 routes; Lighthouse Accessibility 100 everywhere; **manual QA (screen reader, keyboard-only, real devices) still pending**
-- Security audit: no secrets, no user data, CSP configured — ✅ configured; deployed verification pending
-- Cross-browser testing preparation — pending
-
-### Content Tasks
-- Product Owner supplies all final content: tour descriptions, contact details, FAQ, legal text, about story, brand copy — **PENDING (M2, M3, M4, M5, M6, M8)**; placeholder shells exist and are `noindex`ed until approved
-
-### Exit Criteria
-- All pages have SEO meta tags — ✅ (build-audited)
-- Sitemap and robots.txt generated — ✅
-- Lighthouse scores meet targets (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — pending
-- Accessibility checklist passed (WCAG 2.2 AA) — pending
-- CSP headers active — ✅ in source/build; deployed behavior pending (D11)
-- No secrets or user data in build output — ✅ (verified; no backend, no analytics, no tracking)
-
-## 8. Sprint 6 — Launch Readiness
-
-**Goal:** Final QA, stakeholder review, production deployment.
-
-### Tasks
-- Full cross-browser testing (Chrome, Safari, Firefox, Edge)
-- Mobile device testing (iOS Safari, Android Chrome)
-- Touch targets ≥ 44px verified on devices
-- No horizontal scroll on mobile
-- Stakeholder review and sign-off
-- Production deployment to Cloudflare Pages
-- DNS configuration for `baligo.tours`
-- Post-launch monitoring setup
-
-### Exit Criteria
-- All content finalized and approved
-- Cross-browser testing passed
-- Mobile testing passed
-- Production deployment live at `https://baligo.tours`
-- Product Owner signs off on launch
-
-## 9. Dependencies
-
-### Internal Dependencies
-
-| Dependent Sprint | Depends On | Description |
-|-----------------|-----------|-------------|
-| Sprint 1 | Sprint 0 | Architecture and design system approved |
-| Sprint 2 | Sprint 1 | Product/design specifications approved |
-| Sprint 3 | Sprint 2 | Engineering foundation (Git, Astro, CI/CD) established |
-| Sprint 4 | Sprint 3 | Core UI/Navigation components ready |
-| Sprint 5 | Sprint 4 | Product catalogue, search, PWA functional |
-| Sprint 6 | Sprint 5 | Content, SEO, security, QA complete |
-
-### External Dependencies
-
-| Dependency | Purpose | Status | Risk |
-|------------|---------|--------|------|
-| Astro framework | Static site generator | Approved | Low |
-| React | UI interactivity islands | Approved | Low |
-| Tailwind CSS | Styling | Approved | Low |
-| Cloudflare Pages | Hosting/deployment | Approved (baseline) | Low |
-| GitHub | Version control, CI/CD | Approved | Low |
-| Content (copy, images, legal) | Page content | **MISSING** | High |
-| Brand assets (logo, colors) | Design system | **MISSING** | Medium |
-
-### Blockers
-- M12 (Repository name/GitHub org) blocks **Git initialization only** — Sprint 1 product/design work can proceed in parallel
-- M2 (Tour catalog) does **not** block structural templates — UI scaffolding uses clearly marked placeholders
-- Content delays: cannot complete Sprint 4–5 without tour copy, contact details, FAQ, legal text
-- Brand assets missing: cannot finalize design system without logo and approved colors
-
-## 10. Risks & Mitigations
+## 5. Cross-Sprint Risks & Mitigations
 
 | Risk | Impact | Likelihood | Mitigation |
 |------|--------|------------|------------|
-| Content delays | High | High | Content matrix tracks owners/due dates; placeholder content enables UI dev |
-| Scope creep (booking/payments) | High | Medium | Strict scope enforcement; future features explicitly excluded |
-| Design changes mid-sprint | Medium | Medium | Design system locked after Sprint 1 approval |
-| Cloudflare Pages configuration issues | Low | Low | Early spike in Sprint 2 to verify deployment |
-| PWA browser compatibility | Medium | Medium | Progressive enhancement; core features work without PWA |
+| Real product content not ready (M2/M24/M25) | Blocks catalog/public/publish and launch | High | Start content collection in Sprint 7; staging uses isolated test data only; Owner content owner assigned; no exposure of test data |
+| Payment gateway onboarding/KYC delay | Blocks Sprint 12 & launch | Medium | Initiate merchant account immediately after approval D22; abstract provider; build/test with sandbox |
+| Owner decisions D20–D35 delayed | Blocks sprint starts | Medium | Recommended defaults documented; time-box decisions per sprint; only consequential items escalated |
+| Scope expansion beyond AD-13..AD-21 | Timeline/quality risk | Medium | Change control via DECISION_LOG; no new features without Owner approval |
+| Security incident / data exposure | Severe | Low-Med | Threat model controls, RLS tests, MFA, audit, staging isolation, launch security gate |
+| Payment edge cases (late/duplicate) | Financial loss/disputes | Medium | Idempotency, reconciliation job, exception queue, manual finance workflow |
+| Small team operational capacity | Admin errors/SLA misses | Medium | SOPs, UAT, simple admin UX, automation for expiry/notifications |
+| Vendor outage (gateway/Supabase/Resend) | Service interruption | Low-Med | Documented runbooks, retries/outbox, status-page communication, backups |
+| SEO regression during migration | Traffic loss | Medium | SEO audit gate, staging comparison, redirects, Search Console monitoring |
+| Cloudflare adapter/hybrid compatibility | Sprint 7 delay | Medium | Early technical spike, fallback adapter path documented |
 
-## 11. Decisions Requiring Confirmation
+## 6. Launch Policy
 
-- [ ] Sprint start date
-- [ ] Product Owner availability for content review
-- [ ] Whether to add a dedicated content sprint before development
-- [ ] Proposed strategic direction: "BaliGO Curated Standard" internal quality framework
-- [ ] Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers (D19, Sprint 2)
+- **No public pre-launch deployment of the old static site or placeholder catalog** (AD-20). Staging is protected
+  (Cloudflare Access/password + noindex + separate data/keys).
+- Testing and residual QA proceed alongside development; production launch is a strict gate (Sprint 18) where all
+  blocker criteria in `docs/LAUNCH_READINESS.md` and `docs/QA_CHECKLIST.md` must pass.
+- Sprint 6 pre-launch launch-readiness items (LR-01..LR-24) are preserved as historical inputs; LR-01/LR-14
+  "sample catalog/indexing" options are no longer applicable — real approved catalog only.
+
+## 7. Decisions Requiring Confirmation
+
+See `docs/DECISION_LOG.md` §7: D20–D35, M5/M6/M13/M14/M21/M22/M24–M27/M31–M34, and Owner authorization to begin
+Sprint 7 in BUILD MODE after this PLAN MODE baseline is accepted.

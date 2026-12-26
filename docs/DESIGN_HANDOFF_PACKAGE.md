@@ -1,5 +1,10 @@
 # DESIGN_HANDOFF_PACKAGE.md — Design Handoff Package Index
 
+> **SCOPE UPDATE (BGO-ARCH-01, 2026-12-26):** References to AD-9 exclusions/disabled booking flows are historical;
+> **superseded by AD-13..AD-21** (AD-20). The full platform now includes active booking/payment/admin/e-voucher
+> flows. Design tokens, brand, navigation, and accessibility specifications remain valid; see
+> `docs/TECHNICAL_ARCHITECTURE.md` and `docs/PRODUCT_DATA_MODEL.md` for platform behavior.
+
 > Sprint 1 Product & Design Readiness deliverable. Complete design specification package for visual mockup creation and Owner visual approval.
 
 ## Status
@@ -66,7 +71,7 @@ This Design Handoff Package contains **10 specification documents** providing co
 | `docs/VISUAL_DIRECTION.md` | Brand visual direction, approved palette |
 | `docs/HERO_COPY_PROPOSALS.md` | Hero copy options (Option A recommended) |
 | `docs/ACCEPTANCE_CRITERIA.md` | S0-S6 criteria including S3-11, S3-12, S3-13 |
-| `docs/SPRINT_1_READINESS.md` | Sprint 1 plan with gates, DoR/DoD |
+| `SPRINT_1_READINESS.md` | Sprint 1 plan with gates, DoR/DoD |
 | `docs/DECISION_LOG.md` | All decisions AD-1..AD-12, D16..D19, PD-20, PD-21 |
 | `docs/MISSING_INFO_ASSUMPTIONS.md` | M1..M18 status, assumptions A1..A10 |
 
