@@ -4,10 +4,14 @@
 > Target platform: public product discovery (SEO-first), booking requests, admin verification, online payment,
 > customer notifications, and automatic e-vouchers — one end-to-end journey to production launch (AD-20).
 >
-> **Current status:** Architecture consolidation complete (`BGO-ARCH-01`, PLAN MODE — documentation only).
-> Implementation of the full platform roadmap has **not** started; Sprint 7 begins only after Owner approval of
-> the architecture baseline and Owner decisions (`docs/DECISION_LOG.md`). The existing Astro static site is the
-> UI/SEO foundation and is **not** a public pre-launch deployment.
+> **Current status:** `BGO-ARCH-01`, `BGO-S7-PREBUILD-01`, and `BGO-S7-DOCSYNC-01` are complete in **PLAN MODE —
+> documentation only**. Architecture baseline **D20/D21/D25/D30/D34 is Owner Approved**; implementation has **not
+> started** and **Sprint 7 BUILD MODE remains NOT AUTHORIZED**. Remaining gates before Sprint 7 implementation
+> include **M31 infrastructure cost/plan approval (NOT approved)**, **M26 initial admin identity/role designation**,
+> **staging access**, remaining business/vendor/legal decisions, and **separate explicit Owner authorization to
+> enter BUILD MODE**. **Production provisioning is excluded from Sprint 7** and requires separate Owner
+> authorization. The existing Astro static site remains the UI/SEO foundation and is **not** a public pre-launch
+> deployment.
 
 ## Quick Start (existing frontend)
 
