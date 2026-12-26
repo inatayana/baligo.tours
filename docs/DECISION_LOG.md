@@ -57,11 +57,12 @@ scope and are the governing baseline for all subsequent work.
 > authorize Sprint 7 BUILD MODE or production deployment.
 >
 > **Infrastructure cost strategy update (Owner Approved — BGO-S7-FREE-TIER-BASELINE-01):** **FREE-TIER-FIRST** is
-> the approved Sprint 7 infrastructure cost strategy: Supabase Free (Singapore) + Cloudflare Pages Free + GitHub
-> Free/included CI as the initial staging baseline (`docs/SPRINT7_FREE_TIER_BASELINE.md`). **Final service setup
-> remains subject to explicit Owner approval; any paid upgrade (Supabase Pro/PITR, Cloudflare Workers Paid, GitHub
-> paid plan/add-on) requires the documented upgrade triggers + decision process and explicit Owner approval before
-> any billing.** Free Tier does not provide automatic backups, PITR, uptime SLA, or guaranteed RPO/RTO.
+> the approved Sprint 7 infrastructure cost strategy: **Supabase Free (Singapore) + Cloudflare Pages Free + GitHub
+> Free/included CI** as the initial staging baseline; **target Rp0 (IDR 0 plan fees)**; **no billing, paid
+> add-ons, payment method, or automatic upgrade**. Detailed limits/upgrade triggers/process in
+> `docs/SPRINT7_FREE_TIER_BASELINE.md`. **Final service setup approval remains PENDING unless explicitly confirmed
+> by the Owner; any paid upgrade requires documented triggers + explicit Owner approval before any billing.** Free
+> Tier does not provide automatic backups, PITR, uptime SLA, or guaranteed RPO/RTO.
 
 ### 4a. Owner-Approved Architecture Decisions (D20, D21, D25, D30, D34)
 
@@ -138,12 +139,12 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
 | M23 | Tax treatment / invoice/receipt requirements | Pricing, receipts | Sprint 12/16 | Product Owner / accountant | Open (D35) |
 | M24 | Real product operational data per product (itinerary, duration, inclusions/exclusions, meeting/pickup, pricing, availability rules, images with rights) | Commercial listings | Sprint 8–10, 16 | Product Owner / suppliers | Open |
 | M25 | Supplier/operator verification data (identity, contacts, agreements, operational credentials) | Supplier records, verification checklist | Sprint 8 | Product Owner | Open |
-| M26 | Admin user list and role assignments | Admin accounts/RBAC | Sprint 7/8 | Product Owner | Open — **admin identity/role designation gate** (Sprint 7 bootstrap; production bootstrap later) |
+| M26 | Admin user list and role assignments | Admin accounts/RBAC | Sprint 7/8 | Product Owner | Open — **admin identity/role designation gate (G2)**. Policy prepared (BGO-S7-GATE-RESOLUTION-01): **`OWNER` is highest-authority role**; explicit account identity designation required; **mandatory TOTP MFA**; least-privilege roles; **actual account identity PENDING**; never invent emails or create accounts. |
 | M27 | Refund approval threshold / goodwill authority | Finance workflow | Sprint 14 | Product Owner | Open |
 | M28 | Data retention periods & privacy/DSAR process | Privacy compliance | Sprint 15 | Product Owner / legal | Open (D33) |
 | M29 | Voucher branding/design, reminder timing, redemption instructions copy | Voucher/notification templates | Sprint 13 | Product Owner | Open (D29) |
 | M30 | WhatsApp Business API budget decision | Automated messaging | Post-launch decision | Product Owner | Open (D24) |
-| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **FREE-TIER-FIRST strategy APPROVED** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota); **final service setup remains subject to explicit Owner approval; any paid upgrade requires triggers + explicit Owner approval** (`docs/SPRINT7_FREE_TIER_BASELINE.md`). No paid plan approved. |
+| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **FREE-TIER-FIRST strategy APPROVED** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota; **target Rp0**; **no billing/paid add-ons/automatic upgrade**); **final service setup approval PENDING unless explicitly confirmed by Owner**; any paid upgrade requires triggers + explicit Owner approval (`docs/SPRINT7_FREE_TIER_BASELINE.md`). No paid plan approved. |
 | M32 | Analytics tool & privacy consent decision | Analytics/Search Console | Sprint 16 | Product Owner | Open (D31) |
 | M33 | Customer account scope at launch | Saved/Trips/Profile scope | Sprint 10/16 | Product Owner | Open (D26) |
 | M34 | Product publication approval signatory (Owner or delegate) | Publish gate | Sprint 8 | Product Owner | Open |
@@ -179,6 +180,15 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
   setup and any paid upgrade remain subject to explicit Owner approval; no paid plan approved; Free Tier not
   production-approved; no automatic backups/PITR/RPO/RTO claims.** M26, G3, G4 remain OPEN; BUILD MODE NOT
   AUTHORIZED; production provisioning excluded. Documentation-only; no code/infrastructure/tests.
+- **BGO-S7-GATE-RESOLUTION-01 Sprint 7 Owner Gate Resolution Prep**: prepared gate-resolution detail without
+  entering BUILD MODE. **M26**: defined `OWNER` as highest-authority role; explicit account identity designation
+  required; mandatory TOTP MFA; least-privilege roles; actual account identity **PENDING**; no email invented and
+  no accounts created. **G3**: defined access prerequisites/secure credential handoff (never request secrets in
+  chat, commit secrets, or provision infrastructure) and staging/production separation; actual access verification
+  **PENDING**. **Final service setup**: documented FREE-TIER-FIRST baseline (Supabase Free Singapore + Cloudflare
+  Pages Free + GitHub Free), **target Rp0**, no billing/paid add-ons/automatic upgrade; **final setup approval
+  PENDING** (not approved). **G4 BUILD MODE remains OPEN / NOT AUTHORIZED**; production excluded. Documentation-only;
+  no code, dependencies, accounts, provisioning, migrations, merge, deployment, or production changes.
 
 ## 7. Sign-Off Required (Full Platform Baseline)
 
@@ -203,9 +213,11 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
 - [ ] D35 Tax/currency display
 - [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs per roadmap (M26 and M31 gates: M31 strategy approved, final service setup/paid upgrade still require Owner approval; M26 remains open)
 
-**Next gate:** D20/D21/D25/D30/D34 are Owner Approved; **M31 strategy is APPROVED — FREE-TIER-FIRST** (final
-Free Tier service setup requires explicit Owner approval; any paid upgrade requires triggers + explicit Owner
-approval; no paid plan approved). Remaining pending decisions: D22, D23, D24, D26–D29, D31–D33, D35. Open gates:
-**M26** admin identity/role designation, **G3** staging access & credential plan, **G4 Owner authorization to
-begin Sprint 7 in BUILD MODE** — Sprint 7 BUILD MODE is **NOT AUTHORIZED**. Production provisioning requires
-separate Owner authorization and a paid-upgrade decision (Free Tier not approved for production).
+**Next gate:** D20/D21/D25/D30/D34 are Owner Approved; **M31 strategy is APPROVED — FREE-TIER-FIRST** (Supabase
+Free Singapore + Cloudflare Pages Free + GitHub Free; target Rp0; no billing/paid add-ons/automatic upgrade).
+**Final Free Tier service setup approval is PENDING** unless explicitly confirmed by Owner; any paid upgrade
+requires triggers + explicit Owner approval; no paid plan approved. Remaining pending decisions: D22, D23, D24,
+D26–D29, D31–D33, D35. Open gates: **M26** admin identity/role designation (policy prepared; actual account identity
+PENDING), **G3** staging access & credential plan (access verification PENDING), **G4 Owner authorization to begin
+Sprint 7 in BUILD MODE** — Sprint 7 BUILD MODE is **NOT AUTHORIZED**. Production provisioning requires separate
+Owner authorization and a paid-upgrade decision (Free Tier not approved for production).

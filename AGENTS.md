@@ -57,7 +57,7 @@
 ### Product Owner
 - Owns product vision, scope, and prioritization
 - Approves all AD decisions and sprint deliverables
-- Provides missing information (M1–M35), resolves remaining pending decisions (D22, D23, D24, D26–D29, D31–D33, D35), and approves gates (final Free Tier service setup/paid upgrades, M26 admin identity; M31 FREE-TIER-FIRST strategy approved)
+- Provides missing information (M1–M35), resolves remaining pending decisions (D22, D23, D24, D26–D29, D31–D33, D35), and approves gates (final Free Tier service setup/paid upgrades, M26 admin identity; M31 FREE-TIER-FIRST strategy approved). **The Product Owner/Owner role is the highest authority in project governance; Owner designates all admin account identities (M26 PENDING) and only Owner can authorize paid billing/upgrades or production.**
 - Authorizes phase transitions (including Sprint 7 BUILD MODE and production launch)
 - Reviews and approves strategic direction, quality frameworks, catalog publication, and legal/policy content
 
@@ -83,7 +83,7 @@
 | Documentation Complete | Product Owner | Architecture baseline docs consistent, AD-1..AD-21 preserved/supersession documented |
 | Sprint 0–5 | Product Owner | Historical gates completed (see `docs/QA_CHECKLIST.md`) |
 | Full Platform Baseline Approval | Product Owner | BGO-ARCH-01 docs accepted; D20/D21/D25/D30/D34 Owner Approved (BGO-S7-DOCSYNC-01); remaining D22/D23/D24/D26–D29/D31–D33/D35 pending |
-| Sprint 7 Start (BUILD MODE) | Product Owner | Sprint 7 Pre-Build Package accepted; **separate BUILD MODE authorization (G4, OPEN)**; M31 FREE-TIER-FIRST strategy approved (final Free Tier staging service setup approval OPEN; paid upgrades require trigger process + explicit Owner approval, NOT approved); M26 admin identity/role designation (OPEN); G3 staging access (OPEN); production excluded |
+| Sprint 7 Start (BUILD MODE) | Product Owner | Sprint 7 Pre-Build Package accepted; **separate BUILD MODE authorization (G4, OPEN)**; M31 FREE-TIER-FIRST strategy approved (target Rp0; final Free Tier staging service setup PENDING; paid upgrades require trigger process + explicit Owner approval, NOT approved); M26 admin identity/role designation (OPEN; actual identity PENDING; OWNER highest authority; TOTP MFA required); G3 staging access (OPEN; actual access verification PENDING); production excluded |
 | Production Launch | Product Owner + Architect | Sprint 17 exit criteria + `docs/LAUNCH_READINESS.md` all blockers cleared; written authorization recorded |
 
 ## 6. Phase-Based Authorization
@@ -99,7 +99,7 @@
 | Sprints 15–17 | Security/privacy, SEO/content launch readiness, E2E/UAT | BUILD MODE per approved sprint |
 | Sprint 18 | Production cutover & launch | Owner + Architect launch authorization |
 
-**Current Phase**: BGO-ARCH-01, BGO-S7-PREBUILD-01, BGO-S7-DOCSYNC-01, BGO-S7-OWNER-GATE-CHECKLIST-01, BGO-S7-README-CORRECTION-01 and BGO-S7-FREE-TIER-BASELINE-01 complete (PLAN MODE, documentation only). D20/D21/D25/D30/D34 Owner Approved; **M31 FREE-TIER-FIRST strategy Owner Approved** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI baseline; limits/upgrade triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`; final Free Tier service setup and any paid upgrade require explicit Owner approval; no paid plan approved); pending decisions D22/D23/D24/D26–D29/D31–D33/D35; gates **M26 (OPEN)**, **G3 staging access (OPEN)**, **G4 BUILD MODE (OPEN — NOT AUTHORIZED)**; production provisioning excluded from Sprint 7 and requires separate Owner authorization; Free Tier not production-approved. Repository baseline: branch `feature/sprint3-core-ui-navigation`.
+**Current Phase**: BGO-ARCH-01, BGO-S7-PREBUILD-01, BGO-S7-DOCSYNC-01, BGO-S7-OWNER-GATE-CHECKLIST-01, BGO-S7-README-CORRECTION-01, BGO-S7-FREE-TIER-BASELINE-01 and BGO-S7-GATE-RESOLUTION-01 complete (PLAN MODE, documentation only). D20/D21/D25/D30/D34 Owner Approved; **M31 FREE-TIER-FIRST strategy Owner Approved** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free; **target Rp0**; no billing/paid add-ons/automatic upgrade; **final service setup approval PENDING**); pending decisions D22/D23/D24/D26–D29/D31–D33/D35; gates **M26 (OPEN — policy prepared; actual account identity PENDING; OWNER highest authority; mandatory TOTP MFA)**, **G3 staging access (OPEN — prerequisites defined; actual access verification PENDING)**, **G4 BUILD MODE (OPEN — NOT AUTHORIZED)**; production provisioning excluded from Sprint 7 and requires separate Owner authorization; Free Tier not production-approved. Repository baseline: branch `feature/sprint3-core-ui-navigation`.
 
 ## 7. Scope Control and Change Management
 

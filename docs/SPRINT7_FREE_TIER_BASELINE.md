@@ -14,18 +14,26 @@ Sprint 7 `M31` no longer proposes a paid Supabase Pro plan as the initial stagin
 is **zero-cost Free Tier first wherever technically feasible**, using the already-approved vendors (D20 Supabase,
 D21 Cloudflare, existing GitHub repository/CI):
 
-| Layer | Sprint 7 initial baseline | Cost |
-|-------|---------------------------|------|
-| Database / Auth / Storage | **Supabase Free** — PostgreSQL + Auth + Storage, **Singapore region** | $0 plan fee (Free limits apply) |
-| Frontend / edge hosting | **Cloudflare Pages Free** — static prerender + Pages Functions SSR spike | $0 plan fee (Free limits apply) |
-| Source control / CI | **GitHub Free** + included GitHub Actions quota | $0 plan fee (included quota limits apply) |
+| Layer | Sprint 7 initial baseline | Cost target |
+|-------|---------------------------|-------------|
+| Database / Auth / Storage | **Supabase Free** — PostgreSQL + Auth + Storage, **Singapore region** | Rp0 ($0 plan fee; Free limits apply) |
+| Frontend / edge hosting | **Cloudflare Pages Free** — static prerender + Pages Functions SSR spike | Rp0 ($0 plan fee; Free limits apply) |
+| Source control / CI | **GitHub Free** + included GitHub Actions quota | Rp0 ($0 plan fee; included quota limits apply) |
 
-**Strategy approval is not service-setup approval and not a paid-plan approval.**
-- **Final service setup** (creating the staging Free projects/accounts) remains subject to **explicit Owner
-  approval** (see `docs/SPRINT7_OWNER_GATE_CHECKLIST.md` G1/G3).
+**Strategy approval is not service-setup approval, not a paid-plan approval, and does not authorize billing.**
+- **Target cost: Rp0 (IDR 0 plan fees; provider Free Tier $0)** for the Sprint 7 initial baseline — **Supabase
+  Free (Singapore) + Cloudflare Pages Free + GitHub Free** — with **no billing, no paid add-ons, no payment
+  method, and no automatic upgrade**.
+- **Final service setup approval is PENDING** (not explicitly confirmed; no accounts/projects/resources created).
+  Creating the staging Free projects/accounts requires explicit Owner approval (see
+  `docs/SPRINT7_OWNER_GATE_CHECKLIST.md` G1/G3).
 - **Any paid upgrade** (Supabase Pro/PITR, Cloudflare Workers Paid, GitHub paid plan, any add-on) requires the
   upgrade process in §6 and **explicit written Owner approval before any payment method, billing, or plan change**.
-- **M26 (admin identity/roles), G3 (staging access & credentials), G4 (BUILD MODE)** remain **OPEN**.
+- **M26 (admin identity/roles), G3 (staging access & credentials), G4 (BUILD MODE)** remain **OPEN**. M26 policy:
+  `OWNER` is the highest-authority role; explicit account identity designation and mandatory TOTP MFA are required;
+  actual account identity is **PENDING** (no emails invented/no accounts created). G3 access prerequisites and secure
+  credential handoff are defined; actual access verification is **PENDING** (never request secrets in chat, commit
+  secrets, or provision infrastructure).
 - **BUILD MODE remains NOT AUTHORIZED.** Production provisioning remains excluded from Sprint 7.
 - A later production deployment **requires a separate paid-plan upgrade decision** (Free Tier is not approved as
   a production-grade booking/payment platform).
@@ -167,13 +175,14 @@ official GitHub pricing. Taxes/fees may apply; no estimates are commitments unti
 
 ## 7. Sprint 7 Gate Status (Updated)
 
-| Gate | Status after FREE-TIER-FIRST decision |
+| Gate | Status after FREE-TIER-FIRST decision / `BGO-S7-GATE-RESOLUTION-01` |
 |------|----------------------------------------|
-| M31 infrastructure cost strategy | **APPROVED — FREE-TIER-FIRST** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota). Final Free staging service setup still requires explicit Owner approval; any paid upgrade requires the §6 process and explicit Owner approval. |
-| M26 initial admin identity/roles | **OPEN** (unchanged — Owner must designate identities/roles; do not invent) |
-| G3 staging access & credential plan | **OPEN** (unchanged — required accounts/access, secure handover, environment separation) |
-| G4 BUILD MODE authorization | **OPEN** (unchanged — NOT AUTHORIZED; separate explicit Owner approval required) |
-| Production provisioning | **EXCLUDED from Sprint 7** — requires separate Owner authorization; Free Tier not approved for production |
+| M31 infrastructure cost strategy | **APPROVED — FREE-TIER-FIRST** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free; target Rp0; no billing/paid add-ons/automatic upgrade). |
+| Final service setup approval | **PENDING** — not explicitly confirmed; no accounts/projects/resources created; requires separate explicit Owner approval. |
+| M26 admin identity/roles | **OPEN** — policy prepared (`OWNER` highest authority; explicit account identity designation; mandatory TOTP MFA; least privilege); **actual account identity PENDING**; never invent emails/create accounts. |
+| G3 staging access & credentials | **OPEN** — prerequisites + secure credential handoff defined; **actual access verification PENDING**; never request secrets in chat/commit secrets/provision. |
+| G4 BUILD MODE authorization | **OPEN** — **NOT AUTHORIZED**; separate explicit Owner approval required. |
+| Production provisioning | **EXCLUDED from Sprint 7** — requires separate Owner authorization; Free Tier not approved for production; any paid upgrade requires §6 Owner approval. |
 
 ## 8. Non-Claims
 

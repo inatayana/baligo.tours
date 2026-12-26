@@ -5,17 +5,19 @@
 > customer notifications, and automatic e-vouchers — one end-to-end journey to production launch (AD-20).
 >
 > **Current status:** `BGO-ARCH-01`, `BGO-S7-PREBUILD-01`, `BGO-S7-DOCSYNC-01`, `BGO-S7-OWNER-GATE-CHECKLIST-01`,
-> `BGO-S7-README-CORRECTION-01`, and `BGO-S7-FREE-TIER-BASELINE-01` are complete in **PLAN MODE — documentation
-> only**. Architecture baseline **D20/D21/D25/D30/D34 is Owner Approved**; **M31 FREE-TIER-FIRST infrastructure
-> cost strategy is Owner Approved** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI baseline;
-> Free Tier limits/upgrade triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`; final Free Tier service setup
-> and any paid upgrade remain subject to explicit Owner approval; no paid plan approved). Implementation has **not
-> started** and **Sprint 7 BUILD MODE remains NOT AUTHORIZED**. Remaining open gates include **M26 initial admin
-> identity/role designation**, **staging access & credential plan (G3)**, remaining business/vendor/legal decisions,
-> **explicit Owner approval of final Free Tier staging service setup**, and **separate explicit Owner authorization
-> to enter BUILD MODE (G4)**. **Production provisioning is excluded from Sprint 7** and requires separate Owner
-> authorization; Free Tier is not production-approved. The existing Astro static site remains the UI/SEO foundation
-> and is **not** a public pre-launch deployment.
+> `BGO-S7-README-CORRECTION-01`, `BGO-S7-FREE-TIER-BASELINE-01`, and `BGO-S7-GATE-RESOLUTION-01` are complete in
+> **PLAN MODE — documentation only**. Architecture baseline **D20/D21/D25/D30/D34 is Owner Approved**; **M31
+> FREE-TIER-FIRST infrastructure cost strategy is Owner Approved** (**target Rp0**; Supabase Free Singapore +
+> Cloudflare Pages Free + GitHub Free; **no billing/paid add-ons/automatic upgrade**; Free Tier limits/upgrade
+> triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`). **Final Free Tier service setup approval is PENDING.**
+> Implementation has **not started** and **Sprint 7 BUILD MODE remains NOT AUTHORIZED**. Remaining open gates:
+> **M26 initial admin identity/role designation** (OPEN — policy prepared: `OWNER` highest authority, explicit
+> account identity designation + mandatory TOTP MFA; **actual account identity PENDING**), **G3 staging access &
+> credential plan** (OPEN — prerequisites/secure handoff defined; **actual access verification PENDING**), remaining
+> business/vendor/legal decisions, and **separate explicit Owner authorization to enter BUILD MODE (G4, OPEN)**.
+> **Production provisioning is excluded from Sprint 7** and requires separate Owner authorization; Free Tier is not
+> production-approved. The existing Astro static site remains the UI/SEO foundation and is **not** a public
+> pre-launch deployment.
 
 ## Quick Start (existing frontend)
 

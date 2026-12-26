@@ -65,12 +65,16 @@ directive and synchronized in `docs/DECISION_LOG.md` §4a by BGO-S7-DOCSYNC-01.
 | **D34** | Media Storage | **Supabase Storage**; **public product media separated from private voucher storage**. | Sprint 7 creates bucket/policy foundation only (`product-media`, `vouchers`) within Free Tier 1 GB storage / 50 MB upload limit; no full media upload workflow. Private voucher storage must deny anonymous access. |
 
 **FREE-TIER-FIRST infrastructure cost strategy (Owner Approved — BGO-S7-FREE-TIER-BASELINE-01)**: Sprint 7
-initial staging baseline is **Supabase Free (Singapore) + Cloudflare Pages Free + GitHub Free/included CI quota**.
+initial staging baseline is **Supabase Free (Singapore) + Cloudflare Pages Free + GitHub Free/included CI quota**;
+**target cost Rp0 (IDR 0 plan fees)**; **no billing, paid add-ons, payment method, or automatic upgrade**.
 Detailed limits (database/egress/storage/inactivity pause/no automatic backups/no PITR/Cloudflare Functions/GitHub
 CI), upgrade triggers, and the Owner-approval upgrade process are the single source of truth in
 `docs/SPRINT7_FREE_TIER_BASELINE.md`. **No paid plan, payment method, billing commitment, or paid add-on is
-approved; any paid upgrade requires explicit Owner approval. Final Free Tier staging service setup still requires
-explicit Owner approval. Free Tier is not approved for production and provides no uptime SLA/PITR/guaranteed RPO-RTO.**
+approved; any paid upgrade requires explicit Owner approval. Final Free Tier staging service setup approval remains
+PENDING unless explicitly confirmed by the Owner.** Free Tier is not approved for production and provides no
+uptime SLA/PITR/guaranteed RPO-RTO. **M26 policy (BGO-S7-GATE-RESOLUTION-01): `OWNER` is the highest-authority
+role; explicit account identity designation and mandatory TOTP MFA are required; actual account identity is
+PENDING (never invent emails/create accounts).**
 
 **Locked architecture context**: Astro + React + TypeScript + Tailwind (AD-6), Cloudflare (AD-7), static-first
 public content + hybrid SSR transactional layer (AD-8/AD-20/D21), Supabase PostgreSQL/Auth/Storage (D20/D25/D34),
@@ -156,9 +160,9 @@ products may be published or exposed publicly.*
 | G-2 | Authoritative docs present and reconciled (all 20 listed docs present; no missing source) | Architect | ✅ Verified for planning |
 | G-3 | D20/D21/D25/D30/D34 recorded as Owner Approved (this package §2) | Owner | ✅ Synchronized in `docs/DECISION_LOG.md` §4a and other governing docs by BGO-S7-DOCSYNC-01 (DR-1/DR-2 resolved) |
 | G-4 | **Owner authorization to begin Sprint 7 in BUILD MODE** | Owner | ⛔ NOT GRANTED |
-| G-5 | **M31 FREE-TIER-FIRST strategy** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota approved as cost strategy); **final Free Tier staging service setup requires explicit Owner approval; any paid upgrade requires triggers + explicit Owner approval** | Owner | ✅ Strategy APPROVED (BGO-S7-FREE-TIER-BASELINE-01); ⛔ final service setup approval OPEN; paid upgrades NOT approved |
-| G-6 | **M26 initial admin identity/role plan** — named staging test admin + production bootstrap owner (do not invent identities) | Owner | ⛔ Pending — required before creating real admin accounts; staging test identity must be explicitly designated |
-| G-7 | Staging resource/credential delivery plan agreed; accounts access available | Owner/Architect | Documented in §7; credentials not created in planning |
+| G-5 | **M31 FREE-TIER-FIRST strategy** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota; **target Rp0**; **no billing/paid add-ons/automatic upgrade**); **final Free Tier staging service setup PENDING** (requires explicit Owner approval); any paid upgrade requires triggers + explicit Owner approval | Owner | ✅ Strategy APPROVED (BGO-S7-FREE-TIER-BASELINE-01); ⏳ final service setup **PENDING**; paid upgrades NOT approved |
+| G-6 | **M26 initial admin identity/role plan** — `OWNER` highest-authority role; explicit account identity designation required; mandatory TOTP MFA; least-privilege roles; named staging test admin + production bootstrap owner designation (never invent emails/create accounts) | Owner | ⏳ **PENDING** — actual account identity not designated; required before creating real admin accounts |
+| G-7 | Staging access prerequisites/secure credential handoff agreed; actual access verification **PENDING** (never request secrets in chat, commit secrets, or provision infrastructure) | Owner/Architect | Prerequisites documented in §7; no accounts/credentials created; verification PENDING |
 | G-8 | Existing baseline checks green (can be re-verified at BUILD start: `npm run lint`, `npx tsc --noEmit`, `npm run build`) | Implementation agent | Not run in planning; status unknown until BUILD start |
 | G-9 | Confirmation no production provisioning/credentials allowed in Sprint 7 | Architect/Owner | ✅ Locked in this package |
 
@@ -340,10 +344,15 @@ Rules:
 ## 9. RLS, RBAC, Authentication, and Mandatory MFA
 
 ### 9.1 Supabase Auth admin foundation (D25)
+- **`OWNER` is the highest-authority role** in BaliGO (final authority for gates, product approval/publish, user/role
+  management, settings, audit access, sensitive refunds/production/upgrade authorization).
+- **Explicit account identity designation by Owner is required** for every admin account (including staging test
+  admin); **actual account identity is PENDING (M26)** — never invent emails/identities or create accounts in PLAN
+  MODE. Owner delivers designated identity via approved secure channel only; no secrets in chat/repo.
 - Identity via **Supabase Auth** email + password; **no open admin registration** (disable public sign-up in Auth
   settings; verify no self-service account creation path exists; document the configuration step in setup guide).
 - Admin accounts are provisioned by Owner/admin process; `admin_users` row links `auth.users.id` to a role and
-  `is_active=true`.
+  `is_active=true`; **mandatory TOTP MFA** before any admin access (see below). No shared accounts.
 - **Mandatory TOTP MFA** for all admin access:
   - Enroll TOTP factor and verify before any `/admin` access is granted;
   - Server-side session validation must require verified MFA assurance level (AAL2) in addition to a valid session;
@@ -392,12 +401,17 @@ not created until Sprints 11–14.
 
 ### 9.3 Initial privileged account bootstrap (explicit)
 - No public sign-up and no hard-coded credentials in repo/seed migrations.
-- **Staging test admin**: Owner designates a staging-only test identity/email address (M26) delivered via secure
-  channel; agent creates/invites account via documented Owner-controlled step (Supabase dashboard/Auth admin or
-  local CLI in staging only), enrolls TOTP, inserts `admin_users` row with role via documented SQL/admin step.
-  Temporary test credentials are not committed and are revoked/rotated before any later release.
-- **Production bootstrap**: **not performed in Sprint 7**; Owner designates production initial OWNER (M26) and
-  follows the documented bootstrap procedure under separate production authorization.
+- **Initial privileged account bootstrap / M26 (PENDING identity):** no public sign-up; no hard-coded credentials;
+  **Owner role is highest authority**. Actual staging test admin identity is **PENDING** — Owner must explicitly
+  designate a named identity/email via an approved secure channel; agent must never invent an email or create an
+  account in PLAN MODE. Once designated and approved in BUILD MODE, the staging test account requires **mandatory
+  TOTP MFA** before `/admin` access and least-privilege role assignment.
+- **Staging test admin**: only after explicit identity designation and approval — Owner designates a staging-only
+  test identity/email address (M26) delivered via secure channel; agent creates/invites account via documented
+  Owner-controlled step (Supabase dashboard/Auth admin or local CLI in staging only), enrolls TOTP, inserts
+  `admin_users` row with least-privilege role via documented SQL/admin step. No email/invite is created now.
+- **Production bootstrap**: **not performed in Sprint 7**; Owner designates production initial OWNER (M26,
+  designation **PENDING**) and follows the documented bootstrap procedure under separate production authorization.
 - **Local development**: may use a local-only test user created by a local seed/script that is explicitly marked
   local-only and never migrates to staging/production.
 - Bootstrap and recovery steps must be documented in `SPRINT7_SETUP_GUIDE.md` (planned Sprint 7 deliverable under `docs/`, not yet created); any deviation must be escalated.
@@ -710,7 +724,7 @@ taken. Do not proceed on the blocked path until written direction is received.
 |---|----------------|------------------------|
 | 1 | Approved technical baseline recorded (D20/D21/D25/D30/D34 as Owner Approved in §2) | ✅ Recorded in package |
 | 2 | D20/D21/D25/D30/D34 consistent across docs | ✅ Consistent — synchronized by BGO-S7-DOCSYNC-01 (`DECISION_LOG.md` §4a, `TECHNICAL_ARCHITECTURE.md`, `SPRINT_PLAN.md`, governing docs); remaining decisions pending |
-| 3 | M31 cost/plan review addressed for requested provisioning | ✅ **FREE-TIER-FIRST strategy APPROVED** (BGO-S7-FREE-TIER-BASELINE-01); ⛔ final Free Tier staging service setup approval + any paid upgrade approval remain OPEN Owner gates (§5 G-5, §16.3; `docs/SPRINT7_FREE_TIER_BASELINE.md`) |
+| 3 | M31 cost/plan review addressed for requested provisioning | ✅ **FREE-TIER-FIRST strategy APPROVED** (target Rp0; no billing/paid add-ons/automatic upgrade; BGO-S7-FREE-TIER-BASELINE-01); ⏳ **final Free Tier service setup approval PENDING**; any paid upgrade requires Owner approval (§5 G-5, §16.3; `docs/SPRINT7_FREE_TIER_BASELINE.md`) |
 | 4 | M26 admin bootstrap plan explicit | ✅ Bootstrap/recovery plan documented (§9.3); ⛔ actual Owner-designated identities pending |
 | 5 | Sprint 7 scope/exclusions reviewed | ✅ §4 (in-scope vs explicit exclusions vs later dependencies) |
 | 6 | Architecture/schema/state-machine/security references coherent | ✅ Cross-referenced and checked; contradictions listed in §1.3 and §16 |
@@ -736,18 +750,22 @@ approved (service setup/paid upgrades remain Owner gates); M26, G3, G4 remain op
 - **Sprint 7 BUILD MODE**: **NOT AUTHORIZED**. This package does not authorize application coding, dependency
   installation, infrastructure provisioning, Supabase/Cloudflare resource creation, secret creation, migration
   execution against hosted environments, deployment, merge, public preview, or launch.
-- **Decision Log**: Updated by BGO-S7-FREE-TIER-BASELINE-01 — `docs/DECISION_LOG.md` records D20/D21/D25/D30/D34
-  Owner Approved and **M31 FREE-TIER-FIRST strategy approved** (final Free service setup and any paid upgrade
-  remain subject to explicit Owner approval; no paid plan approved). M26, G3, G4 remain OPEN; BUILD MODE NOT
-  AUTHORIZED. See `docs/SPRINT7_FREE_TIER_BASELINE.md` for Free Tier limits, upgrade triggers, and upgrade process.
-  No application implementation, provisioning, or tests were performed.
+- **Decision Log**: Updated by BGO-S7-FREE-TIER-BASELINE-01 and BGO-S7-GATE-RESOLUTION-01 — `docs/DECISION_LOG.md`
+  records D20/D21/D25/D30/D34 Owner Approved and **M31 FREE-TIER-FIRST strategy approved** (target Rp0; no billing/
+  paid add-ons/automatic upgrade; **final Free service setup approval PENDING**; any paid upgrade requires explicit
+  Owner approval; no paid plan approved). M26 (actual account identity **PENDING**; `OWNER` highest authority;
+  mandatory TOTP MFA), G3 (actual access verification **PENDING**), G4 remain OPEN; BUILD MODE NOT AUTHORIZED. See
+  `docs/SPRINT7_FREE_TIER_BASELINE.md` and `docs/SPRINT7_OWNER_GATE_CHECKLIST.md`. No application implementation,
+  provisioning, or tests were performed.
 - **Production**: Not provisioned, configured, or deployed; excluded from Sprint 7.
 - **Next required Owner actions**:
-  1. Review and accept `docs/SPRINT7_PREBUILD_PACKAGE.md`.
-  2. Approve final Free Tier staging service setup and provide M26 admin identity/role designations; any paid
-     upgrade requires separate trigger-based proposal + explicit Owner approval (no paid plan approved).
-  3. Authorize (separately) the decision-log/document sync for DR-1/DR-2 if desired.
-  4. Explicitly authorize Sprint 7 BUILD MODE; only then may an implementation agent begin §6 in the order in §17.
+  1. Review and accept `docs/SPRINT7_PREBUILD_PACKAGE.md` and `docs/SPRINT7_OWNER_GATE_CHECKLIST.md`.
+  2. Explicitly approve final Free Tier staging service setup (PENDING; Supabase Free Singapore + Cloudflare Pages
+     Free + GitHub Free; target Rp0), provide M26 admin identity/role designation (PENDING; `OWNER` highest
+     authority; TOTP MFA), and confirm G3 access plan/verification (PENDING).
+  3. Any paid upgrade requires separate trigger-based proposal + explicit Owner approval (no paid plan approved).
+  4. Explicitly authorize Sprint 7 BUILD MODE (G4 OPEN); only then may an implementation agent begin §6 in the
+     order in §17.
 
 **Stopping point**: Pre-build package delivered. Do not begin Sprint 7 implementation until explicit Owner
 authorization is recorded.
