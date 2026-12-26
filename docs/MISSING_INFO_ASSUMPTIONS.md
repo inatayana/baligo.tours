@@ -34,12 +34,12 @@
 | M23 | Tax treatment (PPN), invoice/receipt requirements | Pricing/receipts | Sprint 12/16 | Product Owner / accountant | Open (D35) |
 | M24 | Real product operational data per product: descriptions, images with rights, itinerary, duration, inclusions/exclusions, meeting/pickup, pricing, participant rules, availability schedule/capacity, cancellation policy | Commercial listings | Sprint 8–10, 16 | Product Owner / verified suppliers | Open |
 | M25 | Supplier/operator verification data: identity, contacts, agreements, operational credentials/permits, service areas | Supplier records + operational verification | Sprint 8 | Product Owner | Open |
-| M26 | Admin user list and role assignments (Owner/Admin/Operations/Finance/Content/Support) | Admin accounts/RBAC | Sprint 7–8 | Product Owner | Open |
+| M26 | Admin user list and role assignments (Owner/Admin/Operations/Finance/Content/Support) | Admin accounts/RBAC | Sprint 7–8 | Product Owner | Open — **admin identity/role designation gate (G2)** |
 | M27 | Refund approval threshold and goodwill authority | Finance workflow | Sprint 14 | Product Owner | Open |
 | M28 | Data retention periods and privacy/DSAR process | Privacy compliance | Sprint 15 | Product Owner / legal | Open (D33) |
 | M29 | Voucher branding/design, reminder timing, redemption instructions copy | Voucher/notification templates | Sprint 13 | Product Owner | Open (D29) |
 | M30 | WhatsApp Business API budget decision | Automated WhatsApp | Post-launch decision | Product Owner | Open (D24) |
-| M31 | Supabase/Cloudflare plan and billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **Open — provisioning gate; NOT approved** (D20/D30 architecture approval does not approve M31) |
+| M31 | Supabase/Cloudflare plan and billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **FREE-TIER-FIRST strategy APPROVED** (BGO-S7-FREE-TIER-BASELINE-01: Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI baseline). **Final Free Tier staging service setup remains subject to explicit Owner approval; any paid upgrade requires triggers + explicit Owner approval; no paid plan approved.** See `docs/SPRINT7_FREE_TIER_BASELINE.md`. |
 | M32 | Analytics tool and privacy/consent decision | Analytics/Search Console | Sprint 16 | Product Owner | Open (D31) |
 | M33 | Customer account scope at launch | Saved/Trips/Profile functionality | Sprint 10/16 | Product Owner | Open (D26) |
 | M34 | Product publication approval signatory (Owner or delegate) | Publication gate | Sprint 8 | Product Owner | Open |
@@ -74,13 +74,14 @@
 ## 3. Owner Decisions — Approved Baseline & Pending Summary
 
 See `docs/DECISION_LOG.md` §4 for the full register. **D20, D21, D25, D30, D34 are Owner Approved** (explicit Owner
-directive, recorded via BGO-S7-DOCSYNC-01); all other rows remain pending/Open. **M31 cost/plan approval remains
-Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 architecture is approved.
+directive, recorded via BGO-S7-DOCSYNC-01); all other rows remain pending/Open. **M31 FREE-TIER-FIRST strategy is
+APPROVED** (`docs/SPRINT7_FREE_TIER_BASELINE.md`); **final Free Tier staging service setup and any paid upgrade
+remain subject to explicit Owner approval; no paid plan is approved.** M26 remains Open.
 
 | ID | Decision | Recommended | Status |
 |----|----------|-------------|--------|
-| D20 | Backend/database platform | Supabase PostgreSQL, Singapore, Pro proposed plan | **Owner Approved** — M31 cost/plan gate pending |
-| D21 | Hybrid rendering on Cloudflare | Astro Hybrid + prerender evergreen + justified SSR on Cloudflare Pages | **Owner Approved** |
+| D20 | Backend/database platform | Supabase PostgreSQL, Singapore; initial staging on **Supabase Free** (FREE-TIER-FIRST); Pro is paid upgrade target | **Owner Approved** — M31 strategy approved (Free baseline); final service setup/paid upgrade require Owner approval |
+| D21 | Hybrid rendering on Cloudflare | Astro Hybrid + prerender evergreen + justified SSR on Cloudflare Pages (Pages Free staging baseline) | **Owner Approved** |
 | D22 | Payment gateway | Midtrans Snap | Open — pending Owner |
 | D23 | Transactional email provider + sender | Resend + `bookings@baligo.tours` | Open — pending Owner |
 | D24 | WhatsApp Business API automation | Defer; click-to-chat now | Open — pending Owner |
@@ -89,7 +90,7 @@ Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 
 | D27 | Payment policy | Full payment; 24h deadline; 3 retries; threshold TBD | Open — pending Owner |
 | D28 | Cancellation/refund/reschedule policy | Framework in PAYMENT_AND_REFUND_FLOW §6 | Open — pending Owner/legal |
 | D29 | Voucher/reminder defaults | Standard template; H-2/H-1 reminders | Open — pending Owner |
-| D30 | Jobs/backups/RPO-RTO | pg_cron and/or Edge Functions; PITR; weekly encrypted export; RPO ≤15m/RTO ≤4h objectives (not verified achievements) | **Owner Approved** — M31 gate pending; targets unverified |
+| D30 | Jobs/backups/RPO-RTO | pg_cron and/or Edge Functions; PITR; weekly encrypted export; RPO ≤15m/RTO ≤4h objectives (not verified achievements; **Free Tier has no automatic backups/PITR**) | **Owner Approved** — Free baseline uses weekly encrypted export; PITR/daily backups require paid upgrade + Owner approval; targets unverified |
 | D31 | Analytics/monitoring | Cloudflare Web Analytics + GSC; Sentry optional | Open — pending Owner |
 | D32 | Business contact/sender identity | Owner-supplied | Open — pending Owner |
 | D33 | Data retention/privacy | Defaults in DATABASE_SCHEMA §12; legal review | Open — pending Owner/legal |
@@ -107,7 +108,7 @@ Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 
 5. **Brand/assets** (M8/M9/M16/M17): logo, og:image, PWA icons, final palette approval, offline copy.
 6. **Commerce policy** (M19/M20/M21/M23/M27): gateway account, payment deadline/deposit, refund tiers/threshold,
    tax/receipts.
-7. **Access/infrastructure** (M26/M31): admin users/roles, Supabase/Cloudflare plan approval, DNS access.
+7. **Access/infrastructure** (M26/M31): admin users/roles; M31 FREE-TIER-FIRST strategy approved (final Free staging service setup/paid upgrades require Owner approval), DNS access.
 
 ## 5. Dependencies Clarification
 
@@ -116,18 +117,20 @@ Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 
 - **M24/M25** block Sprint 8–10 real-data testing and Sprint 16 publication; staging must use clearly isolated
   test data that is never exposed publicly.
 - **M19** must be initiated early (Sprint 7–8) because merchant onboarding can take time and blocks Sprint 12.
-- **M31** blocks Sprint 7 hosted staging provisioning and remains **Open — cost/plan approval NOT approved**;
-  **M26** remains Open as an admin identity/role designation gate. D20/D21/D25/D30/D34 architecture decisions are
-  Owner Approved, but BUILD MODE, staging access, and production provisioning are separate gates and are not
-  authorized by this document. Remaining business/legal/vendor decisions (D22, D23, D24, D26–D29, D31–D33, D35)
-  cannot be assumed.
+- **M31** strategy is **FREE-TIER-FIRST approved**; final Free Tier staging service setup and any paid upgrade
+  remain subject to explicit Owner approval (no paid plan approved; Free Tier has no automatic backups/PITR and is
+  not production-approved). **M26** remains Open as an admin identity/role designation gate. D20/D21/D25/D30/D34
+  architecture decisions are Owner Approved, but final service setup, BUILD MODE, staging access, and production
+  provisioning are separate gates and are not authorized by this document. Remaining business/legal/vendor
+  decisions (D22, D23, D24, D26–D29, D31–D33, D35) cannot be assumed.
 
 ## 6. Open Questions for Product Owner (Updated)
 
 1. Confirm commercial model details: who supplies/operates each product, any own-operated tours, supplier
    responsibility/confirmation process?
 2. Resolve pending decisions D22, D23, D24, D26–D29, D31–D33, D35 (D20/D21/D25/D30/D34 already Owner Approved)
-   or specify alternatives; approve M31 cost/plan and designate M26 admin identities before provisioning.
+   or specify alternatives; approve final Free Tier staging service setup (M31 FREE-TIER-FIRST strategy already
+   approved; any paid upgrade requires separate approval) and designate M26 admin identities before provisioning.
 3. Confirm payment policy (deposit/full, deadline, accepted methods, fee treatment) and refund/cancellation policy.
 4. Confirm launch catalog scope (which products at launch) and content/approval owner.
 5. Supply business contact details, WhatsApp number, business email, domain/DNS access.
@@ -147,12 +150,12 @@ Open and is NOT approved**; M31 remains a provisioning gate even though D20/D30 
 | Business contact/DNS not supplied | Inquiry/email delivery blocked | Medium | Track M22; use staging provider domain until production domain verified |
 | Policy decisions delayed (D27/D28) | Blocks config/templates/refunds | Medium | Use recommended defaults for staging; final values required before production |
 | Brand assets delayed | Degraded SEO/PWA/visual | Medium | Placeholders remain honestly labeled; og:image/icons before launch |
-| Remaining pending Owner decisions (D22, D23, D24, D26–D29, D31–D33, D35) or M31/M26 gates delayed | Blocks specific sprints/provisioning | Medium | D20/D21/D25/D30/D34 locked; time-box decisions; escalate only consequential items with recommendations |
+| Remaining pending Owner decisions (D22, D23, D24, D26–D29, D31–D33, D35) or M26/G3/G4 gates or final Free Tier service setup delayed | Blocks specific sprints/provisioning | Medium | D20/D21/D25/D30/D34 + FREE-TIER-FIRST strategy locked; time-box decisions; escalate only consequential items with recommendations; no paid upgrade without Owner approval |
+| Free Tier limits/pause/no automatic backups/no PITR | Data loss risk, staging unavailability, blocked sprint | Medium | Monitor usage; weekly encrypted logical export; follow upgrade triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`; no claim of production-grade uptime/PITR/RPO/RTO |
 
 ## 8. Sign-Off Required
 
 - [ ] AD-13..AD-21 acknowledged as governing platform scope (AD-9 superseded)
-- [x] D20/D21/D25/D30/D34 architecture decisions Owner Approved (recorded BGO-S7-DOCSYNC-01); remaining decisions
-  D22, D23, D24, D26–D29, D31–D33, D35 pending; M31/M26 gates remain open (M31 NOT approved)
+- [x] D20/D21/D25/D30/D34 architecture decisions Owner Approved (recorded BGO-S7-DOCSYNC-01); **M31 FREE-TIER-FIRST strategy Owner Approved** (BGO-S7-FREE-TIER-BASELINE-01); remaining decisions D22, D23, D24, D26–D29, D31–D33, D35 pending; final Free Tier service setup/paid upgrades require explicit Owner approval; M26/G3/G4 remain OPEN gates
 - [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs scheduled/provided per roadmap
-- [ ] Authorization to begin Sprint 7 (BUILD MODE) — **NOT AUTHORIZED** (requires separate Owner approval after pre-build package acceptance and gates M31/M26/staging access); production provisioning excluded from Sprint 7
+- [ ] Authorization to begin Sprint 7 (BUILD MODE) — **NOT AUTHORIZED** (requires separate Owner approval after pre-build package acceptance, final Free Tier service setup approval, and gates M26/G3); production provisioning excluded from Sprint 7

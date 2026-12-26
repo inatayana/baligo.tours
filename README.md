@@ -4,14 +4,18 @@
 > Target platform: public product discovery (SEO-first), booking requests, admin verification, online payment,
 > customer notifications, and automatic e-vouchers — one end-to-end journey to production launch (AD-20).
 >
-> **Current status:** `BGO-ARCH-01`, `BGO-S7-PREBUILD-01`, and `BGO-S7-DOCSYNC-01` are complete in **PLAN MODE —
-> documentation only**. Architecture baseline **D20/D21/D25/D30/D34 is Owner Approved**; implementation has **not
-> started** and **Sprint 7 BUILD MODE remains NOT AUTHORIZED**. Remaining gates before Sprint 7 implementation
-> include **M31 infrastructure cost/plan approval (NOT approved)**, **M26 initial admin identity/role designation**,
-> **staging access**, remaining business/vendor/legal decisions, and **separate explicit Owner authorization to
-> enter BUILD MODE**. **Production provisioning is excluded from Sprint 7** and requires separate Owner
-> authorization. The existing Astro static site remains the UI/SEO foundation and is **not** a public pre-launch
-> deployment.
+> **Current status:** `BGO-ARCH-01`, `BGO-S7-PREBUILD-01`, `BGO-S7-DOCSYNC-01`, `BGO-S7-OWNER-GATE-CHECKLIST-01`,
+> `BGO-S7-README-CORRECTION-01`, and `BGO-S7-FREE-TIER-BASELINE-01` are complete in **PLAN MODE — documentation
+> only**. Architecture baseline **D20/D21/D25/D30/D34 is Owner Approved**; **M31 FREE-TIER-FIRST infrastructure
+> cost strategy is Owner Approved** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI baseline;
+> Free Tier limits/upgrade triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`; final Free Tier service setup
+> and any paid upgrade remain subject to explicit Owner approval; no paid plan approved). Implementation has **not
+> started** and **Sprint 7 BUILD MODE remains NOT AUTHORIZED**. Remaining open gates include **M26 initial admin
+> identity/role designation**, **staging access & credential plan (G3)**, remaining business/vendor/legal decisions,
+> **explicit Owner approval of final Free Tier staging service setup**, and **separate explicit Owner authorization
+> to enter BUILD MODE (G4)**. **Production provisioning is excluded from Sprint 7** and requires separate Owner
+> authorization; Free Tier is not production-approved. The existing Astro static site remains the UI/SEO foundation
+> and is **not** a public pre-launch deployment.
 
 ## Quick Start (existing frontend)
 
@@ -86,12 +90,14 @@ pre-platform MVP and are superseded where they conflict with AD-13..AD-21 / the 
 
 ## Approval & Next Step
 
-1. Owner-approved architecture baseline: D20/D21/D25/D30/D34 (recorded in `docs/DECISION_LOG.md` §4a). Remaining
-   decisions D22, D23, D24, D26–D29, D31–D33, D35 remain pending; M31 (infrastructure cost/plan) and M26
-   (admin identity/role) remain open gates — M31 is NOT approved.
+1. Owner-approved architecture baseline: D20/D21/D25/D30/D34 (recorded in `docs/DECISION_LOG.md` §4a) and
+   **M31 FREE-TIER-FIRST strategy** (Supabase Free + Cloudflare Pages Free + GitHub Free/CI baseline; final Free
+   Tier staging service setup and any paid upgrade require explicit Owner approval; no paid plan approved).
+   Remaining decisions D22, D23, D24, D26–D29, D31–D33, D35 remain pending; M26 and G3/G4 remain open gates.
 2. Owner resolves/schedules missing information (content, legal, gateway merchant account, contacts, admin users).
-3. Owner reviews the Sprint 7 Pre-Build Package (`docs/SPRINT7_PREBUILD_PACKAGE.md`); Sprint 7 remains local +
-   protected staging only after gates, with production provisioning excluded.
+3. Owner reviews the Sprint 7 Pre-Build Package (`docs/SPRINT7_PREBUILD_PACKAGE.md`) and Owner Gate Checklist
+   (`docs/SPRINT7_OWNER_GATE_CHECKLIST.md`); Sprint 7 remains local + protected Free Tier staging only after
+   final service setup approval and gates, with production provisioning excluded.
 4. Owner separately authorizes Sprint 7 (Platform Foundation) in BUILD MODE — **not currently authorized**.
 
 **No deployment, merge, dependency installation, or application code change is authorized by this documentation

@@ -46,12 +46,12 @@
 ### C. Infrastructure & Security
 | # | Requirement | Status | Owner action |
 |---|-------------|--------|--------------|
-| LR-C1 | Production Supabase project (region Singapore, Pro plan, backups/PITR) with migrations applied; staging separate | Pending (D20 Owner Approved; M31 cost/plan gate + separate production authorization) | Owner approval + Architect/eng |
+| LR-C1 | Production Supabase project (region Singapore, Pro plan, backups/PITR) with migrations applied; staging separate | Pending — production requires paid-upgrade decision + separate Owner authorization (Sprint 7 staging baseline is Supabase Free under FREE-TIER-FIRST; Free not production-approved) | Owner approval + Architect/eng |
 | LR-C2 | Cloudflare Pages production project, custom domain `baligo.tours`, DNS/HTTPS/HSTS, WAF/Turnstile | Pending | Owner dashboard + eng |
 | LR-C3 | Production secrets configured (Supabase service role, Midtrans server key/webhook secret, Resend key, DNS records) — server-only, owner custody | Pending | Owner + eng |
 | LR-C4 | Admin accounts provisioned with MFA (M26); least-privilege roles; test accounts disabled | Pending | Owner |
 | LR-C5 | CSP/security headers verified on production (static + SSR); no CSP violations | Pending | Sprint 18 |
-| LR-C6 | Backup restore drill passed; RPO/RTO recorded (D30) | Pending | Sprint 15/17 |
+| LR-C6 | Backup restore drill passed; RPO/RTO recorded (D30) | Pending — requires paid upgrade (PITR/daily backups not on Free) + restore evidence; RPO/RTO not achieved/guaranteed on Free Tier | Sprint 15/17 |
 | LR-C7 | No open Critical/High security findings; threat-model controls verified (`THREAT_MODEL.md`) | Pending | Sprint 15/17 |
 | LR-C8 | Privacy/retention/DSAR process documented and live (D33/M28) | Pending | Owner/legal |
 | LR-C9 | Incident response runbook, contacts, rollback procedure confirmed | Pending | Sprint 15/17 |
@@ -80,8 +80,8 @@
 ### F. Authorization & Governance
 | # | Requirement | Status | Owner action |
 |---|-------------|--------|--------------|
-| LR-F1 | Architecture baseline D20/D21/D25/D30/D34 Owner Approved (recorded BGO-S7-DOCSYNC-01); remaining decisions D22/D23/D24/D26–D29/D31–D33/D35 pending; M31/M26 gates open | D20/D21/D25/D30/D34 Approved; remaining pending | Owner |
-| LR-F2 | Owner authorization to begin Sprint 7 (BUILD MODE) — **NOT AUTHORIZED**; local + protected staging only, production excluded | Pending | Owner |
+| LR-F1 | Architecture baseline D20/D21/D25/D30/D34 Owner Approved (recorded BGO-S7-DOCSYNC-01); **M31 FREE-TIER-FIRST strategy Owner Approved** (final Free service setup/paid upgrades require explicit Owner approval; no paid plan approved); remaining decisions D22/D23/D24/D26–D29/D31–D33/D35 pending; M26/G3/G4 open | D20/D21/D25/D30/D34 Approved; M31 strategy approved; remaining pending | Owner |
+| LR-F2 | Owner authorization to begin Sprint 7 (BUILD MODE) — **NOT AUTHORIZED**; local + protected Free Tier staging only after final service setup approval, production excluded | Pending | Owner |
 | LR-F3 | Production launch authorization (Owner + Architect per AGENTS.md gate) written in DECISION_LOG | Pending | Owner + Architect |
 | LR-F4 | No unresolved scope conflicts with AD-1..AD-21 | Pending | Architect review |
 
@@ -135,8 +135,11 @@
 ## 7. Decisions Requiring Confirmation
 
 All items in Section 2 pending; specifically launch-blocking Owner actions: LR-A1..A9, LR-B1..B5, LR-C1..C4/C7..C9,
-LR-E4/E5, LR-F1..F3. Owner decisions: D20/D21/D25/D30/D34 Owner Approved; pending D22/D23/D24/D26–D29/D31–D33/D35;
-missing info M5/M6/M13/M14/M19–M22/M24–M27/M31–M34 (M31 NOT approved; M26 open gate).
+LR-E4/E5, LR-F1..F3. Owner decisions: D20/D21/D25/D30/D34 Owner Approved; **M31 FREE-TIER-FIRST strategy approved**
+(Sprint 7 staging baseline Supabase Free + Cloudflare Pages Free + GitHub Free/CI; Free Tier limitations in
+`docs/SPRINT7_FREE_TIER_BASELINE.md`; final Free service setup and any paid upgrade require explicit Owner approval;
+no paid plan approved; production requires paid-upgrade decision); pending D22/D23/D24/D26–D29/D31–D33/D35; gates
+M26/G3/G4 remain OPEN; BUILD MODE NOT AUTHORIZED.
 
 ## 8. Cross-References
 

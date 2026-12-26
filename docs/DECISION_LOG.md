@@ -53,17 +53,24 @@ scope and are the governing baseline for all subsequent work.
 > Approval basis for D20, D21, D25, D30, D34: **explicit Owner directive confirmed in the project conversation**
 > for the full-platform architecture baseline (BGO-S7-PREBUILD-01) and recorded/synchronized in this decision
 > register by BGO-S7-DOCSYNC-01. No approval dates, costs, vendor contracts, or infrastructure account details are
-> invented. Approval of an architecture decision does **not** approve infrastructure plan/cost (M31), provision
-> resources, or authorize Sprint 7 BUILD MODE or production deployment.
+> invented. Approval of an architecture decision does **not** provision resources, approve paid billing, or
+> authorize Sprint 7 BUILD MODE or production deployment.
+>
+> **Infrastructure cost strategy update (Owner Approved — BGO-S7-FREE-TIER-BASELINE-01):** **FREE-TIER-FIRST** is
+> the approved Sprint 7 infrastructure cost strategy: Supabase Free (Singapore) + Cloudflare Pages Free + GitHub
+> Free/included CI as the initial staging baseline (`docs/SPRINT7_FREE_TIER_BASELINE.md`). **Final service setup
+> remains subject to explicit Owner approval; any paid upgrade (Supabase Pro/PITR, Cloudflare Workers Paid, GitHub
+> paid plan/add-on) requires the documented upgrade triggers + decision process and explicit Owner approval before
+> any billing.** Free Tier does not provide automatic backups, PITR, uptime SLA, or guaranteed RPO/RTO.
 
 ### 4a. Owner-Approved Architecture Decisions (D20, D21, D25, D30, D34)
 
 | ID | Decision | Approved Value | Implementation Constraints / Dependencies | Approval Basis | Status |
 |----|----------|----------------|--------------------------------------------|----------------|--------|
-| D20 | Backend/database platform | **Supabase PostgreSQL**, **Singapore region**, **Supabase Pro as the proposed plan** for PITR and backup capability. | Schema/RPC design assumes PostgreSQL. **M31 infrastructure cost/plan approval remains pending and is a provisioning gate** before any hosted provisioning. No production provisioning in Sprint 7; production requires separate Owner authorization. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
-| D21 | Public rendering model | **Astro Hybrid** on **Cloudflare Pages**; prerender evergreen public pages; SSR only for justified dynamic, transactional, or server-only routes; preserve existing static public pages and SEO behavior. | Verified by Sprint 7 Astro/Cloudflare hybrid spike; private/SSR routes require middleware security headers/nonce CSP and no-store; no broad CSP exceptions; static `_headers` policy retained for static assets. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D20 | Backend/database platform | **Supabase PostgreSQL**, **Singapore region**. Initial Sprint 7 staging baseline is **Supabase Free** under the Owner-approved **FREE-TIER-FIRST** strategy; **Supabase Pro** remains a paid upgrade target requiring documented triggers + explicit Owner approval (no paid plan approved). | Schema/RPC design assumes PostgreSQL. **M31 FREE-TIER-FIRST strategy is APPROVED; final Free staging service setup and any paid upgrade remain subject to explicit Owner approval.** No production provisioning in Sprint 7; production requires separate Owner authorization. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01); plan baseline updated by FREE-TIER-FIRST Owner decision (BGO-S7-FREE-TIER-BASELINE-01) | **OWNER APPROVED** |
+| D21 | Public rendering model | **Astro Hybrid** on **Cloudflare Pages**; prerender evergreen public pages; SSR only for justified dynamic, transactional, or server-only routes; preserve existing static public pages and SEO behavior. | Verified by Sprint 7 Astro/Cloudflare hybrid spike; Cloudflare Pages Free staging baseline (Workers Free limits apply to Pages Functions: 100k req/day, 10 ms CPU/invocation); private/SSR routes require middleware security headers/nonce CSP and no-store; no broad CSP exceptions; static `_headers` policy retained for static assets. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
 | D25 | Admin auth model | **Supabase Auth**, **mandatory TOTP MFA**, **server-side RBAC**, **PostgreSQL RLS**, **no open admin registration**. | Initial admin identity/role designation remains gated by **M26**; UI hiding is never authorization; inactive admins denied immediately; bootstrap/recovery procedure required. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
-| D30 | Background jobs & recovery | **pg_cron and/or Edge Functions** according to justified workload needs; **PITR**; **weekly encrypted logical export**; recovery objectives **RPO ≤ 15 minutes**, **RTO ≤ 4 hours**. | **Recovery objectives are not verified achievements** until restore testing proves them. PITR/backup capability verification depends on **M31 plan approval**; job ownership/retry/failure-logging/idempotency documented in Sprint 7; restore drill planned Sprint 15/17. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
+| D30 | Background jobs & recovery | **pg_cron and/or Edge Functions** according to justified workload needs; **PITR**; **weekly encrypted logical export**; recovery objectives **RPO ≤ 15 minutes**, **RTO ≤ 4 hours**. | **Recovery objectives are not verified achievements** (and **not achievable on Supabase Free**). Free Tier initial staging baseline has **no automatic backups/PITR** — weekly encrypted logical export is mandatory baseline within Free limits; PITR/automatic backups require a paid upgrade via triggers + explicit Owner approval. Restore drill planned Sprint 15/17; job ownership/retry/failure-logging/idempotency documented in Sprint 7. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
 | D34 | Media storage | **Supabase Storage**; **public product media separated from private voucher storage**; **private voucher storage must deny anonymous access**. | Sprint 7 creates bucket/policy foundation only (`product-media`, `vouchers`) and access-denial tests; full media upload workflow is Sprint 8; voucher generation/delivery is Sprint 13. | Explicit Owner directive confirmed in project conversation (BGO-S7-PREBUILD-01; recorded BGO-S7-DOCSYNC-01) | **OWNER APPROVED** |
 
 ### 4b. Pending Decisions Requiring Owner Input
@@ -136,7 +143,7 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
 | M28 | Data retention periods & privacy/DSAR process | Privacy compliance | Sprint 15 | Product Owner / legal | Open (D33) |
 | M29 | Voucher branding/design, reminder timing, redemption instructions copy | Voucher/notification templates | Sprint 13 | Product Owner | Open (D29) |
 | M30 | WhatsApp Business API budget decision | Automated messaging | Post-launch decision | Product Owner | Open (D24) |
-| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **Open — infrastructure cost/plan approval gate; NOT approved** (D20/D30 architecture approval does not approve M31 or provisioning) |
+| M31 | Supabase/Cloudflare plan & billing approval | Infrastructure provisioning | Sprint 7 | Product Owner | **FREE-TIER-FIRST strategy APPROVED** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota); **final service setup remains subject to explicit Owner approval; any paid upgrade requires triggers + explicit Owner approval** (`docs/SPRINT7_FREE_TIER_BASELINE.md`). No paid plan approved. |
 | M32 | Analytics tool & privacy consent decision | Analytics/Search Console | Sprint 16 | Product Owner | Open (D31) |
 | M33 | Customer account scope at launch | Saved/Trips/Profile scope | Sprint 10/16 | Product Owner | Open (D26) |
 | M34 | Product publication approval signatory (Owner or delegate) | Publish gate | Sprint 8 | Product Owner | Open |
@@ -152,7 +159,8 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
   `DATABASE_SCHEMA`, `THREAT_MODEL`); governing docs updated. **No code, dependencies, infrastructure, deployment,
   or merge performed.**
 - **BGO-S7-DOCSYNC-01 Governance & Decision Documentation Sync**: recorded explicit Owner-approved architecture
-  baseline **D20 (Supabase PostgreSQL, Singapore, Pro proposed; M31 cost/plan gate pending)**, **D21 (Astro Hybrid
+  baseline **D20 (Supabase PostgreSQL, Singapore, Pro proposed; M31 cost/plan gate pending — historical record;
+  plan baseline subsequently updated by FREE-TIER-FIRST Owner decision, see entry below)**, **D21 (Astro Hybrid
   on Cloudflare Pages, static public pages preserved)**, **D25 (Supabase Auth + mandatory TOTP MFA + server-side
   RBAC + PostgreSQL RLS, no open admin registration)**, **D30 (pg_cron and/or Edge Functions, PITR, weekly
   encrypted logical export, RPO ≤15 min / RTO ≤4 h recovery objectives not yet verified)**, and **D34 (Supabase
@@ -160,6 +168,17 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
   Approved. Reconciled `docs/TECHNICAL_ARCHITECTURE.md` and `docs/SPRINT_PLAN.md` (Sprint 7 local + protected
   staging only; production provisioning excluded; BUILD MODE NOT AUTHORIZED). Documentation-only sync; no code,
   dependencies, provisioning, tests, or deployment performed.
+- **BGO-S7-OWNER-GATE-CHECKLIST-01**: created formal Sprint 7 Owner approval gate checklist (M31, M26, staging
+  access, BUILD MODE); all gates OPEN/NO-GO at creation. Documentation-only; no code/infrastructure/tests.
+- **BGO-S7-README-CORRECTION-01**: corrected README current-status wording to match approved baseline and gates.
+  Documentation-only.
+- **BGO-S7-FREE-TIER-BASELINE-01**: Owner approved **FREE-TIER-FIRST** as Sprint 7 infrastructure cost strategy:
+  Supabase Free (Singapore), Cloudflare Pages Free, GitHub Free/included CI quota as initial staging baseline;
+  Free Tier limits/backup-inactivity-pause-storage/egress constraints, upgrade triggers, and Owner-approval
+  upgrade process documented in `docs/SPRINT7_FREE_TIER_BASELINE.md`. **M31 strategy APPROVED; final Free service
+  setup and any paid upgrade remain subject to explicit Owner approval; no paid plan approved; Free Tier not
+  production-approved; no automatic backups/PITR/RPO/RTO claims.** M26, G3, G4 remain OPEN; BUILD MODE NOT
+  AUTHORIZED; production provisioning excluded. Documentation-only; no code/infrastructure/tests.
 
 ## 7. Sign-Off Required (Full Platform Baseline)
 
@@ -168,7 +187,7 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
 
 - [ ] AD-13..AD-21 acknowledged as governing commercial/platform scope
 - [ ] AD-9 supersession acknowledged (backend/booking/payment/auth/admin now in scope)
-- [x] D20 Supabase + Singapore region — **Owner Approved**; plan/billing (M31) remains pending and is a provisioning gate
+- [x] D20 Supabase + Singapore region — **Owner Approved**; plan baseline **FREE-TIER-FIRST strategy approved** (Free initial staging; Pro paid upgrade requires triggers + Owner approval)
 - [x] D21 Hybrid rendering — **Owner Approved**
 - [ ] D22 Midtrans merchant account + fees/settlement
 - [ ] D23 Email provider + sender domain
@@ -177,14 +196,16 @@ for consequential business/vendor/legal/cost decisions. These remain **Open** an
 - [ ] D26 Customer accounts scope
 - [ ] D27 Payment policy (full/deposit, deadline, retries, refund threshold)
 - [ ] D28 Cancellation/refund/reschedule policy (with legal)
-- [x] D30 Background jobs & recovery — **Owner Approved** (recovery objectives not verified achievements; M31 gate pending)
+- [x] D30 Background jobs & recovery — **Owner Approved** (recovery objectives not verified achievements; Free Tier has no automatic backups/PITR; paid upgrade requires Owner approval)
 - [ ] D31 Analytics/privacy
 - [ ] D33 Data retention/privacy process
 - [x] D34 Media storage — **Owner Approved**
 - [ ] D35 Tax/currency display
-- [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs per roadmap (M26 and M31 remain open gates)
+- [ ] M5/M6/M13/M14/M21/M22/M24–M27/M31–M34 Owner inputs per roadmap (M26 and M31 gates: M31 strategy approved, final service setup/paid upgrade still require Owner approval; M26 remains open)
 
-**Next gate:** D20/D21/D25/D30/D34 are Owner Approved (recorded above). Remaining pending decisions: D22, D23, D24,
-D26–D29, D31–D33, D35. Open gates: **M31** infrastructure cost/plan approval (not approved), **M26** admin
-identity/role designation, staging access, and **Owner authorization to begin Sprint 7 in BUILD MODE** — Sprint 7
-BUILD MODE is **NOT AUTHORIZED**. Production provisioning requires separate Owner authorization.
+**Next gate:** D20/D21/D25/D30/D34 are Owner Approved; **M31 strategy is APPROVED — FREE-TIER-FIRST** (final
+Free Tier service setup requires explicit Owner approval; any paid upgrade requires triggers + explicit Owner
+approval; no paid plan approved). Remaining pending decisions: D22, D23, D24, D26–D29, D31–D33, D35. Open gates:
+**M26** admin identity/role designation, **G3** staging access & credential plan, **G4 Owner authorization to
+begin Sprint 7 in BUILD MODE** — Sprint 7 BUILD MODE is **NOT AUTHORIZED**. Production provisioning requires
+separate Owner authorization and a paid-upgrade decision (Free Tier not approved for production).

@@ -3,12 +3,15 @@
 > BGO-ARCH-01 consolidated document; decision status synchronized by BGO-S7-DOCSYNC-01. Supersedes the Sprint 0
 > "Pre-Launch Website" architecture while preserving approved decisions that remain applicable (AD-1..AD-8,
 > AD-10..AD-12, D16–D19).
-> **Status**: APPROVED ARCHITECTURE BASELINE — **D20 (Supabase PostgreSQL, Singapore, Pro proposed), D21 (Astro
-> Hybrid on Cloudflare Pages), D25 (Supabase Auth + TOTP MFA + RBAC + RLS), D30 (pg_cron and/or Edge Functions,
-> PITR, weekly encrypted export, RPO/RTO objectives), D34 (Supabase Storage public/private separation)** are
-> **Owner Approved** (`docs/DECISION_LOG.md` §4a). **Not implemented / not provisioned.** Planning baseline only;
-> no application code or infrastructure changed. Pending decisions, provisioning gates, and Sprint scope are
-> classified in §4.1.
+> **Status**: APPROVED ARCHITECTURE BASELINE — **D20 (Supabase PostgreSQL, Singapore; initial staging on Supabase
+> Free under the Owner-approved FREE-TIER-FIRST strategy), D21 (Astro Hybrid on Cloudflare Pages), D25 (Supabase
+> Auth + TOTP MFA + RBAC + RLS), D30 (pg_cron and/or Edge Functions, PITR, weekly encrypted export, RPO/RTO
+> objectives), D34 (Supabase Storage public/private separation)** are **Owner Approved** (`docs/DECISION_LOG.md`
+> §4a). **M31 infrastructure cost strategy is APPROVED — FREE-TIER-FIRST** (Supabase Free Singapore + Cloudflare
+> Pages Free + GitHub Free/CI quota; `docs/SPRINT7_FREE_TIER_BASELINE.md`); **final Free Tier staging service
+> setup and any paid upgrade remain subject to explicit Owner approval; no paid plan is approved. Not implemented /
+> not provisioned.** Planning baseline only; no application code or infrastructure changed. Pending decisions,
+> provisioning gates, and Sprint scope are classified in §4.1.
 > Detailed booking/commerce design: `docs/BOOKING_COMMERCE_ARCHITECTURE.md` (single source of truth).
 
 ## 1. Scope & Supersession
@@ -82,10 +85,10 @@ Full component responsibilities, options comparison, and rationale: `docs/BOOKIN
 | Frontend | Astro 5 + React 19 + TypeScript + Tailwind, existing dependencies | Retained (AD-6) |
 | Rendering | Hybrid: prerender evergreen public pages, SSR only for justified dynamic/transactional/server-only routes; via Cloudflare adapter | **Owner Approved D21** (extends AD-8); adapter spike in Sprint 7 |
 | Hosting/edge | Cloudflare Pages + Pages Functions (or Workers Static Assets per adapter), WAF, Turnstile, DNS/TLS | AD-7 retained; D19 resolved to Cloudflare |
-| Database | Supabase PostgreSQL, Singapore region, Pro as proposed plan for PITR/backup | **Owner Approved D20**; **M31 cost/plan approval is a pending provisioning gate** |
+| Database | Supabase PostgreSQL, Singapore region; initial staging baseline **Supabase Free** (FREE-TIER-FIRST); Pro/PITR are paid upgrade targets | **Owner Approved D20**; **M31 strategy APPROVED — FREE-TIER-FIRST**; final Free Tier service setup requires explicit Owner approval; paid upgrade requires triggers + explicit Owner approval (no paid plan approved) |
 | Admin auth | Supabase Auth + mandatory TOTP MFA + server-side RBAC + PostgreSQL RLS; no open registration | **Owner Approved D25**; M26 admin identity/role designation gate |
-| Media storage | Supabase Storage — public `product-media` separated from private `vouchers` (deny anonymous access) | **Owner Approved D34**; Sprint 7 policy foundation only |
-| Background jobs/recovery | pg_cron and/or Edge Functions per justified workload; PITR; weekly encrypted logical export; RPO ≤15 min / RTO ≤4 h recovery objectives | **Owner Approved D30**; targets not verified achievements until restore testing; M31 gate pending |
+| Media storage | Supabase Storage — public `product-media` separated from private `vouchers` (deny anonymous access) | **Owner Approved D34**; Sprint 7 policy foundation only; Free storage 1 GB / 50 MB upload limits apply initially |
+| Background jobs/recovery | pg_cron and/or Edge Functions per justified workload; PITR; weekly encrypted logical export; RPO ≤15 min / RTO ≤4 h recovery objectives | **Owner Approved D30**; **Free Tier has no automatic backups/PITR**; objectives not achieved/guaranteed on Free; weekly encrypted export is mandatory baseline; PITR requires paid upgrade + Owner approval |
 | Payment gateway | Midtrans Snap primary, `PaymentProvider` abstraction; Xendit alternative | **Pending D22** (not approved) |
 | Transactional email | Resend primary (`EmailProvider` abstraction), Postmark alternative | **Pending D23** (not approved) |
 | WhatsApp | Click-to-chat inquiry CTA now; automated WhatsApp Business API deferred | **Pending D24** (not approved) |
@@ -101,10 +104,15 @@ Full component responsibilities, options comparison, and rationale: `docs/BOOKIN
   D28 cancellation/refund/reschedule policy, D29 voucher/reminder timing, D31 analytics/privacy, D32 business
   contact/sender identity, D33 data retention/privacy/DSAR, D35 tax/currency display. Do not implement these
   providers/policies by assumption.
-- **Infrastructure provisioning gates (not satisfied):** **M31** Supabase/Cloudflare plan & cost approval
-  remains **Open and NOT approved** — architecture approval (D20/D30) does not authorize provisioning or billing.
-  **M26** initial admin identity/role designation remains **Open**. Staging credentials/access are not created.
-  **Production infrastructure, credentials, cutover, and deployment require separate Owner authorization.**
+- **Infrastructure provisioning gates:** **M31 FREE-TIER-FIRST strategy is APPROVED** (`docs/SPRINT7_FREE_TIER_BASELINE.md`:
+  Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/included CI as initial staging baseline).
+  **Final Free Tier staging service setup remains OPEN and requires explicit Owner approval; any paid upgrade
+  (Supabase Pro/PITR, Cloudflare Workers Paid, GitHub paid plan/add-on) requires documented trigger evidence,
+  upgrade proposal, and explicit Owner approval before any billing/payment method.** Free Tier provides no
+  automatic backups/PITR, no uptime SLA, and no guaranteed RPO/RTO. **M26** initial admin identity/role designation
+  remains **OPEN**. Staging access/credentials (G3) remain **OPEN**. **Production infrastructure, credentials,
+  cutover, and deployment require separate Owner authorization and a paid-upgrade decision** (Free Tier is not
+  production-approved).
 - **Sprint implementation scope:** Sprint 7 is limited to **local development + protected staging only after
   required gates**, migration/schema/RLS foundation, Supabase Auth/MFA/RBAC foundation, minimal protected admin
   shell, Astro Hybrid/Cloudflare SSR spike, storage policy foundation, CI/security/secret/bundle checks, and
@@ -164,10 +172,11 @@ Full standards: `docs/SECURITY_STANDARDS.md`; threats: `docs/THREAT_MODEL.md`.
   logs, retention policy, privacy policy required before collecting data.
 - **Payments**: signature-verified webhooks only, server-side amount validation, idempotency, reconciliation jobs,
   audited refunds.
-- **Backups/DR**: D30 Owner Approved baseline — pg_cron and/or Edge Functions per justified workload; PITR; weekly
-  encrypted logical export; recovery objectives RPO ≤15 min, RTO ≤4 h. PITR/backup capability requires M31
-  plan/cost approval before verification and provisioning; **targets are not verified achievements until restore
-  testing proves them** (planned Sprint 15/17).
+- **Backups/DR**: D30 Owner Approved architecture baseline — pg_cron and/or Edge Functions per justified workload;
+  PITR; weekly encrypted logical export; recovery objectives RPO ≤15 min, RTO ≤4 h. Under the **FREE-TIER-FIRST**
+  initial staging baseline, **Supabase Free has no automatic backups or PITR**; weekly encrypted logical export is
+  mandatory within Free limits; **targets are objectives, not achieved/guaranteed on Free**. PITR/daily backups
+  require an approved paid upgrade and restore testing (Sprint 15/17).
 
 ## 8. Performance, Accessibility & Quality Targets
 
@@ -198,17 +207,24 @@ Final adapter/deployment detail verified in Sprint 7 technical spike (risk track
 
 ## 11. Decisions Requiring Confirmation
 
-- **Owner Approved architecture baseline** (`docs/DECISION_LOG.md` §4a): D20 Supabase PostgreSQL/Singapore/Pro
-  proposed, D21 Astro Hybrid/Cloudflare Pages, D25 Supabase Auth + TOTP MFA + RBAC + RLS, D30 background jobs/
-  PITR/weekly encrypted export/RPO-RTO objectives, D34 Supabase Storage public/private separation.
+- **Owner Approved architecture baseline** (`docs/DECISION_LOG.md` §4a): D20 Supabase PostgreSQL/Singapore
+  (initial staging Supabase Free under FREE-TIER-FIRST), D21 Astro Hybrid/Cloudflare Pages, D25 Supabase Auth +
+  TOTP MFA + RBAC + RLS, D30 background jobs/PITR/weekly encrypted export/RPO-RTO objectives, D34 Supabase Storage
+  public/private separation.
+- **Infrastructure cost strategy (Owner Approved):** M31 **FREE-TIER-FIRST** — Supabase Free Singapore, Cloudflare
+  Pages Free, GitHub Free/included CI quota; limits/upgrade triggers/upgrade process in
+  `docs/SPRINT7_FREE_TIER_BASELINE.md`. **Final Free Tier service setup requires explicit Owner approval; any paid
+  upgrade requires explicit Owner approval before billing; no paid plan approved.**
 - **Pending Owner decisions (not approved):** D22 (Midtrans), D23 (Resend), D24 (WhatsApp), D26 (customer
   accounts), D27 (payment policy), D28 (refund/cancellation policy), D29 (voucher/reminder), D31 (analytics),
   D32 (business contact/sender identity), D33 (retention/privacy), D35 (tax/currency).
-- **Provisioning gates:** M31 infrastructure cost/plan approval (Open — NOT approved), M26 admin identity/role
-  designation (Open), staging access, separate Owner authorization for production provisioning/cutover, and
-  separate Owner authorization for **Sprint 7 BUILD MODE (not authorized)**.
-- **Sprint 7 scope:** local + protected staging only after gates; no production provisioning, deployment, or
-  production credentials (`docs/SPRINT_PLAN.md`, `docs/SPRINT7_PREBUILD_PACKAGE.md`).
+- **Provisioning gates:** M31 strategy approved (final Free Tier service setup OPEN; paid upgrades NOT approved),
+  M26 admin identity/role designation (OPEN), G3 staging access/credentials (OPEN), separate Owner authorization
+  for production provisioning/cutover, and separate Owner authorization for **Sprint 7 BUILD MODE (not
+  authorized)**.
+- **Sprint 7 scope:** local + protected Free Tier staging only after final service setup approval and gates; no
+  production provisioning, deployment, or production credentials (`docs/SPRINT_PLAN.md`,
+  `docs/SPRINT7_PREBUILD_PACKAGE.md`, `docs/SPRINT7_OWNER_GATE_CHECKLIST.md`).
 
 ## 12. Cross-References
 
@@ -219,3 +235,5 @@ Final adapter/deployment detail verified in Sprint 7 technical spike (risk track
 - `docs/SEO_STANDARDS.md`, `docs/SPRINT_PLAN.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/QA_CHECKLIST.md`
 - `docs/LAUNCH_READINESS.md`, `docs/DECISION_LOG.md`, `docs/MISSING_INFO_ASSUMPTIONS.md`
 - `docs/SPRINT7_PREBUILD_PACKAGE.md` — Sprint 7 controlled pre-build package (scope, gates, QA matrix)
+- `docs/SPRINT7_FREE_TIER_BASELINE.md`, `docs/SPRINT7_OWNER_GATE_CHECKLIST.md` — Free Tier constraints/upgrade
+  triggers/approval process and formal Owner gates

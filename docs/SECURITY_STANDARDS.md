@@ -128,8 +128,11 @@
   Indonesian UU PDP and applicable GDPR-like obligations assessed by legal counsel.
 - Breach/incident response: detect → contain → assess → notify Owner/legal → regulatory/customer notification if
   required → post-incident review. Preserve logs/evidence; no public disclosure without Owner/legal approval.
-- Backups: Supabase Pro daily backups + PITR; weekly encrypted logical export; access restricted; restore drill
-  quarterly and before launch (Sprint 15/17); RPO ≤15 min, RTO ≤4h (D30 recommended).
+- Backups: **D30 Owner Approved baseline** (PITR, weekly encrypted logical export, RPO ≤15 min / RTO ≤4 h
+  objectives). Under the **FREE-TIER-FIRST** initial staging baseline, **Supabase Free has no automatic backups or
+  PITR**; weekly encrypted logical export is mandatory within Free limits; database dumps do not include Storage
+  objects. RPO/RTO are **not achieved or guaranteed on Free** — they require an approved paid upgrade and restore
+  testing. Restore drill planned Sprint 15/17 and before production launch. Access restricted (`docs/SPRINT7_FREE_TIER_BASELINE.md` §3).
 
 ## 9. Audit Logging & Monitoring
 
@@ -183,11 +186,12 @@
 
 ## 14. Decisions Requiring Confirmation
 
-- [ ] D25 admin auth/MFA model acknowledgment
+- [x] D25 admin auth/MFA model — **Owner Approved** (Supabase Auth + TOTP MFA + RBAC + RLS)
 - [ ] D27 refund threshold / step-up approval
-- [ ] D30 backup plan/PITR/RPO-RTO
+- [x] D30 backup plan/PITR/RPO-RTO — **Owner Approved** architecture baseline; **Free Tier has no automatic backups/PITR**; weekly encrypted logical export mandatory; PITR/daily backups require paid upgrade + explicit Owner approval; RPO/RTO not achieved/guaranteed on Free
 - [ ] D31 monitoring/analytics tools
 - [ ] D33/M28 retention and privacy process; legal review of Privacy Policy/Terms (M5/M6)
+- [x] **M31 FREE-TIER-FIRST** cost strategy — **Owner Approved** (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI baseline; final Free Tier service setup and any paid upgrade require explicit Owner approval); limits/triggers/process in `docs/SPRINT7_FREE_TIER_BASELINE.md`
 - [ ] Whether to commission an independent penetration test before production launch (recommended)
 
 ## 15. Cross-References
@@ -198,3 +202,4 @@
 - `docs/DATABASE_SCHEMA.md` — RLS/logging schema
 - `docs/QA_CHECKLIST.md` — security verification checklist
 - `docs/LAUNCH_READINESS.md` — launch gate security requirements
+- `docs/SPRINT7_FREE_TIER_BASELINE.md` — Free Tier limits, backup limitations, upgrade triggers/approval process

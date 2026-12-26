@@ -1,12 +1,15 @@
 # Booking & Commerce Architecture — BaliGO Full Platform
 
-> BGO-ARCH-01 deliverable; decision status synchronized by BGO-S7-DOCSYNC-01. Consolidated production architecture
-> for product discovery, booking, payment, administration, notifications, and e-vouchers.
+> BGO-ARCH-01 deliverable; decision status synchronized by BGO-S7-DOCSYNC-01; **M31 FREE-TIER-FIRST strategy
+> recorded by BGO-S7-FREE-TIER-BASELINE-01**. Consolidated production architecture for product discovery, booking,
+> payment, administration, notifications, and e-vouchers.
 > **Status**: APPROVED ARCHITECTURE BASELINE — **D20, D21, D25, D30, D34 Owner Approved** (`docs/DECISION_LOG.md`
-> §4a); remaining vendor/business decisions pending (D22, D23, D24, D26–D29, D31–D33, D35). Infrastructure
-> provisioning remains gated by M31 cost/plan approval and M26 admin identity designation; production provisioning
-> and Sprint 7 BUILD MODE are not authorized. Planning only; no application code, dependencies, or infrastructure
-> changed.
+> §4a); **M31 FREE-TIER-FIRST strategy APPROVED** (Supabase Free Singapore + Cloudflare Pages Free + GitHub
+> Free/CI as initial staging baseline; final Free service setup and any paid upgrade require explicit Owner
+> approval; no paid plan approved; `docs/SPRINT7_FREE_TIER_BASELINE.md`); remaining vendor/business decisions
+> pending (D22, D23, D24, D26–D29, D31–D33, D35). M26 admin identity designation (G2), G3 staging access, G4
+> BUILD MODE remain OPEN; production provisioning and Sprint 7 BUILD MODE are not authorized. Planning only; no
+> application code, dependencies, or infrastructure changed.
 
 ## 1. Purpose & Scope
 
@@ -85,7 +88,7 @@ state semantics live in `docs/BOOKING_STATE_MACHINE.md`; payment/refund flows in
 |-------|---------------|--------------|
 | Public frontend / rendering | Astro 5 + React + TypeScript + Tailwind, hybrid rendering (`@astrojs/cloudflare`) on Cloudflare Pages | D21 |
 | Edge/hosting | Cloudflare Pages (static + Pages Functions), WAF, Turnstile, TLS, DNS | AD-7, D19 resolved |
-| Database | Supabase PostgreSQL (Pro plan: daily backups + PITR) | D20 |
+| Database | Supabase PostgreSQL, Singapore — initial staging on Supabase Free (FREE-TIER-FIRST); Pro/PITR are paid upgrade targets | D20 (Owner Approved); M31 strategy APPROVED — FREE-TIER-FIRST (final service setup/paid upgrades require Owner approval) |
 | Admin auth | Supabase Auth (email + password, mandatory TOTP MFA) + RBAC table + RLS | D25 |
 | File storage | Supabase Storage — public media bucket (published images), private voucher bucket | D34 |
 | Payment gateway | Midtrans Snap (primary; Xendit as evaluated alternative) | D22 |
@@ -216,19 +219,22 @@ Delivery/bounce/complaint webhooks update `notifications`/`message_deliveries`.
 | Audit | Append-only `audit_logs` (admin actor, action, entity, before/after diff hash, IP, UA, timestamp) |
 | Payment reconciliation | Daily job compares gateway settlement report/status API against `payments`; exceptions surfaced in admin dashboard |
 | Expiry jobs | pg_cron every 5 min: expire bookings/holds, retry outbox, notify admins |
-| Backups | Supabase Pro daily backups + PITR; weekly logical dump to encrypted storage; restore drill quarterly |
+| Backups | **Free Tier baseline: no automatic backups/PITR**; weekly encrypted logical export mandatory; **Pro daily backups + PITR only after approved paid upgrade**; restore drill Sprint 15/17; RPO/RTO not guaranteed on Free |
 | Runbooks | Documented in `docs/ADMIN_OPERATIONS_WORKFLOW.md` and `docs/LAUNCH_READINESS.md` |
 
 ## 11. Decisions Requiring Confirmation
 
-See `docs/DECISION_LOG.md` §4. **Owner Approved architecture baseline:** D20 (Supabase PostgreSQL, Singapore,
-Pro proposed; M31 cost/plan gate pending), D21 (Astro Hybrid on Cloudflare Pages), D25 (Supabase Auth + TOTP MFA +
-RBAC + RLS), D30 (pg_cron/Edge Functions, PITR, weekly encrypted export, RPO/RTO objectives not yet verified),
-D34 (Supabase Storage public/private separation). **Pending Owner decisions (not approved):** D22 payment gateway
-merchant account & fees, D23 email provider/sender, D24 WhatsApp API budget, D26 customer accounts,
-D27 payment policy (deposit/full, deadline), D28 cancellation/refund policy, D29 voucher/reminder timing,
-D31 analytics, D32 contact/sender identity, D33 data retention/privacy, D35 tax/display. Infrastructure
-provisioning remains gated by M31 (not approved) and M26; Sprint 7 BUILD MODE is not authorized.
+See `docs/DECISION_LOG.md` §4. **Owner Approved architecture baseline:** D20 (Supabase PostgreSQL, Singapore;
+initial staging Supabase Free under FREE-TIER-FIRST; Pro/PITR paid upgrade requires triggers + Owner approval), D21
+(Astro Hybrid on Cloudflare Pages), D25 (Supabase Auth + TOTP MFA + RBAC + RLS), D30 (pg_cron/Edge Functions, PITR,
+weekly encrypted export, RPO/RTO objectives not yet verified and not achievable on Free), D34 (Supabase Storage
+public/private separation). **M31 infrastructure cost strategy APPROVED — FREE-TIER-FIRST** (Supabase Free +
+Cloudflare Pages Free + GitHub Free/CI; final Free Tier service setup and any paid upgrade subject to explicit
+Owner approval; no paid plan approved; `docs/SPRINT7_FREE_TIER_BASELINE.md`). **Pending Owner decisions (not
+approved):** D22 payment gateway merchant account & fees, D23 email provider/sender, D24 WhatsApp API budget, D26
+customer accounts, D27 payment policy (deposit/full, deadline), D28 cancellation/refund policy, D29 voucher/reminder
+timing, D31 analytics, D32 contact/sender identity, D33 data retention/privacy, D35 tax/display. M26, G3, G4
+remain OPEN; Sprint 7 BUILD MODE is not authorized; production excluded.
 
 ## 12. Cross-References
 
