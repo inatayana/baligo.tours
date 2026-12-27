@@ -18,6 +18,16 @@
 
 **Approved Strategic Direction** (D17 Approved): BaliGO Curated Standard — internal quality and curation framework with six pillars: Authenticity, Quality & Experience, Safety & Responsibility, Local Connection, Transparency, Guest Satisfaction. Framework existence approved; detailed criteria, scoring thresholds, evidence requirements, minimum thresholds, reassessment cadence, and exception procedures require framework design and Product Owner approval. Not an external certification.
 
+### Ecosystem Alignment (EXEC-10)
+
+BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem** (Owner Strategic Mandate, documented in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`), not merely a tour booking website or conventional marketplace. This PRD records the historical MVP requirements and platform-target scope separately:
+
+- **Platform target (AD-20, governing scope):** Complete tourism discovery, booking, payment, administration, and e-voucher platform; supersedes AD-9. Not implemented; Sprint 4–7 BUILD NOT AUTHORIZED.
+- **MVP Delivery Scope (historical):** Static pre-launch marketing website (AD-9 retained as historical record).
+- **Sprint-Level Implementation Scope:** Sprint 3 Core UI & Navigation (**IN PROGRESS — NOT ACCEPTED**).
+
+The ecosystem vision, domain & capability map, differentiation strategy, content/discovery architecture, phased roadmap, gap analysis, and traceability matrix are documented in `docs/ECOSYSTEM_*.md`. Documenting a future ecosystem capability does not authorize its implementation.
+
 ## 2. Product Objectives and Measurable Outcomes
 
 | ID | Objective | Metric | Target |

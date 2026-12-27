@@ -8,7 +8,9 @@
 - Working tagline: **Discover Bali Beyond the Ordinary**.
 
 ## 2. Purpose
-Pre-launch marketing website for Bali tour destinations and hospitality experiences. BaliGO is a digital platform for booking tours in Bali, Indonesia. This is **not** the booking platform. Booking, payments, user accounts, and admin dashboards are future scope and explicitly excluded from Sprint 0.
+Pre-launch marketing website for Bali tour destinations and hospitality experiences (historical MVP scope, AD-9 retained as historical record). BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem** (Owner Strategic Mandate, documented in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`), not merely a tour booking website or conventional marketplace.
+
+This document records the historical brand architecture. The ecosystem scope (AD-20 governing scope, superseding AD-9) is not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED. Booking, payments, user accounts, and admin dashboards remain future scope; documenting them as platform target does not authorize implementation.
 
 ## 3. Approved Product Owner Decisions (AD-1 through AD-12)
 

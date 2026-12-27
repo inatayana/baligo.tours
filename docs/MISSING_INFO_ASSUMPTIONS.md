@@ -127,3 +127,17 @@ The Product Owner must explicitly approve:
 - [x] Hosting architecture comparison documented (D19) — **resolved: Cloudflare Pages retained; D21 Astro Hybrid direction recognized (not implemented/provisioned)**
 
 **Historical gate note:** "No approval, no coding" described Sprint 0. The repository now has a minimal scaffold; Sprint 3 remains **IN PROGRESS — NOT ACCEPTED**, Sprint 4–7 BUILD is **NOT AUTHORIZED**, and no platform implementation is authorized by EXEC-09.
+
+## 9. Ecosystem Assumptions (EXEC-10 — Strategic Reference Only)
+
+The following assumptions relate to the Owner Strategic Mandate (BaliGO as a destination, tourism, local experiences, hospitality & community ecosystem). They are recorded for traceability in `docs/ECOSYSTEM_*.md` and **must not be treated as fact or implemented by assumption.**
+
+| # | Assumption | Basis | Risk if Wrong | Validation Needed |
+|---|-----------|-------|---------------|-------------------|
+| E1 | BaliGO can differentiate from international OTAs through destination knowledge, local supply, authenticity, culture, community, and sustainable development | Owner Strategic Mandate | Differentiation may not be achievable or verifiable | Owner validation; evidence required |
+| E2 | Local providers, operators, artisans, guides, and communities will participate as verified suppliers | AD-14 Listing Integrity; D6 domain | No verified supplier network exists; participation unconfirmed | AD-14 catalog approval; Owner validation |
+| E3 | Destination-led and experience-led journeys add value beyond flat product listings | Owner Strategic Mandate | Editorial/destination content may not resonate | Content TBD (M1–M6, M7–M11); Owner validation |
+| E4 | Local economic participation and sustainable tourism are meaningful design considerations | D8 domain; Brand Business Architecture §6 | Impacts are not guaranteed; no sustainability claims made | No implementation; design consideration only |
+| E5 | The ecosystem architecture can evolve incrementally from the static-first scaffold | AD-8 architecture; D21 Astro Hybrid direction | Future evolution (Supabase, Hybrid SSR, booking/payment) requires separate authorization | Separate Owner decision, gates, BUILD authorization |
+
+**Ecosystem constraint:** None of assumptions E1–E5 is implemented, authorized, or decided. They require separate Owner decisions, gates (M26/G3/G4), and BUILD authorization before any implementation. Sprint 4–7 BUILD remains NOT AUTHORIZED.

@@ -153,3 +153,7 @@ A GitHub Actions CI workflow exists, but `main` CI currently fails at `npm ci`; 
 - [ ] Whether to use MDX for tour content or plain Markdown + frontmatter
 - [x] Tailwind v4 vs v3 configuration approach — **deferred: Tailwind v4 evaluation deferred; current baseline Tailwind 3.4.x**
 - [x] Hosting architecture: Cloudflare Pages retained; Astro Hybrid direction per D21 recognized (not implemented/provisioned)
+
+### Ecosystem Alignment (EXEC-10)
+
+BaliGO's technical architecture is intended to preserve the full ecosystem ambition while delivering incrementally. The ecosystem domain model, entity relationships, and architecture/data-model decisions requiring future evolution are documented in `docs/ECOSYSTEM_PRODUCT_ARCHITECTURE.md` (§3–§5). These include a possible future move from Markdown collections to a Supabase-backed catalog (D20), provider/supplier entity model (AD-14, D6), booking/payment/e-voucher lifecycle (AD-15/16/17), admin RBAC/MFA/RLS (D25), Astro Hybrid SSR for justified dynamic routes (D21), recovery objectives and storage separation (D30/D34), and analytics (D31). **None are implemented, authorized, or decided.** Documenting future evolution does not authorize it. Sprint 3 remains IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD MODE remains NOT AUTHORIZED.

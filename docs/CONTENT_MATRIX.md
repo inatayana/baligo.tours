@@ -153,6 +153,10 @@
 - [ ] Whether tour content is authored in Markdown (Sprint 0) or migrated to CMS later
 - [ ] Whether a blog/news section is included in MVP — **Deferred to post-MVP**
 
+### Ecosystem Alignment (EXEC-10)
+
+BaliGO's content architecture is intended to support Bali as a multi-region destination ecosystem, including destination and geographic hierarchy, local places/culture/nature/heritage/community context, experience & service taxonomy, cross-category discovery, destination-led & experience-led journeys, local provider identity, editorial knowledge/storytelling, and sustainable/responsible tourism information where evidence exists (see `docs/ECOSYSTEM_CONTENT_AND_DISCOVERY.md`). The approved eight-category taxonomy (AD-10) is preserved; Nature is a discovery/filter attribute, not a ninth category (EXEC-09 R-02). All destination, culture, nature, heritage, and community content is TBD (M1–M6, M7–M11). Documenting future ecosystem content domains does not authorize their implementation. Sprint 3 remains IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD MODE remains NOT AUTHORIZED.
+
 ---
 
 ## 6. Content Production Schedule

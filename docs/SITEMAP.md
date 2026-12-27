@@ -106,6 +106,10 @@ Home (/)
 - [ ] Whether a blog section is included in MVP (deferred to post-launch)
 - [ ] Saved/Trips/Profile navigation items: visual treatment for non-functional state
 
+### Ecosystem Alignment (EXEC-10)
+
+BaliGO's information architecture is intended to support Bali as a multi-region destination ecosystem, not merely a collection of tour product listings (see `docs/ECOSYSTEM_CONTENT_AND_DISCOVERY.md`). The destination hierarchy (region → place → cultural/nature/heritage site → experience → provider) is documented as a long-term target; **no destination content or hierarchy is implemented on `main`**. The approved eight-category taxonomy (AD-10) is preserved; Nature is a discovery/filter attribute, not a ninth category (EXEC-09 R-02). Documenting a future destination architecture does not authorize its implementation. Sprint 3 remains IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD MODE remains NOT AUTHORIZED.
+
 ---
 
 **Document Status:** Sprint 1 deliverable — approved at Gate 2 (Sitemap & Navigation)

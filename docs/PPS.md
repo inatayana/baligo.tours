@@ -7,6 +7,7 @@
 ## 1. Product and Platform Overview
 
 **Product (Historical MVP)**: BaliGO Pre-Launch Marketing Website; **Platform Target (AD-20)**: complete tourism discovery, booking, payment, administration, and e-voucher platform
+**Ecosystem Vision**: Comprehensive Bali-rooted Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem (Owner Strategic Mandate; see `docs/ECOSYSTEM_VISION_AND_MANDATE.md`) — strategic direction only, not implemented
 **Platform**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS); D21 records Astro Hybrid on Cloudflare Pages as approved direction (not implemented)
 **Hosting Baseline**: Cloudflare Pages retained (AD-7; D19 resolved by EXEC-09 R-03)
 **Domain**: baligo.tours (AD-4)  
@@ -15,6 +16,10 @@
 **Historical MVP Exclusions (AD-9 — SUPERSEDED by AD-20)**: Supabase/Auth, Midtrans, booking engine, user auth
 **PWA Status**: Approved product requirement (AD-11), implementation details pending  
 **Accessibility**: WCAG 2.2 AA approved (D16)
+
+### Ecosystem Alignment (EXEC-10)
+
+BaliGO is envisioned as a comprehensive, Bali-rooted ecosystem connecting destinations, local knowledge, authentic experiences, hospitality offerings, local businesses, operators, artisans, guides, drivers, communities, and international travelers. The ecosystem domains, capability map, differentiation strategy, content/discovery architecture, phased roadmap, gap analysis, and traceability matrix are documented in `docs/ECOSYSTEM_*.md`. Documenting a future ecosystem capability does not authorize its implementation. Sprint 3 remains IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD MODE remains NOT AUTHORIZED.
 
 ## 2. Information Architecture
 

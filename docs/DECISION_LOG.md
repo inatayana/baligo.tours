@@ -275,6 +275,14 @@ The Product Owner explicitly approved the Architect's recommended reconciliation
 - **Legacy pending:** D6 dark mode, D7 blog, D8 contact form endpoint, D10 PWA implementation details, D11 CSP details, D12 caching, D13 SEO meta tags implementation, D14 sitemap/robots generation, D15 accessibility audit tooling, M13/M14 legal/trademark, M16/M17/M18, M26 admin identity/role designation.
 - **Gates:** G3 staging access OPEN; G4 Sprint 7 BUILD MODE **NOT AUTHORIZED**; M31 final Free Tier service setup PENDING; paid upgrades/billing not approved; production excluded until separate launch authorization.
 
+### 11.4 Ecosystem Vision (Owner Strategic Mandate — EXEC-10)
+
+The Owner Strategic Mandate (2026-12-27) records BaliGO as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem**, not merely a tour booking website or conventional marketplace. This mandate is documented as an authoritative strategic reference in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`.
+
+**Register status:** The ecosystem vision is recorded as a strategic reference only. It does not create a new AD decision, does not supersede any existing AD, does not authorize any platform implementation, and does not authorize Sprint 4–7 BUILD. AD-20 remains the governing platform scope and supersedes AD-9; the ecosystem domains and capabilities are long-term targets requiring separate Owner decisions, gates (M26/G3/G4), and BUILD authorization before any implementation.
+
+Related EXEC-10 documents: `docs/ECOSYSTEM_PRODUCT_ARCHITECTURE.md`, `docs/ECOSYSTEM_DIFFERENTIATION.md`, `docs/ECOSYSTEM_CONTENT_AND_DISCOVERY.md`, `docs/ECOSYSTEM_ROADMAP.md`, `docs/ECOSYSTEM_GAP_ANALYSIS.md`, `docs/ECOSYSTEM_TRACEABILITY_MATRIX.md`.
+
 ---
 
-*End of decision log (reconciled under EXEC-09; historical Sprint 0 sections retained).*
+*End of decision log (reconciled under EXEC-09; historical Sprint 0 sections retained; ecosystem vision recorded under EXEC-10).*
