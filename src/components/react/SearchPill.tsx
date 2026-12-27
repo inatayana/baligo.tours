@@ -71,6 +71,10 @@ export function SearchPill() {
             detail[key] = input ? input.value.trim() : '';
           });
           window.dispatchEvent(new CustomEvent('search-filters', { detail }));
+          // Placeholder consumer: search submission dispatches a CustomEvent but
+          // no page-level consumer is wired yet (Sprint 4 tour-filter integration).
+          // This is intentional placeholder behavior — no fake results are shown.
+          console.log('[BaliGO] Search submitted (placeholder):', detail);
         }}
         className={`${expanded ? 'flex' : 'hidden'} gap-2 md:flex`}
       >
@@ -78,14 +82,29 @@ export function SearchPill() {
           type="text"
           name="where"
           placeholder="Where?"
-          className="flex-1 border rounded px-3 py-2"
+          className="flex-1 border rounded px-3 py-2 min-h-[44px]"
           aria-label="Where"
           ref={firstInputRef}
         />
-        <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2" aria-label="When" />
-        <input type="text" name="what" placeholder="What?" className="flex-1 border rounded px-3 py-2" aria-label="What" />
-        <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2" aria-label="Who" />
-        <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340]">Search</button>
+        <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2 min-h-[44px]" aria-label="When" />
+        <select
+          name="what"
+          className="flex-1 border rounded px-3 py-2 min-h-[44px]"
+          aria-label="What"
+          defaultValue=""
+        >
+          <option value="">What?</option>
+          <option value="tours">Tours</option>
+          <option value="experiences">Experiences</option>
+          <option value="activities">Activities</option>
+          <option value="culinary">Culinary</option>
+          <option value="workshops">Workshops & Classes</option>
+          <option value="retreats">Retreats</option>
+          <option value="mobility">Mobility</option>
+          <option value="hospitality">Hospitality</option>
+        </select>
+        <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2 min-h-[44px]" aria-label="Who" />
+        <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340] min-h-[44px] min-w-[44px]">Search</button>
       </form>
     </div>
   );
