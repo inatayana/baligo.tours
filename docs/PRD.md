@@ -2,7 +2,15 @@
 
 > Sprint 0 planning document retained as the authoritative source for product requirements, reconciled under **EXEC-09** (2026-12-27, R-01..R-09).
 > All requirements trace to approved Product Owner decisions; original trace was AD-1..AD-12, D16..D19, now including Owner-approved platform decisions AD-13..AD-21, D19 resolved, D20/D21/D25/D30/D34 recognized, and D1/D3/D4/M12/D5/D9 resolved per `docs/DECISION_LOG.md` §§1a, 2, 11/12.
-> **Scope note:** AD-20 is the governing platform scope and supersedes AD-9 (retained as historical MVP scope). Historical MVP requirements below describe the former static website delivery scope; platform-target capabilities are not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED.
+> **Scope layers (EXEC-10-R1):** BaliGO is documented consistently across five scope layers:
+>
+> 1. **Ecosystem Vision / Long-Term Target:** Comprehensive Bali-rooted Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem (Owner Strategic Mandate; `docs/ECOSYSTEM_VISION_AND_MANDATE.md`). Strategic direction only — not implemented.
+> 2. **Complete Platform Capability Scope:** AD-20 governing scope — complete tourism discovery, booking, payment, administration, and e-voucher platform. Supersedes AD-9 (retained as historical MVP scope). Not implemented, not provisioned; Sprint 4–7 BUILD NOT AUTHORIZED.
+> 3. **MVP Delivery Scope (historical):** Static pre-launch marketing website (AD-9 historical record). Requirements below describe this former static website delivery scope only.
+> 4. **Sprint-Level Implementation Scope:** Sprint 3 Core UI & Navigation (**IN PROGRESS — NOT ACCEPTED**).
+> 5. **Deferred and Future Capabilities:** Ecosystem domains and platform capabilities not yet authorized (see `docs/ECOSYSTEM_ROADMAP.md`). Require separate Owner decisions, gates, and BUILD authorization.
+>
+> These layers must not be conflated. Historical MVP/scaffold content is preserved where useful but is not the final product definition.
 
 ## 1. Product Vision and Positioning
 
@@ -20,13 +28,7 @@
 
 ### Ecosystem Alignment (EXEC-10)
 
-BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem** (Owner Strategic Mandate, documented in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`), not merely a tour booking website or conventional marketplace. This PRD records the historical MVP requirements and platform-target scope separately:
-
-- **Platform target (AD-20, governing scope):** Complete tourism discovery, booking, payment, administration, and e-voucher platform; supersedes AD-9. Not implemented; Sprint 4–7 BUILD NOT AUTHORIZED.
-- **MVP Delivery Scope (historical):** Static pre-launch marketing website (AD-9 retained as historical record).
-- **Sprint-Level Implementation Scope:** Sprint 3 Core UI & Navigation (**IN PROGRESS — NOT ACCEPTED**).
-
-The ecosystem vision, domain & capability map, differentiation strategy, content/discovery architecture, phased roadmap, gap analysis, and traceability matrix are documented in `docs/ECOSYSTEM_*.md`. Documenting a future ecosystem capability does not authorize its implementation.
+BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem** (Owner Strategic Mandate, documented in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`), not merely a tour booking website or conventional marketplace. This PRD records the historical MVP requirements and platform-target scope separately under the five scope layers above. The ecosystem vision, domain & capability map, differentiation strategy, content/discovery architecture, phased roadmap, gap analysis, and traceability matrix are documented in `docs/ECOSYSTEM_*.md`. Documenting a future ecosystem capability does not authorize its implementation.
 
 ## 2. Product Objectives and Measurable Outcomes
 

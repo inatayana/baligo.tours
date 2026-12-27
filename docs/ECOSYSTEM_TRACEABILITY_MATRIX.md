@@ -32,7 +32,7 @@
 | `docs/ECOSYSTEM_ROADMAP.md` | Phased Ecosystem Product Roadmap | Scope layers, phased capabilities, gates, pending decisions |
 | `docs/ECOSYSTEM_GAP_ANALYSIS.md` | Focused Gap Analysis | Current state vs vision, architectural limitations, unresolved decisions |
 | `docs/DECISION_LOG.md` | Decision Register | AD-13..AD-21, AD-20 supersedes AD-9, D20/D21/D25/D30/D34, M31, pending D22–D35, gates |
-| `docs/PRS.md` / `docs/PRD.md` | Product Requirements | Product vision, objectives, user journeys, FR/NFR |
+| `docs/PRD.md` | Product Requirements | Product vision, objectives, user journeys, FR/NFR |
 | `docs/PPS.md` | Product & Platform Specification | Platform overview, taxonomy, page modules, booking architecture (§18) |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Technical Architecture | Stack, rendering model (D21), security, hosting (D19 resolved) |
 | `docs/SITEMAP.md` | Page hierarchy & URL conventions | Page inventory, navigation structure, URL conventions |

@@ -8,9 +8,22 @@
 - Working tagline: **Discover Bali Beyond the Ordinary**.
 
 ## 2. Purpose
+
+### Scope layers (EXEC-10-R1)
+
+This document records the historical brand architecture. Five scope layers apply and must not be conflated:
+
+| Layer | Definition | Status |
+|-------|-----------|--------|
+| **1. Ecosystem Vision / Long-Term Target** | Comprehensive Bali-rooted Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem (Owner Strategic Mandate; `docs/ECOSYSTEM_VISION_AND_MANDATE.md`) | Strategic direction only — not implemented |
+| **2. Complete Platform Capability Scope** | AD-20 governing scope — complete tourism discovery, booking, payment, administration, and e-voucher platform; supersedes AD-9 | Approved target; **not implemented, not provisioned**; Sprint 4–7 BUILD NOT AUTHORIZED |
+| **3. MVP Delivery Scope (historical)** | Static pre-launch marketing website (AD-9 historical record) | Minimal scaffold on `main`; not the final product definition |
+| **4. Sprint-Level Implementation Scope** | Sprint 3 Core UI & Navigation | **IN PROGRESS — NOT ACCEPTED** |
+| **5. Deferred and Future Capabilities** | Ecosystem domains and platform capabilities not yet authorized (`docs/ECOSYSTEM_ROADMAP.md`) | Require separate Owner decisions, gates, and BUILD authorization |
+
 Pre-launch marketing website for Bali tour destinations and hospitality experiences (historical MVP scope, AD-9 retained as historical record). BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem** (Owner Strategic Mandate, documented in `docs/ECOSYSTEM_VISION_AND_MANDATE.md`), not merely a tour booking website or conventional marketplace.
 
-This document records the historical brand architecture. The ecosystem scope (AD-20 governing scope, superseding AD-9) is not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED. Booking, payments, user accounts, and admin dashboards remain future scope; documenting them as platform target does not authorize implementation.
+The ecosystem scope (AD-20 governing scope, superseding AD-9) is not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED. Booking, payments, user accounts, and admin dashboards remain future scope; documenting them as platform target does not authorize implementation.
 
 ## 3. Approved Product Owner Decisions (AD-1 through AD-12)
 

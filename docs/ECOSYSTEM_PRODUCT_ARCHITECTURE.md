@@ -18,19 +18,32 @@ This document defines BaliGO's strategic ecosystem product architecture: a coher
 
 ## 2. Ecosystem Domain Map
 
-Nine strategic ecosystem domains. Each domain is described by its strategic purpose, core entities, relationships, and indicative phase. **None are implemented or authorized for BUILD.**
+Nine strategic ecosystem domains, grouped by domain category. Each domain is described by its strategic purpose, core entities, relationships, and indicative phase. **None are implemented or authorized for BUILD.**
 
-| # | Domain | Strategic Purpose | Core Entities | Indicative Phase |
-|---|--------|-------------------|---------------|------------------|
-| D1 | Destination Discovery & Intelligence | Organize discovery around Bali's places, regions, culture, and communities | Destination, Region, Place, CulturalSite, NatureArea, Community | Long-term target |
-| D2 | Tours, Activities & Authentic Local Experiences | Curated bookable and inquiry-able experiences with verified operational info | Experience, Tour, Activity, Itinerary, Variant, Offering | Platform target (AD-20) |
-| D3 | Culture, Heritage, Nature & Community Experiences | Culture/heritage/nature/community as discovery attributes and journey themes | CultureTopic, HeritageSite, NatureTheme, CommunityEvent | Long-term target |
-| D4 | Hospitality & Local Service Offerings | Local hospitality stays and services integrated into discovery | Accommodation, Stay, HospitalityService | Platform target (AD-20) |
-| D5 | Accommodation, Mobility, Food, Wellness & Relevant Tourism Services | Adjacent tourism services enabling end-to-end trips | Transport, Transfer, Restaurant, WellnessService, TourismService | Long-term target |
-| D6 | Local Provider, Operator, Artisan, Guide & Community Network | Local supply relationships and ecosystem integration | Provider, Operator, Artisan, Guide, Community, Supplier | Platform target (AD-20; AD-14 Listing Integrity) |
-| D7 | Traveler Discovery, Personalization, Trip Planning & Booking Journey | Traveler-facing search, filter, planning, inquiry/booking journey | Traveler, SearchSession, Trip, Inquiry, Booking, Reservation | Platform target (AD-20) |
-| D8 | Local Economic Participation & Sustainable Tourism | Local value creation, community/regional development, responsible tourism | LocalBenefit, SustainabilityMetric, CommunityProgram | Long-term target |
-| D9 | BaliGO Curation, Quality, Trust, Safety & Responsible Tourism Standards | Curated quality and trust framework (D17 BaliGO Curated Standard) | CurationRule, QualityScore, TrustSignal, SafetyStandard | Platform target (AD-20; D17 framework existence approved) |
+| # | Domain | Category | Strategic Purpose | Core Entities | Indicative Phase |
+|---|--------|----------|-------------------|---------------|------------------|
+| D1 | Destination Discovery & Intelligence | Content, Destination Intelligence & Discovery | Organize discovery around Bali's places, regions, culture, and communities | Destination, Region, Place, CulturalSite, NatureArea, Community | Long-term target |
+| D2 | Tours, Activities & Authentic Local Experiences | Core Business Domain | Curated bookable and inquiry-able experiences with verified operational info | Experience, Tour, Activity, Itinerary, Variant, Offering | Platform target (AD-20) |
+| D3 | Culture, Heritage, Nature & Community Experiences | Content, Destination Intelligence & Discovery | Culture/heritage/nature/community as discovery attributes and journey themes | CultureTopic, HeritageSite, NatureTheme, CommunityEvent | Long-term target |
+| D4 | Hospitality & Local Service Offerings | Core Business Domain | Local hospitality stays and services integrated into discovery | Accommodation, Stay, HospitalityService | Platform target (AD-20) |
+| D5 | Accommodation, Mobility, Food, Wellness & Relevant Tourism Services | Supporting Business Domain | Adjacent tourism services enabling end-to-end trips | Transport, Transfer, Restaurant, WellnessService, TourismService | Long-term target |
+| D6 | Local Provider, Operator, Artisan, Guide & Community Network | Local Provider & Community Participation | Local supply relationships and ecosystem integration | Provider, Operator, Artisan, Guide, Community, Supplier | Platform target (AD-20; AD-14 Listing Integrity) |
+| D7 | Traveler Discovery, Personalization, Trip Planning & Booking Journey | Platform Capability | Traveler-facing search, filter, planning, inquiry/booking journey | Traveler, SearchSession, Trip, Inquiry, Booking, Reservation | Platform target (AD-20) |
+| D8 | Local Economic Participation & Sustainable Tourism | Local Provider & Community Participation | Local value creation, community/regional development, responsible tourism | LocalBenefit, SustainabilityMetric, CommunityProgram | Long-term target |
+| D9 | BaliGO Curation, Quality, Trust, Safety & Responsible Tourism Standards | Trust, Quality, Safety & Governance | Curated quality and trust framework (D17 BaliGO Curated Standard) | CurationRule, QualityScore, TrustSignal, SafetyStandard | Platform target (AD-20; D17 framework existence approved) |
+
+### Domain Category Definitions
+
+| Category | Included Domains | Description |
+|----------|-----------------|-------------|
+| **Core Business Domains** | D2, D4 | The primary revenue- and experience-facing domains: curated tours/activities/experiences and hospitality/local service offerings. |
+| **Supporting Business Domains** | D5 | Adjacent tourism services (mobility, food, wellness, transport) that enable end-to-end trips but are not the core offering. |
+| **Platform Capabilities** | D7 | Traveler-facing discovery, personalization, trip planning, inquiry/booking journey infrastructure. |
+| **Content, Destination Intelligence & Discovery** | D1, D3 | Destination, place, culture, heritage, nature, and community intelligence that powers discovery beyond a flat product listing. |
+| **Local Provider & Community Participation** | D6, D8 | Local supply relationships, provider/community network, and local economic participation considerations. |
+| **Trust, Quality, Safety & Governance** | D9 | Curation, quality standards, trust signals, safety, and responsible tourism governance (D17 BaliGO Curated Standard). |
+
+Relationship notes:
 
 ## 3. Domain Model & Entity Relationships
 

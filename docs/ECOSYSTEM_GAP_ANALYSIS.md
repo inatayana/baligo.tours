@@ -57,7 +57,21 @@ These decisions must be resolved by the Product Owner before any ecosystem or pl
 | M17 Offline fallback content | PWA offline capability | Yes (Product Owner) |
 | M18 Search URL parameter convention | Search/state sync | Architect |
 
-## 5. What Remains Out of Scope (EXEC-10)
+## 5. Scope Layer Consistency
+
+All documents reviewed in this gap analysis consistently distinguish the five scope layers:
+
+| Layer | Status in Reviewed Documents |
+|-------|------------------------------|
+| 1. Ecosystem Vision / Long-Term Target | Authoritative strategic reference only (`docs/ECOSYSTEM_VISION_AND_MANDATE.md`); not implemented |
+| 2. Complete Platform Capability Scope (AD-20) | Approved target; not implemented/provisioned; Sprint 4–7 BUILD NOT AUTHORIZED |
+| 3. MVP Delivery Scope (AD-9 historical) | Preserved as historical record; minimal scaffold on `main`; not the final product definition |
+| 4. Sprint-Level Implementation Scope | Sprint 3 Core UI & Navigation — IN PROGRESS — NOT ACCEPTED |
+| 5. Deferred and Future Capabilities | Not authorized; require separate Owner decisions, gates, and BUILD authorization |
+
+No reviewed document conflates historical MVP/scaffold content with the final product definition, nor implies approval of any deferred or platform-target capability.
+
+## 6. What Remains Out of Scope (EXEC-10)
 
 - No broad re-audit unrelated to EXEC-10.
 - No implementation of any ecosystem domain or platform capability.

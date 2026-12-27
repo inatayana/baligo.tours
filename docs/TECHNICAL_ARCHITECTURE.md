@@ -4,6 +4,8 @@
 > **Reconciled direction:** **Cloudflare Pages remains the hosting target (AD-7; D19 resolved).** **D21 records Astro Hybrid on Cloudflare Pages as Owner-approved architectural direction** (prerender evergreen public pages; SSR only for justified dynamic/transactional/server-only routes). **Adapter implementation, Workers changes, architecture spikes, and provisioning are NOT performed or authorized by EXEC-09.**
 > **Scope note:** AD-20 governs platform scope and supersedes AD-9; D20/D21/D25/D30/D34 recognized, not implemented/provisioned. Current `main` implementation is a minimal Astro scaffold; no verified deployment exists.
 > **Canonical toolchain baseline (R-04):** Astro **5.18.2**, Node **24**, aligned `package-lock.json` (R3 recovery branch `8a5046b`). Tailwind v4 evaluation remains deferred. App dependencies/CI not modified by EXEC-09.
+>
+> **Scope layers (EXEC-10-R1):** This architecture document covers the historical MVP Delivery Scope (static-first, islands architecture, AD-9 retained as historical record) and records the platform target (AD-20) as future direction only. It is not the Ecosystem Vision, Complete Platform Capability Scope, Sprint-Level Implementation Scope (Sprint 3 — IN PROGRESS — NOT ACCEPTED), or Deferred capabilities. See `docs/ECOSYSTEM_ROADMAP.md` §2 for all five scope layers.
 
 ## 1. Architecture Principles
 

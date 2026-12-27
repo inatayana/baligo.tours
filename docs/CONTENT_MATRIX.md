@@ -2,6 +2,8 @@
 
 > Sprint 1 deliverable. Content inventory by page, with status and owner.
 > All content marked [PLACEHOLDER] must be supplied by the Product Owner before implementation.
+>
+> **Scope layers (EXEC-10-R1):** This content matrix describes the historical MVP Delivery Scope (static pre-launch website, AD-9 retained as historical record). It is not the Ecosystem Vision, Complete Platform Capability Scope (AD-20), Sprint-Level Implementation Scope (Sprint 3 — IN PROGRESS — NOT ACCEPTED), or Deferred capabilities. See `docs/ECOSYSTEM_ROADMAP.md` §2 for all five scope layers.
 
 ## 1. Content Status Legend
 

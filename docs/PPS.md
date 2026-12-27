@@ -6,13 +6,25 @@
 
 ## 1. Product and Platform Overview
 
+### Scope layers (EXEC-10-R1)
+
+PPS distinguishes five scope layers, which must not be conflated:
+
+| Layer | Definition | Status |
+|-------|-----------|--------|
+| **1. Ecosystem Vision / Long-Term Target** | Comprehensive Bali-rooted Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem (Owner Strategic Mandate; `docs/ECOSYSTEM_VISION_AND_MANDATE.md`) | Strategic direction only — not implemented |
+| **2. Complete Platform Capability Scope** | AD-20 governing scope — complete tourism discovery, booking, payment, administration, and e-voucher platform; supersedes AD-9 | Approved target; **not implemented, not provisioned**; Sprint 4–7 BUILD NOT AUTHORIZED |
+| **3. MVP Delivery Scope (historical)** | Static pre-launch marketing website (AD-9 historical record; exclusions retained as historical) | Minimal scaffold on `main`; not the final product definition |
+| **4. Sprint-Level Implementation Scope** | Sprint 3 Core UI & Navigation | **IN PROGRESS — NOT ACCEPTED** |
+| **5. Deferred and Future Capabilities** | Ecosystem domains and platform capabilities not yet authorized (`docs/ECOSYSTEM_ROADMAP.md`) | Require separate Owner decisions, gates, and BUILD authorization |
+
 **Product (Historical MVP)**: BaliGO Pre-Launch Marketing Website; **Platform Target (AD-20)**: complete tourism discovery, booking, payment, administration, and e-voucher platform
 **Ecosystem Vision**: Comprehensive Bali-rooted Destination, Tourism, Local Experiences, Hospitality & Community Ecosystem (Owner Strategic Mandate; see `docs/ECOSYSTEM_VISION_AND_MANDATE.md`) — strategic direction only, not implemented
 **Platform**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS); D21 records Astro Hybrid on Cloudflare Pages as approved direction (not implemented)
 **Hosting Baseline**: Cloudflare Pages retained (AD-7; D19 resolved by EXEC-09 R-03)
-**Domain**: baligo.tours (AD-4)  
+**Domain**: baligo.tours (AD-4)
 **Architecture**: Static-first public content/islands (AD-8); D21 Astro Hybrid direction recognized
-**Primary Language**: English (AD-5)  
+**Primary Language**: English (AD-5)
 **Historical MVP Exclusions (AD-9 — SUPERSEDED by AD-20)**: Supabase/Auth, Midtrans, booking engine, user auth
 **PWA Status**: Approved product requirement (AD-11), implementation details pending  
 **Accessibility**: WCAG 2.2 AA approved (D16)

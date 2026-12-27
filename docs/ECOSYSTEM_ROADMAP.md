@@ -40,7 +40,29 @@
 | Sustainable / local participation (D8) | Local value creation | Community/regional benefit, responsible tourism | D8 design considerations | Long-term target (NOT AUTHORIZED) | None implemented | Impacts not guaranteed | Design consideration only |
 | Curation / quality / trust (D9) | Curated quality framework | Trust signals, curation standards | D17 framework pending | Platform target (NOT AUTHORIZED) | Curation rules, quality scores | Detailed criteria pending Owner approval | Framework existence approved only |
 
-## 4. Gates & Pending Decisions
+## 4. Foundational vs Dependent Capabilities
+
+The following sequencing clarifies logical dependencies: foundational capabilities must be in place before dependent capabilities can be implemented. **This sequencing does not authorize implementation of any capability.**
+
+| Capability | Type | Logical Dependencies | Notes |
+|------------|------|---------------------|-------|
+| Search Pill + bottom/top nav (Sprint 3) | Foundational | AD-12, AD-10 | Core discovery UI; Sprint 3 IN PROGRESS — NOT ACCEPTED |
+| Tour catalogue + client-side filter | Dependent on Sprint 3 | AD-10, AD-12, M2 tour catalog | Requires search/filter UI foundation; Sprint 4 target — NOT AUTHORIZED |
+| PWA service worker / offline / manifest | Dependent on Sprint 3 | AD-11, M16/M17, D11/D12 | Requires static build foundation; Sprint 4 target — NOT AUTHORIZED |
+| SEO meta tags, sitemap, robots | Dependent on Sprint 3 | AD-19, D13/D14 | Requires page structure foundation; Sprint 5 target — NOT AUTHORIZED |
+| WCAG 2.2 AA accessibility | Dependent on Sprint 3 | D16, D15 | Requires UI component foundation; Sprint 5 target — NOT AUTHORIZED |
+| CSP headers, caching | Dependent on Sprint 3 | AD-7, D11/D12 | Requires hosting/deployment foundation; Sprint 5 target — NOT AUTHORIZED |
+| Booking / payment / reservation | Dependent on platform target authorization | AD-15/16, D20/D25/D30/D34, D22–D29 | Requires Supabase, SSR (D21), payment gateway (D22); Platform target — NOT AUTHORIZED |
+| Admin / provider / inventory mgmt | Dependent on platform target authorization | AD-14/15, D25, M26 | Requires RBAC, RLS, TOTP MFA; admin identity (M26) open; Platform target — NOT AUTHORIZED |
+| E-voucher / confirmation | Dependent on booking capability | AD-17 | Requires booking lifecycle confirmation; Platform target — NOT AUTHORIZED |
+| Destination & place intelligence (D1) | Dependent on ecosystem content | M1–M6, editorial content | Requires destination content model; Long-term target — NOT AUTHORIZED |
+| Local provider network (D6) | Dependent on platform target authorization | AD-14, AD-20 | Requires verified supplier onboarding (AD-14 catalog approval); Platform target — NOT AUTHORIZED |
+| Sustainable / local participation (D8) | Dependent on ecosystem strategy | D8 design considerations | Design consideration only; impacts not guaranteed; Long-term target — NOT AUTHORIZED |
+| Curation / quality / trust (D9) | Dependent on D17 framework approval | D17 framework pending | Requires curation rules/quality scores criteria; Platform target — NOT AUTHORIZED |
+
+**Sequencing rule:** Foundational capabilities (e.g., Sprint 3 navigation) precede dependent capabilities (e.g., tour catalogue, PWA). Platform-target capabilities (booking, admin, e-voucher) depend on multiple foundational layers and on unresolved Owner decisions (D22–D35, M26, G3/G4). No capability is authorized for implementation by this sequencing.
+
+## 5. Gates & Pending Decisions
 
 | Gate / Decision | ID | Status | Required Before Ecosystem/Platform Implementation |
 |-----------------|----|--------|---------------------------------------------------|

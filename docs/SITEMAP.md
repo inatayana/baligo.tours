@@ -2,6 +2,8 @@
 
 > Sprint 1 deliverable. Finalized page hierarchy and URL structure.
 
+> **Scope layers (EXEC-10-R1):** This sitemap describes the historical MVP Delivery Scope (static pre-launch website, AD-9 retained as historical record). It is not the Ecosystem Vision, Complete Platform Capability Scope (AD-20), Sprint-Level Implementation Scope (Sprint 3 — IN PROGRESS — NOT ACCEPTED), or Deferred capabilities. See `docs/ECOSYSTEM_ROADMAP.md` §2 for all five scope layers.
+
 ---
 
 ## 1. Page Inventory

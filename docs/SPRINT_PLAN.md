@@ -4,6 +4,8 @@
 > **Status reconciliation:** Sprint 0 is a **historical, completed planning phase** (not the current phase). The project is past Sprint 0 with a minimal Astro scaffold on `main`, failing `main` CI, and unmerged branches; **Sprint 3 remains IN PROGRESS — NOT ACCEPTED**; Sprint 4–6 work is not accepted; **Sprint 7 BUILD MODE is NOT AUTHORIZED** (G4; M26/G3 open). AD-20 governs platform scope and supersedes AD-9; platform-target capabilities are not implemented or authorized.
 > **Canonical toolchain baseline (R-04):** Astro 5.18.2, Node 24, aligned lockfile (R3 recovery baseline); Tailwind v4 evaluation deferred.
 > **Branch/CI disposition (R-08):** R3 baseline selected; PR #1 remains unmerged pending separate merge authorization; `main` branch protection/rulesets are not configured; no agent merge/delete/rewrite/settings change is authorized.
+>
+> **Scope layers (EXEC-10-R1):** This sprint plan describes the historical MVP Delivery Scope and Sprint-Level Implementation Scope (Sprint 3 Core UI & Navigation). It is not the Ecosystem Vision, Complete Platform Capability Scope (AD-20), or Deferred capabilities. See `docs/ECOSYSTEM_ROADMAP.md` §2 for all five scope layers.
 
 ## 1. Sprint Overview
 
