@@ -32,9 +32,11 @@ BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Loc
 
 ## 2. Product Objectives and Measurable Outcomes
 
+> **Scope note (EXEC-10-R1A):** The objectives below describe the **historical MVP delivery scope** (static pre-launch marketing website, AD-9 retained as historical record). They are **not** BaliGO's long-term ecosystem objectives and do not represent current sprint authorization. PRD-OBJ-01, PRD-OBJ-02, PRD-OBJ-03, PRD-OBJ-04, PRD-OBJ-05, and PRD-OBJ-06 are historical MVP delivery metrics; Sprint 4–7 BUILD remains NOT AUTHORIZED and Sprint 3 remains IN PROGRESS — NOT ACCEPTED.
+
 | ID | Objective | Metric | Target |
 |----|-----------|--------|--------|
-| PRD-OBJ-01 | Launch pre-launch marketing website | Sprint 6 deployment to baligo.tours | Live at https://baligo.tours |
+| PRD-OBJ-01 | Launch pre-launch marketing website **(historical MVP delivery objective)** | Sprint 6 deployment to baligo.tours | Live at https://baligo.tours (historical Sprint 6 target) |
 | PRD-OBJ-02 | Core Web Vitals performance | LCP, CLS, INP | LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms |
 | PRD-OBJ-03 | Accessibility compliance | WCAG 2.2 AA audit | Pass (D16 Approved) |
 | PRD-OBJ-04 | PWA installability | Lighthouse PWA score | ≥ 90 (AD-11 Approved) |
@@ -54,7 +56,9 @@ BaliGO is envisioned as a comprehensive, Bali-rooted **Destination, Tourism, Loc
 
 ## 4. User Needs, Use Cases, and Journeys
 
-### Core User Journeys
+### Historical MVP User Journeys
+
+> **Scope note (EXEC-10-R1A):** The static website journeys below describe the **historical MVP delivery scope** (AD-9 retained as historical record). They do **not** define the complete future journeys of travelers, local providers, operators, artisans, guides, communities, or other ecosystem participants. Ecosystem-level journeys are documented separately in `docs/ECOSYSTEM_CONTENT_AND_DISCOVERY.md` and `docs/ECOSYSTEM_PRODUCT_ARCHITECTURE.md`. Sprint 4–7 BUILD remains NOT AUTHORIZED.
 
 | Journey ID | Name | Steps | Entry Points |
 |------------|------|-------|--------------|
