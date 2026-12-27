@@ -1,178 +1,177 @@
 # AGENTS.md — BaliGO Project Governance
 
-> Root-level agent instruction file. Defines permanent project governance, roles, approval gates, and operational constraints.
+> Root mandatory instruction file for every agent and human contributor. Read this before acting.
+> Detailed procedures, templates, and control definitions: `docs/AGENT_GOVERNANCE_AND_EXECUTION_FRAMEWORK.md`.
+> Verified governance findings and conflict register: `docs/GOVERNANCE_HARDENING_AUDIT.md`.
+> This file and the framework do not approve any sprint, merge, deployment, GitHub setting change, or product feature. **Sprint 3 remains IN PROGRESS — NOT ACCEPTED.** **Sprint 7 BUILD MODE remains NOT AUTHORIZED.**
 
-## 1. Project Identity
+## 1. Authority and Source Hierarchy
+
+When sources conflict, apply this order and escalate if the conflict is material:
+
+1. Explicit current Product Owner authorization for the task and recorded Owner-approved decisions/gates.
+2. Approved decisions in `docs/DECISION_LOG.md` and recorded Owner decision records, preserving supersession and pending status.
+3. Locked baseline documents (`docs/PRD.md`, `docs/PPS.md`, architecture, design, security, SEO, accessibility, acceptance, QA, sprint, and standards docs) where consistent with later explicit Owner decisions.
+4. This `AGENTS.md` and the execution framework.
+5. The authorized Task Authorization Contract (TAC).
+6. Existing repository implementation—evidence of what exists, never proof of approval or acceptance.
+7. Assumptions, proposals, agent reports, and unmerged branch content—never authoritative unless explicitly approved.
+
+- Agents MUST NOT resolve a material conflict between a locked baseline and a later Owner decision by assumption or by silently rewriting the locked document. Stop and escalate.
+- Before proposing or implementing any product feature, consult `docs/PRD.md` and `docs/PPS.md` and cite applicable traceability IDs (`PRD-FR-xxx`, `PRD-NFR-xxx`, `PRD-BR-xxx`, `PPS-MOD-xxx`, `PPS-UI-xxx`, `PPS-PWA-xxx`, etc.).
+- Do not treat unmerged branch code or reports as approved, verified, merged, or accepted.
+
+## 2. Project Identity
 
 - **Project Name**: BaliGO
 - **Domain**: baligo.tours
 - **Descriptor**: Destination & Hospitality
 - **Tagline**: Discover Bali Beyond the Ordinary
 - **Master Brand**: BaliGO (no MADE brand)
-- **Approved Architecture**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS)
-- **Hosting Baseline**: Cloudflare Pages (AD-7)
-- **Primary Language**: English (AD-5)
+- **Approved Stack (AD-6)**: Astro + React + TypeScript + Tailwind CSS
+- **Hosting Baseline (AD-7)**: Cloudflare Pages
+- **Primary Language (AD-5)**: English
+- **Accessibility Target (D16)**: WCAG 2.2 AA
+- **PWA (AD-11)**: Approved product requirement; implementation details pending unless separately verified
 
-## 2. Approved Product Owner Decisions (AD-1 through AD-12)
+## 3. Verified Current State (2026-12-27 Snapshot)
 
-| ID | Decision | Approved Value |
-|----|----------|----------------|
-| AD-1 | Master Brand | BaliGO |
-| AD-2 | Descriptor | Destination & Hospitality |
-| AD-3 | Working Tagline | Discover Bali Beyond the Ordinary |
-| AD-4 | Domain | baligo.tours |
-| AD-5 | Primary Language | English |
-| AD-6 | Technology Stack | Astro + React + TypeScript + Tailwind CSS |
-| AD-7 | Hosting | Cloudflare Pages |
-| AD-8 | Architecture | Static-first, islands architecture |
-| AD-9 | MVP Exclusions | No Supabase/Auth, no Midtrans, no booking engine, no user authentication |
-| AD-10 | Strategic Business Categories | Nine BaliGO-prefixed categories |
-| AD-11 | PWA | Approved product requirement |
-| AD-12 | Mobile-first UX/Navigation | Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets |
+These facts come from read-only Git/GitHub/file inspection recorded in `docs/GOVERNANCE_HARDENING_AUDIT.md`. Re-verify during preflight; do not assume documentation claims are current.
 
-## 3. Additional Approved Decisions
+- `main` baseline: `6cd9fced52d59238ee170f4d98caf91cbea21779`; repository `inatayana/baligo.tours` is public with default branch `main`.
+- Actual `main` implementation is a **minimal Astro scaffold**, not the documented product: only `/`, `/tours`, and `/tours/sample-tour`; missing `about`/`contact`/`faq`/legal/404 routes; components not wired into layouts/pages; no `src/content/tours`; no PWA manifest or service worker.
+- `main` CI is **failing** (run `50707209401`, `npm ci` ERESOLVE: Astro `^6.0.0` vs `@astrojs/tailwind@6.0.2` peer range, Node 20). Draft PR `#1` has a successful branch CI run `52044240492` but is unmerged and its body is stale.
+- GitHub branch protection: **none** (`main` protection API returns 404 "Branch not protected"; sampled branches `protected: false`); rulesets `[]`; no required checks/reviews; secret scanning/push protection/Dependabot updates disabled; no CODEOWNERS, Dependabot config, or `SECURITY.md`; environments `0`; deployments `[]`; Pages API 404.
+- No production deployment or verified staging preview exists. No real-device, screen-reader, PWA installability, or production-readiness verification exists on the main baseline.
+- **Sprint 3: IN PROGRESS — NOT ACCEPTED.** Sprint 4–6 work is not accepted; Sprint 7 BUILD MODE is **NOT AUTHORIZED** (G4 open; M26/G3 open; production excluded).
+- `feature/sprint3-core-ui-navigation` (`8a87e83`, 25 commits ahead) is unmerged and unaccepted; it contains later Owner decision records and Sprint 3–6-era implementation/reports. Do not merge, deploy, or treat it as accepted without explicit authorization.
+- Documentation conflicts are unresolved pending Owner reconciliation (AD-10 taxonomy drift, stale Sprint 0/no-code/M12 claims, static AD-9 baseline vs recorded full-platform AD-20, protection claims, acceptance/QA drift). See audit §7.
 
-| ID | Decision | Status |
-|----|----------|--------|
-| D16 | WCAG 2.2 AA accessibility target | APPROVED |
-| D17 | BaliGO Curated Standard as internal quality framework | APPROVED |
-| D18 | Sprint cadence: one week per sprint | APPROVED |
-| D19 | Hosting architecture comparison: Cloudflare Pages vs Cloudflare Workers | PENDING REVIEW |
+## 4. Approved Decisions and Reconciliation Notice
 
-## 4. Roles and Responsibilities
+### Approved AD-1 through AD-12
 
-### Product Owner
-- Owns product vision, scope, and prioritization
-- Approves all AD decisions and sprint deliverables
-- Provides missing information (M1–M18) and resolves pending decisions (D1–D19)
-- Authorizes phase transitions (Sprint 0 → Sprint 1, documentation → application development)
-- Reviews and approves strategic direction and quality frameworks
+| ID    | Decision                      | Approved Value                                                                                                                                                                                                                                                                                   |
+| ----- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| AD-1  | Master Brand                  | BaliGO                                                                                                                                                                                                                                                                                           |
+| AD-2  | Descriptor                    | Destination & Hospitality                                                                                                                                                                                                                                                                        |
+| AD-3  | Working Tagline               | Discover Bali Beyond the Ordinary                                                                                                                                                                                                                                                                |
+| AD-4  | Domain                        | baligo.tours                                                                                                                                                                                                                                                                                     |
+| AD-5  | Primary Language              | English                                                                                                                                                                                                                                                                                          |
+| AD-6  | Technology Stack              | Astro + React + TypeScript + Tailwind CSS                                                                                                                                                                                                                                                        |
+| AD-7  | Hosting                       | Cloudflare Pages                                                                                                                                                                                                                                                                                 |
+| AD-8  | Architecture                  | Static-first, islands architecture                                                                                                                                                                                                                                                               |
+| AD-9  | MVP Exclusions                | Historical locked-main value: no Supabase/Auth, Midtrans, booking engine, or user authentication. **Recorded Owner decision AD-20 on the unmerged feature branch supersedes AD-9; reconciliation into `main` pending Owner approval.**                                                           |
+| AD-10 | Strategic Business Categories | **Eight** BaliGO-prefixed customer-facing categories: BaliGO Tours, BaliGO Experiences, BaliGO Activities, BaliGO Culinary, BaliGO Workshops & Classes, BaliGO Retreats, BaliGO Mobility, BaliGO Hospitality. Nature is a secondary discovery attribute, not a customer-facing primary category. |
+| AD-11 | PWA                           | Approved product requirement (install prompt not guaranteed on every browser/device; implementation details pending until verified)                                                                                                                                                              |
+| AD-12 | Mobile-first UX/Navigation    | Global Search Pill (WHERE, WHEN, WHAT, WHO); bottom nav (Discover, Explore, Saved, Trips, Profile); desktop top nav; safe areas; minimum 44px touch targets; unobstructed search/booking flows; non-functional controls not represented as completed                                             |
 
-### Architect
-- Maintains technical architecture documentation
-- Ensures architecture decisions align with AD-1..AD-12
-- Reviews technical implementation plans before Sprint 2+
-- Documents architecture trade-offs and rationale
-- Escalates scope or architecture conflicts to Product Owner
+### Additional Decisions
 
-### Coding Agents
-- Implement only authorized scope per active phase
-- Follow approved architecture, design system, and development standards
-- Do not invent business, legal, supplier, operational, or contact information
-- Distinguish approved decisions, pending decisions, assumptions, and proposals in all outputs
-- Require evidence-based reporting; no unsupported claims
-- Run tests and independent verification before declaring work complete
+| ID  | Decision                                              | Status                                                                                                                                                                   |
+| --- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D16 | WCAG 2.2 AA accessibility target                      | APPROVED                                                                                                                                                                 |
+| D17 | BaliGO Curated Standard as internal quality framework | APPROVED                                                                                                                                                                 |
+| D18 | Sprint cadence: one week per sprint                   | APPROVED                                                                                                                                                                 |
+| D19 | Hosting architecture: Cloudflare Pages vs Workers     | PENDING REVIEW on `main`; unmerged feature branch records "Cloudflare retained (recommended), Owner acknowledgment requested"—do not treat as final without Owner record |
 
-## 5. Approval Gates
+### Recorded Later Owner Decisions (Unmerged Feature Branch — Reconciliation Pending)
 
-| Gate | Authority | Criteria |
-|------|-----------|----------|
-| Documentation Complete | Product Owner | All 19 docs exist, cross-references consistent, AD-1..AD-12 preserved |
-| Sprint 0 Sign-off | Product Owner | Documentation package approved, unresolved decisions documented |
-| Sprint 1 Start | Product Owner | Product & Design Readiness deliverables approved |
-| Sprint 2 Start | Product Owner + Architect | Engineering Foundation specs approved, Git initialized |
-| Application Development Start | Product Owner | Sprint 0 + Sprint 1 + Sprint 2 exit criteria met |
-| Deployment | Product Owner + Architect | Sprint 6 exit criteria met, production deployment authorized |
+The unmerged branch `feature/sprint3-core-ui-navigation` records Owner directives that are effective Owner decisions but are **not yet reconciled into `main` locked baseline**:
 
-## 6. Phase-Based Authorization
+- **AD-13..AD-21** recorded as Owner-approved: commercial model (DMC/travel agent/marketplace), listing integrity, admin-managed booking/inventory, online payment/commerce, confirmation/e-voucher, WhatsApp/email communication, SEO/discovery, full-platform scope/single launch, documentation consolidation.
+- **AD-20** records full discovery/booking/payment/admin/e-voucher platform scope and expressly **supersedes AD-9**. No interim preview/placeholder commercial launch.
+- **D20, D21, D25, D30, D34** recorded Owner Approved: Supabase PostgreSQL (Singapore; Free initial staging under FREE-TIER-FIRST), Astro Hybrid on Cloudflare Pages, Supabase Auth + mandatory TOTP MFA + RBAC + RLS, pg_cron/Edge Functions + recovery objectives (PITR/RPO/RTO **not verified/not available on Free**), Supabase Storage public/private separation.
+- **M31 FREE-TIER-FIRST strategy** approved (Supabase Free Singapore + Cloudflare Pages Free + GitHub Free/CI quota; target IDR 0). Final Free Tier staging service setup and any paid upgrade remain pending explicit Owner approval; no paid plan or billing is approved.
+- **Pending decisions:** D22 payment gateway, D23 transactional email, D24 WhatsApp automation, D26 customer accounts, D27 payment policy, D28 cancellation/refund/reschedule, D29 voucher/reminder, D31 analytics/monitoring, D32 business contact/sender identity, D33 data retention/privacy, D35 currency/tax. Do not implement by assumption.
+- **Open gates:** M26 admin identity/role designation; G3 staging access; G4 Sprint 7 BUILD MODE **NOT AUTHORIZED**. Production excluded until separate launch authorization.
 
-| Phase | Scope | Authorization |
-|-------|-------|---------------|
-| Sprint 0 | Documentation, architecture, planning | Documentation-only BUILD |
-| Sprint 1 | Product & Design Readiness | Design, wireframes, content strategy |
-| Sprint 2 | Engineering Foundation | Git, Astro scaffold, CI/CD, technical setup |
-| Sprint 3 | Core UI & Navigation | Search Pill, navigation, safe areas, touch targets |
-| Sprint 4 | Product Catalogue, Search & PWA | Tour catalogue, search, PWA service worker |
-| Sprint 5 | Content, SEO, Security & QA | Content integration, CSP, accessibility, performance |
-| Sprint 6 | Launch Readiness | Cross-browser testing, production deployment |
+**Baseline reconciliation rule:** `main` locked documents still contain stale/conflicting statements (e.g., nine categories; Sprint 0 current/no code/M12 open; protected-branch claims; static-only exclusions vs AD-20; acceptance/QA drift). Do not silently rewrite them. Follow the conflict register in `docs/GOVERNANCE_HARDENING_AUDIT.md`; formal reconciliation requires Owner approval.
 
-**Current Phase**: Sprint 0 — Documentation-Only BUILD
+## 5. Roles and Authority Boundaries
 
-## 7. Scope Control and Change Management
+- **Product Owner (Owner)** — highest authority. Owns vision/scope/priorities, approves decisions and gates, resolves missing information, designates admin identities, authorizes budgets/paid services, and is the **sole authority** to mark a sprint/phase `SPRINT ACCEPTED` or `SPRINT REJECTED`.
+- **Architect** — maintains technical architecture, evaluates feasibility/risk/traceability, reviews technical plans and deliverables, records trade-offs, escalates conflicts. Cannot approve product scope/billing/final acceptance.
+- **Coding Agent (Implementer)** — executes only the authorized task scope, follows standards, runs authorized checks, produces evidence ledger/report. Cannot expand scope, edit locked baselines, self-accept, or merge/settings/deploy without explicit authorization.
+- **Verifier / Reviewer** — independently checks changes/evidence. Cannot self-implement and self-certify acceptance; final acceptance remains Owner-only.
+- **Repository Maintainer / GitHub Admin** — applies authorized settings/security/environments only in a separately authorized task.
 
-- No scope expansion without explicit Product Owner approval
-- AD-1..AD-12 are immutable without Product Owner re-approval
-- New decisions (D16+) require Product Owner approval and decision log entry
-- Assumptions (A1..A10) remain assumptions until validated
-- Missing information (M1..M18) must be resolved before blocking sprints
-- Proposals (strategic direction, quality frameworks) must be clearly labelled as "PROPOSED — pending PO approval"
+Hard boundaries: no agent may merge, modify GitHub settings/protections/secrets/environments, deploy, force-push/rewrite shared history, delete branches, or open/modify PRs unless the task explicitly authorizes that exact action. Only Owner + Architect jointly authorize production deployment after launch gates.
 
-## 8. Documentation Standards
+## 6. Mandatory Authorization, Preflight, Scope Lock, and Branch Isolation
 
-- H1 title + status blockquote (e.g., `> Sprint 0 planning document...`)
-- Tables for structured data (decisions, missing info, content matrix)
-- Backtick cross-references: `(see \`DESIGN_SYSTEM.md\`)`
-- "Decisions Requiring Confirmation" section in each doc
-- No invented legal, business, licensing, insurance, trademark, supplier, or operational facts
-- Preserve all approved decisions AD-1..AD-12 exactly as specified
-- Preserve all pending decisions (D1..D19) and missing info (M1..M18) with correct status
+**No repo modification without a Task Authorization Contract (TAC).** Read-only questions do not authorize edits, branches, commits, or external changes.
 
-## 9. Technical Corrections (Rule 13)
+Every repo-modifying task MUST record: task ID/title; requester/authority and evidence; date; authorization level (`READ ONLY`, `PLAN ONLY`, `DOCS/GOVERNANCE ONLY`, `BUILD`, `RELEASE`); exact baseline SHA; task branch; goal/deliverables; in-scope paths/actions; exclusions; allowed Git/external actions (commit, push, PR, merge, settings, deploy, dependency install—all default **not authorized**); acceptance criteria; verification required; stop conditions; pending decisions; reporting requirements.
 
-- Use **INP ≤ 200ms** instead of FID as Core Web Vitals target
-- Do **not** require an install prompt to appear on every browser or device
-- Keep unresolved CSP, caching and PWA implementation details **explicitly pending**
-- **WCAG 2.2 AA is the approved accessibility target** (D16)
-- Do not blindly lazy-load the hero/LCP image; prioritize LCP asset appropriately
+Before the first edit:
 
-## 10. PWA Classification
+1. Run/record `git status --short --branch`, `git rev-parse HEAD`, `git log -5 --oneline --decorate`; verify branch/HEAD match the TAC baseline; preserve unrelated untracked/modified files (never clean/reset/stash/discard user work).
+2. Read this file, the framework, `docs/PRD.md`, `docs/PPS.md`, `docs/DECISION_LOG.md`, applicable baseline/audit documents; identify conflicts/pending decisions.
+3. For GitHub-affecting tasks, verify actual GitHub state read-only; do not trust stale doc claims.
+4. Create/verify a dedicated branch from the exact baseline; verify ancestry (`git merge-base`); never commit to `main`/`develop`; never force-push/rewrite history.
+5. Lock scope: allowed write paths/actions only; minimal change; no opportunistic unrelated fixes; stage only authorized paths.
+6. Any scope change requires a recorded Change Request approved by the authorizing authority **before** the change.
 
-- PWA is an approved product requirement (AD-11)
-- Required capabilities: web app manifest, app icons, installability, service worker, essential asset/page caching, offline fallback, update handling, mobile compatibility
-- Implementation details pending: service worker strategy, caching strategy, offline content, CSP, update handling, installation UX, browser-specific behavior
-- Do not claim that every browser/device will display an install prompt
+Detailed templates/procedures: framework §§D–E.
 
-## 11. BaliGO Curated Standard (D17 — Approved)
+## 7. Verification and Evidence
 
-Internal quality and curation framework with six pillars:
+Classify every material claim as **Directly verified**, **Tool-reported**, **Agent-reported**, **Inferred**, or **Not verified**. Do not upgrade agent-reported/local claims to verified without independent evidence.
 
-1. **Authenticity** — Genuine Balinese experiences, not staged tourism
-2. **Quality & Experience** — Consistently high-quality guest experiences
-3. **Safety & Responsibility** — Guest safety, environmental and cultural responsibility
-4. **Local Connection** — Meaningful connection with local people and culture
-5. **Transparency** — Clear supplier identity, pricing, and operational responsibility
-6. **Guest Satisfaction** — Measured guest satisfaction and feedback integration
+Before declaring a task complete:
 
-**Status**: Framework existence approved; detailed criteria, scoring thresholds, evidence requirements, minimum thresholds, reassessment cadence, and exception procedures require framework design and Product Owner approval. Not an external certification.
+- Re-read every modified file; inspect final diff and changed-file list against scope lock; run `git diff --check`.
+- Run authorized applicable lint/typecheck/build/tests and local Markdown link/cross-reference checks for changed docs; record failures/unavailable checks honestly.
+- Verify exact SHA/run ID for CI claims; never cite a branch run as `main` proof.
+- Verify approved-decision consistency (AD-10 eight categories; no silent changes to locked decisions).
+- Include an evidence ledger (claim/criterion, class, source/command/URL, SHA/environment, result, verifier/date, limitations).
+- Obtain independent verification where required; otherwise state self-verification limitation.
 
-## 12. Prohibited Actions
+**Local PASS, CI PASS, task completion, merge, acceptance, and deployment are distinct states.** CI success does not mean sprint acceptance or production readiness.
 
-- No application source code in documentation-only phases
-- No Git initialization before M12 resolution (Sprint 2)
-- No dependency installation without authorization
-- No deployment or infrastructure changes
-- No backend services, databases, authentication, payments, booking engines, or supplier portals
-- No change to approved Product Owner decisions without explicit authorization
-- No invented business, legal, supplier, operational, or contact information
-- No marking Sprint 0 as approved or authorizing Sprint 1
-- No silent conversion of proposals to approved decisions
-- No representation of non-functional controls as completed features
+## 8. Stop-Work and Escalation
 
-## 13. PRD and PPS Consultation Requirement
+Stop editing and escalate when: baseline/branch mismatch or unexpected user changes; scope creep; conflict with approved/locked decisions; pending decision/gate/missing info; required check fails outside authorized scope; verification cannot be performed; secrets/PII encountered; destructive/irreversible action needed; remote divergence/environment failure; material false claim found; repeated tool failure risks data; or asked to self-accept/self-approve.
 
-- All agents must consult `docs/PRD.md` and `docs/PPS.md` before proposing or implementing any product feature
-- Product requirements (`PRD-FR-xxx`, `PRD-NFR-xxx`) and platform specifications (`PPS-MOD-xxx`, `PPS-UI-xxx`, `PPS-PWA-xxx`) are authoritative
-- Any conflict with approved Product Owner decisions (AD-1..AD-12, D16..D19) must be escalated rather than resolved by agent assumption
-- Traceability IDs (`PRD-FR-xxx`, `PPS-MOD-xxx`, etc.) must be used in all implementation proposals
+On stop-work: leave safe inspectable worktree; record branch/SHA, attempts/changes, exact trigger/evidence, options/consequences/recommendation, and minimum decision needed; mark `BLOCKED` or `ESCALATED`; do not start adjacent/next tasks.
 
-## 14. Verification Requirements
+## 9. Status and Acceptance States
 
-Before declaring any work complete:
-- Re-read every modified file
-- Verify all AD decisions remain consistent
-- Verify cross-references, IDs, and section links
-- Run available Markdown/link/documentation checks
-- Evidence-based reporting only; no unsupported claims
-- Independent verification of test results
+Canonical lifecycle: `PLANNED` → `AUTHORIZED` → `IN PROGRESS` → `IMPLEMENTATION COMPLETE` → `VERIFIED` → `READY FOR ACCEPTANCE` → `SPRINT ACCEPTED` or `SPRINT REJECTED`. Allowed side states: `BLOCKED`, `ESCALATED`, `CANCELLED`, `SUPERSEDED`.
 
-## 14. Reporting Format
+- Task-level handoff may say `TASK COMPLETE` only for the authorized task scope with required evidence/reporting. It does not imply sprint acceptance, merge, or deployment.
+- Verification status (`NOT VERIFIED` / `PARTIALLY VERIFIED` / `VERIFIED` / `VERIFICATION FAILED`), review status, sprint acceptance, and deployment status MUST be reported separately.
+- Only the Product Owner can mark `SPRINT ACCEPTED` or `SPRINT REJECTED`, recorded with date, scope, exact SHA/evidence, criteria results, and conditions/exceptions.
+- Acceptance requires classified evidence, resolved blockers or explicit Owner disposition, and recorded Owner sign-off. No agent may self-accept.
 
-All agent outputs must include:
-- Execution summary
-- Exact files modified
-- Changes made per file
-- Decisions applied
-- Unresolved items
-- Validation and verification results
-- Scope violations (if any)
-- Updated readiness assessment
+Detailed model and record template: framework §H.
+
+## 10. Reporting Contract
+
+All agent outputs MUST include:
+
+1. Execution summary and explicit outcome (`TASK COMPLETE` / `TASK NOT COMPLETE` / `BLOCKED` / `ESCALATED`).
+2. TAC summary (authority, baseline, branch, scope/exclusions, allowed actions).
+3. Exact files created/modified/deleted and per-file changes; confirm forbidden paths untouched.
+4. Decisions applied and conflicts/pending decisions encountered.
+5. Branch, baseline SHA, final SHA, push/PR/compare status (state explicitly if PR/merge not done).
+6. Evidence ledger with classifications and limitations.
+7. Validation/verification commands and results.
+8. Unresolved items and Owner decisions required.
+9. Scope violations/deviations (state "None" explicitly if none).
+10. Status/readiness assessment without conflating implementation, verification, acceptance, and deployment.
+11. Next actions only if explicitly authorized; never start them automatically.
+
+## 11. Standing Standards and Prohibitions
+
+- **Documentation**: H1 title + status blockquote; tables for structured data; backtick cross-references; "Decisions Requiring Confirmation" section; no invented legal/business/licensing/insurance/trademark/supplier/operational/contact facts; preserve approved decisions and pending items with correct status; do not edit locked baselines without Owner approval.
+- **Technical Corrections (Rule 13)**: use **INP ≤ 200ms** instead of FID as Core Web Vitals target; do not require an install prompt on every browser/device; keep unresolved CSP/caching/PWA implementation details explicitly pending; WCAG 2.2 AA approved (D16); do not blindly lazy-load the hero/LCP image—prioritize LCP asset appropriately (non-critical below-fold images may lazy-load).
+- **PWA**: AD-11 approved requirement: manifest, icons, installability, service worker, essential caching, offline fallback, update handling, mobile compatibility. Implementation details pending until separately authorized/verified; never claim install prompt guaranteed.
+- **BaliGO Curated Standard (D17)**: internal quality framework with six pillars—Authenticity; Quality & Experience; Safety & Responsibility; Local Connection; Transparency; Guest Satisfaction. Framework existence approved; detailed criteria/scoring/evidence/thresholds/cadence/exceptions require framework design and Owner approval; not an external certification.
+- **Prohibited**: application source/implementation outside authorized scope; editing locked baseline/approved decisions without authorization; dependency installs without authorization; deployment/infrastructure/settings/secret changes unauthorized; backend/auth/payment/booking implementation without authorization and required gates; invented facts; representing non-functional controls as completed features; converting proposals/assumptions into approved decisions; marking sprints accepted without Owner record; claiming tests/CI/verification/deployment not actually performed and evidenced.
+- **Secrets/PII**: never commit or request secrets/credentials/personal data; use approved secure channels only when separately authorized; report leaks immediately via stop-work.
+
+---
+
+_End of root governance file. For detailed procedures, templates, evidence ledger, status transitions, and GitHub enforcement roadmap, read `docs/AGENT_GOVERNANCE_AND_EXECUTION_FRAMEWORK.md`._
