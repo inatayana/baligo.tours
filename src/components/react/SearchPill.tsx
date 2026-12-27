@@ -67,8 +67,11 @@ export function SearchPill() {
           const form = e.currentTarget as HTMLFormElement;
           const detail: { where?: string; when?: string; what?: string; who?: string } = {};
           (['where', 'when', 'what', 'who'] as const).forEach((key) => {
-            const input = form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
-            detail[key] = input ? input.value.trim() : '';
+            const element = form.elements.namedItem(key) as
+              | HTMLInputElement
+              | HTMLSelectElement
+              | null;
+            detail[key] = element ? element.value.trim() : '';
           });
           window.dispatchEvent(new CustomEvent('search-filters', { detail }));
           // Placeholder consumer: search submission dispatches a CustomEvent but
