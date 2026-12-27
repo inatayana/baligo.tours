@@ -2,6 +2,7 @@
 
 > EXEC-05 deliverable (2026-12-27). Read-only audit of repository/GitHub governance followed by authorized documentation/governance hardening. Baseline: `main` at `6cd9fced52d59238ee170f4d98caf91cbea21779`; task branch: `exec/exec-05-governance-hardening-2026-12-27`.
 > This audit is evidence-based and does not approve any sprint, merge, pull request, deployment, GitHub setting change, or product feature. Sprint 3 remains **IN PROGRESS — NOT ACCEPTED**. Sprint 7 BUILD MODE remains **NOT AUTHORIZED**.
+> EXEC-07 consistency remediation (2026-12-27): EXEC-06 findings F-01..F-08 corrected in this audit and companion governance documents from remediation baseline `b44bb862cdf6b55c530f51a48133bef22c97bebf` on `exec/exec-07-governance-consistency-remediation-2026-12-27`; self-verified, pending independent Owner-side audit. This does not adopt the framework or change any decision, acceptance, or GitHub state.
 
 ## 1. Executive Summary
 
@@ -14,15 +15,15 @@ The BaliGO repository has a substantial documentation baseline and a small Astro
 3. **AD-10 taxonomy is inconsistent across locked baseline and root reports.** The decision register and data file define eight categories, but root `AGENTS.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/PPS.md`, `docs/PRD.md`, `docs/SITEMAP.md`, page specs/journeys, and root Sprint 0/1 reports still contain nine-category or `Nature` references. `docs/TITLE_ENGINEERING_STANDARD.md` claims the acceptance criteria were updated, but they were not.
 4. **Phase/status statements are stale.** Root `AGENTS.md` and `README.md` still describe Sprint 0 as current and say no code/no Git/deployment, while the repository is initialized on GitHub (112 tracked files at `main`), has a `package-lock.json`, Astro scaffold, dependencies installed, Husky/lint-staged, and CI configured. `docs/DECISION_LOG.md` still lists M12 Open and says Git init has not started.
 5. **Two unreconciled scope baselines exist.** `main` locked documents describe a static pre-launch marketing site excluding Supabase/Auth/Midtrans/booking/auth (AD-9). The unmerged `feature/sprint3-core-ui-navigation` branch (25 commits ahead, `8a87e83`) records later Owner decisions AD-13..AD-21 (AD-20 supersedes AD-9), D20/D21/D25/D30/D34 as Owner Approved, M31 FREE-TIER-FIRST strategy approved, and pending decisions/gates. That branch is unmerged and its implementation is unaccepted.
-6. **Actual implementation on `main` is a minimal scaffold, not the documented product.** Only `/`, `/tours`, and one `/tours/sample-tour` route exist; Header links `/about` and `/contact` which do not exist; SearchPill/BottomNav/other components exist but are not wired into layouts/pages; there is no `src/content/tours`, PWA manifest, or service worker; no Pages/deployments/environments exist.
+6. **Actual implementation on `main` is a minimal scaffold, not the documented product.** Only `/`, `/tours`, and one `/tours/sample-tour` route exist; Header links `/about` and `/contact` which do not exist. Component source exists for Astro and React components, but only `Header` and `Footer` are imported and rendered through `DefaultLayout` on actual routes; other components are not present on routes and component behavior is untested. There is no `src/content/tours`, PWA manifest, or service worker; GitHub records no deployments or environments and GitHub Pages API returns 404. External Cloudflare Pages configuration and external DNS were not audited.
 7. **Execution controls are absent from the main baseline.** Root `AGENTS.md` has thin roles, no mandatory task authorization contract, no preflight/scope-lock/branch-isolation procedure, no stop-work/escalation protocol, no evidence-ledger/classification standard, no non-conflated acceptance status model, and a duplicated `## 14` heading.
-8. **GitHub security and deployment controls are absent/disabled.** Secret scanning/push protection/Dependabot updates disabled; no CODEOWNERS, Dependabot config, SECURITY.md, or test framework/config; `environments: total_count 0`; no deployments; Pages API 404; auto-merge disabled; `delete_branch_on_merge=false`.
+8. **GitHub security and deployment controls are absent/disabled.** Secret scanning/push protection/Dependabot updates disabled; no CODEOWNERS, Dependabot config, SECURITY.md, or test framework/config; GitHub `environments: total_count 0`; GitHub deployment records `[]`; GitHub Pages API 404; auto-merge disabled; `delete_branch_on_merge=false`. External Cloudflare Pages configuration and external DNS were not audited.
 
 ### Overall assessment
 
 - **Governance policy:** partially defined but internally inconsistent and not technically enforced.
 - **Governance assurance:** low—documented controls cannot be relied on because several are contradicted by GitHub state.
-- **Implementation readiness:** minimal scaffold only; main CI red; no verified deployment; feature-branch work unmerged/unaccepted.
+- **Implementation readiness:** minimal scaffold only; main CI red; no independently verified deployment (GitHub records no deployments/environments or Pages configuration; external Cloudflare Pages/DNS not audited); feature-branch work unmerged/unaccepted.
 - **Sprint status:** Sprint 3 **IN PROGRESS — NOT ACCEPTED**; Sprint 4–6 not accepted; Sprint 7 BUILD MODE **NOT AUTHORIZED** (G4 open; M26/G3 open).
 - **EXEC-05 scope result:** governance audit, framework, and root status/governance updates delivered; no application, dependency, CI, GitHub setting, PR, merge, or deployment change.
 
@@ -46,8 +47,8 @@ EXEC-05 was authorized as governance/documentation hardening on a dedicated bran
 
 | Class | Meaning in this audit |
 |-------|-----------------------|
-| **Directly verified** | Observed by command/API/file inspection during EXEC-05, with exact SHA/context. |
-| **Tool-reported** | Output produced by an external system (e.g., GitHub Actions result URL/run ID) and not independently rebuilt by EXEC-05. |
+| **Directly verified** | Observed by command/API/file inspection during EXEC-05, with exact SHA/context. Direct API observation proves the API response, not an external service's independently reproduced result. |
+| **Tool-reported** | Result produced/reported by an external system (e.g., GitHub Actions run conclusion/URL) and not independently rebuilt by EXEC-05, even where retrieved through a directly observed GitHub API/CLI response. |
 | **Agent-reported** | Claim in a prior/current agent report, PR body, QA checklist, or guide without independent reproduction in EXEC-05. |
 | **Inferred** | Reasoned conclusion from stated evidence. |
 | **Not verified** | Cannot be confirmed from available evidence; explicitly not a pass. |
@@ -59,6 +60,11 @@ EXEC-05 was authorized as governance/documentation hardening on a dedicated bran
 - Direct reading of root governance, README, locked baseline docs, package/config/CI, and `src` tree on `main`.
 - Read-only inspection of unmerged `origin/feature/sprint3-core-ui-navigation`, R3, EXEC-04, and prior audit branch content via `git show`/`git diff`.
 - Evidence snapshots were taken on 2026-12-27 before EXEC-05 edits; file line references prefixed `main@6cd9fce:` refer to the baseline commit, not the modified EXEC-05 branch.
+
+### 2.4 Authority and Supersession Rules Applied (EXEC-07)
+
+- **High-risk Git/GitHub operations:** Coding Agents MUST NOT merge into `main`, `develop`, or other shared integration branches; force-push; rewrite shared Git history; delete shared or task branches; or change repository protection, rulesets, security settings, secrets, or environments, even when a general TAC permits repository writes, commits, or pushes. These actions are reserved to the Product Owner or an explicitly designated repository maintainer through separately authorized procedures. This rule is aligned across `AGENTS.md` §5, framework §§C.1, C.2, D.2, E.4, and this audit.
+- **Decision supersession:** A decision may be superseded only by an explicit Owner-approved decision or recorded Owner authorization that expressly identifies the superseded decision. Agents MUST NOT infer supersession, MUST preserve pending decisions, and MUST escalate material conflicts.
 
 ---
 
@@ -85,16 +91,18 @@ EXEC-05 was authorized as governance/documentation hardening on a dedicated bran
 |------|----------------|----------------|--------|
 | Repository | `inatayana/baligo.tours`; public; default branch `main`; viewer permission `ADMIN`; not archived | Directly verified | `gh repo view`, `gh api repos/...` |
 | Open/closed PRs | Only PR `#1`: `[EXEC-03-R3] Recover CI dependency and Node runtime compatibility`; OPEN, draft; base `main`; head `exec/exec-03-r3-clean-ci-recovery-2026-12-27` @ `8a5046b`; `mergeable=MERGEABLE`; `mergeStateStatus=CLEAN`; `reviewDecision=""`; no reviews/comments; `autoMergeRequest=null`; URL `https://github.com/inatayana/baligo.tours/pull/1` | Directly verified | `gh pr list`, `gh pr view` |
-| PR `#1` body | Says local validation PASS and "GitHub Actions validation is pending"; stale relative to successful run `52044240492` | Directly verified | `gh pr view --json body,statusCheckRollup` |
+| PR `#1` body | Says local validation PASS and "GitHub Actions validation is pending"; stale relative to tool-reported successful run `52044240492` | Directly verified (PR body observation) | `gh pr view --json body,statusCheckRollup` |
 | `main` branch protection | HTTP 404 "Branch not protected" | Directly verified | `gh api repos/.../branches/main/protection` |
 | `protected` flag | `false` for `main`, `develop`, `feature/sprint3-core-ui-navigation`, R3 branch, audit branch | Directly verified | `gh api repos/.../branches/<branch> --jq '{name,protected}'` |
 | Rulesets | `[]`; `GET rules/branches/main` → `[]` | Directly verified | `gh api repos/.../rulesets`, `.../rules/branches/main` |
-| Environments | `total_count: 0`, `environments: []` | Directly verified | `gh api repos/.../environments` |
-| Deployments | `[]` | Directly verified | `gh api repos/.../deployments` |
-| Pages | HTTP 404 Not Found | Directly verified | `gh api repos/.../pages` |
+| GitHub environments | `total_count: 0`, `environments: []` | Directly verified (GitHub API response) | `gh api repos/.../environments` |
+| GitHub deployment records | `[]` | Directly verified (GitHub API response) | `gh api repos/.../deployments` |
+| GitHub Pages configuration | HTTP 404 Not Found | Directly verified (GitHub API response) | `gh api repos/.../pages` |
 | Merge settings | Merge commit, squash, rebase allowed; `delete_branch_on_merge=false`; `allow_auto_merge=false` | Directly verified | `gh api repos/...` |
 | Security features | `dependabot_security_updates`, `secret_scanning`, `secret_scanning_non_provider_patterns`, `secret_scanning_push_protection`, `secret_scanning_validity_checks` all `disabled` | Directly verified | `gh api repos/...` |
 | Ownership/security/test files | Missing `.github/CODEOWNERS`, `.github/dependabot.yml`, `SECURITY.md`, test directories, `vitest.config.ts`, `playwright.config.ts` | Directly verified | filesystem/`git ls-files` checks |
+
+GitHub deployment records, environments, and Pages configuration are distinct from external hosting. They do not establish whether external Cloudflare Pages configuration or external DNS exists; those external systems were not audited (Not verified).
 
 ### 3.3 GitHub Actions State
 
@@ -102,9 +110,11 @@ Workflow `.github/workflows/ci.yml` on `main` triggers on `push` to `main` and `
 
 | Run ID | Event / head | Head SHA | Result | Notes | Evidence class |
 |--------|--------------|----------|--------|-------|----------------|
-| `50651910636` | push / `main` | `8f99968` | success | Earlier main scaffold commit | Directly verified GitHub API result |
-| `50707209401` | push / `main` | `6cd9fce` | **failure** | Failed at `npm ci` due ERESOLVE: `astro@^6.0.0` vs `@astrojs/tailwind@6.0.2` peer `^3 || ^4 || ^5`; Node 20.20.2 | Directly verified GitHub API/log result |
-| `52044240492` | pull_request / R3 branch | `8a5046b` | success | `npm ci`, lint, `tsc --noEmit`, build all succeeded on PR branch | Directly verified GitHub API result |
+| `50651910636` | push / `main` | `8f99968` | success | Earlier main scaffold commit | Tool-reported (GitHub API response directly observed) |
+| `50707209401` | push / `main` | `6cd9fce` | **failure** | Failed at `npm ci` due ERESOLVE: `astro@^6.0.0` vs `@astrojs/tailwind@6.0.2` peer `^3 || ^4 || ^5`; Node 20.20.2 | Tool-reported (GitHub API/log response directly observed) |
+| `52044240492` | pull_request / R3 branch | `8a5046b` | success | `npm ci`, lint, `tsc --noEmit`, build all succeeded on PR branch | Tool-reported (GitHub API response directly observed) |
+
+The GitHub API/log responses confirming these run conclusions were directly observed by EXEC-05; the underlying CI results are tool-reported by GitHub Actions and were not independently rebuilt by EXEC-05.
 
 The PR `#1` body states R3 changed Astro to `^5.18.2`, CI Node to 24, and `package-lock.json` accordingly; commit `8a5046b` touches only `.github/workflows/ci.yml`, `package-lock.json`, and `package.json`. The fix is not on `main`.
 
@@ -116,15 +126,15 @@ The PR `#1` body states R3 changed Astro to `^5.18.2`, CI Node to 24, and `packa
 | Pages | `src/pages/index.astro`, `src/pages/tours.astro`, `src/pages/tours/[slug].astro` only | Directly verified |
 | Missing documented routes | No `about`, `contact`, `faq`, `privacy`, `terms`, or `404` pages | Directly verified |
 | Page content | Minimal placeholder headings/cards; `[slug].astro` only `sample-tour`; Header links `/about` and `/contact` (absent) | Directly verified |
-| Components | Astro components `BottomNav`, `CTAButton`, `Footer`, `Header`, `SearchPill`, `TourCard`; React `ContactForm`, `FAQAccordion`, `FilterBar`, `MobileMenu`, `SearchPill`; only Header/Footer imported by DefaultLayout; navigation/search/form components not wired | Directly verified |
+| Components | **Source exists:** Astro `BottomNav`, `CTAButton`, `Footer`, `Header`, `SearchPill`, `TourCard`; React `ContactForm`, `FAQAccordion`, `FilterBar`, `MobileMenu`, `SearchPill`. **Imported:** only `Header` and `Footer` are imported by `DefaultLayout`; no page imports other components. **Rendered through layout:** `Header` and `Footer` render through `DefaultLayout` on `/`, `/tours`, and `/tours/[slug]`. **Present on actual routes:** `Header` and `Footer` only. **Tested:** no component behavior tests exist. | Directly verified |
 | Content collections | No `src/content` or `src/content/tours`; only `content/categories.json` with 8 categories | Directly verified |
 | PWA | No `public/manifest.json`, `public/sw.js`, or service-worker registration found | Directly verified |
-| Deployment | No Pages site, no deployments, no environments on GitHub | Directly verified |
+| Deployment | GitHub deployment records: `deployments: []`; GitHub environments `0`; GitHub Pages configuration: API 404. External Cloudflare Pages configuration and external DNS were not audited. | Directly verified (GitHub API response); Not verified (Cloudflare/DNS) |
 
 ### 3.5 Unmerged Feature Branch and Prior Work Evidence
 
 - `origin/feature/sprint3-core-ui-navigation` (`8a87e83`, 25 commits ahead of `main`) contains updated governance/decision documents and Sprint 3–6-era implementation, including later owner decision records (AD-13..AD-21; D20/D21/D25/D30/D34; M31; pending D22/D23/D24/D26–D29/D31–D33/D35; gates M26/G3/G4).
-- Its `docs/DECISION_LOG.md` records AD-20 as superseding AD-9 (full-platform scope) and D19 as "RESOLVED (recommended): Cloudflare retained ... Owner acknowledgment requested".
+- Its `docs/DECISION_LOG.md` records AD-20 as superseding AD-9 (full-platform scope) and D19 as "RESOLVED (recommended): Cloudflare retained ... Owner acknowledgment requested" on the unmerged branch. On `main`, D19 remains PENDING REVIEW; no Owner record makes the branch recommendation final.
 - Its `docs/QA_CHECKLIST.md` marks Sprint 3 item `S3-13` responsive breakpoints `NOT VERIFIED`; PWA installability `NOT VERIFIED` (icon files absent per M16); deployed CSP headers `NOT VERIFIED`; runtime SW install/caching behavior `NOT VERIFIED`.
 - Its `AGENTS.md` / `DECISION_LOG.md` retain stale/inconsistent statements, e.g. feature `AGENTS.md:93` labels Sprints 0–5 "Historical (completed/closed)" while QA items remain unverified; PWA and M26/G3/G4 gates remain open; Sprint 7 BUILD MODE not authorized.
 - `origin/exec/exec-04-local-preview-guide-visual-qa-2026-12-27` (`f69f209`) adds `docs/LOCAL_PREVIEW_TESTING_GUIDE.md` and `docs/VISUAL_QA_CHECKLIST.md` only on that unmerged branch; they are not in `main`. Those documents explicitly state Sprint 3 remains IN PROGRESS — NOT ACCEPTED and distinguish local/CI PASS from acceptance.
@@ -138,10 +148,13 @@ All feature/EXEC-04 evidence above is **agent/prior-work reported** except Git t
 
 Severity scale:
 
-- **Critical** — control absence or direct contradiction enabling unauthorized/unreviewed changes to the baseline; immediate decision required.
-- **High** — material false status/scope/decision claim or failing gate likely to cause wrong work, unsafe merge, or false acceptance.
-- **Medium** — significant governance/documentation/technical gap requiring planned remediation.
-- **Low** — hygiene or quality issue.
+- **Critical** — control absence or direct contradiction enabling unauthorized/unreviewed changes to the baseline, or an immediate safety/security risk; immediate Owner decision required.
+- **High** — material false status/scope/decision claim, failing gate, or serious governance defect likely to cause wrong work, unsafe merge, false acceptance, or significant loss of control.
+- **Medium** — significant governance/documentation/technical gap requiring planned remediation, with material but bounded impact.
+- **Low** — limited-impact hygiene, quality, or consistency issue that does not materially weaken authority, safety, or acceptance controls.
+- **Informational** — observation or editorial improvement with no material governance, safety, or acceptance impact.
+
+Each finding uses exactly one severity from this scale and includes its impact/risk. Hybrid labels (for example, `Low/Medium`) are not permitted.
 
 ### F-01 — Critical — Documented branch protection/review controls are not enforced
 
@@ -149,12 +162,12 @@ Severity scale:
 - **Risk:** Anyone with repository write permission can push or force-push directly to `main`/`develop` without PR, review, or passing CI. Agents and auditors may rely on nonexistent protections. PR `#1` has no review and is not required to merge.
 - **Required correction:** Stop describing protections as active. Record them as target controls; Owner decides and separately authorizes configuration of branch protection/rulesets/required checks. Do not alter GitHub settings in EXEC-05.
 - **Enforcement control:** GitHub branch protection or repository ruleset on `main` and `develop` (or settled branch model): require PR/review, required status check, conversation resolution, block force-push/deletion, enforce for admins; CODEOWNERS review where agreed.
-- **Verification:** Re-read API after separate authorized change: protection endpoint returns configured policy; branch `protected: true`; ruleset lists required rules; required check is attached to real CI job; document evidence with date/SHA.
+- **Verification:** Re-read API after separate authorized change: protection endpoint returns configured policy; branch `protected: true`; ruleset lists required rules; required status check matches the verified actual GitHub Actions check context (check-run/job name confirmed from GitHub API; do not assume a combined name such as `CI / build`); document evidence with date/SHA.
 - **Owner approval required:** **Yes** — GitHub settings/protection and any locked-doc correction.
 
 ### F-02 — High — `main` CI is failing; green CI exists only on an unmerged draft branch
 
-- **Evidence:** `main@6cd9fce:.github/workflows/ci.yml` uses Node 20 and runs `npm ci`. Run `50707209401` on `main` `6cd9fce` failed at `npm ci` (`ERESOLVE`; `astro@^6.0.0` vs `@astrojs/tailwind@6.0.2` peer `^3 || ^4 || ^5`; Node 20.20.2). Draft PR `#1` head `8a5046b` run `52044240492` succeeded, but PR is open draft/unmerged/no reviews. PR `#1` body still says "GitHub Actions validation is pending". `main@6cd9fce:package.json` uses Astro `^6.0.0`.
+- **Evidence (CI conclusions Tool-reported via directly observed GitHub API/log responses; PR body/workflow/file facts Directly verified):** `main@6cd9fce:.github/workflows/ci.yml` uses Node 20 and runs `npm ci`. Run `50707209401` on `main` `6cd9fce` failed at `npm ci` (`ERESOLVE`; `astro@^6.0.0` vs `@astrojs/tailwind@6.0.2` peer `^3 || ^4 || ^5`; Node 20.20.2). Draft PR `#1` head `8a5046b` run `52044240492` succeeded, but PR is open draft/unmerged/no reviews. PR `#1` body still says "GitHub Actions validation is pending". `main@6cd9fce:package.json` uses Astro `^6.0.0`.
 - **Risk:** Main branch cannot pass its own CI; any required check would fail. A branch-only success could be cited incorrectly as main green. Merge decision may rely on stale PR body. Dependency/runtime baseline is unresolved.
 - **Required correction:** Owner decides disposition of PR `#1` (update body if authorized, merge or replace with approved fix). After merge, verify CI on exact `main` SHA. Keep branch CI vs main CI claims separate. No merge in EXEC-05.
 - **Enforcement control:** Required CI status check on `main` after baseline recovery; PR template/evidence requires exact SHA/run ID; ban merging with failing required checks.
@@ -208,7 +221,7 @@ Severity scale:
 
 ### F-08 — High — Acceptance/Definition of Done conflates CI, local QA, merge, and deployment; no evidence ledger
 
-- **Evidence:** `main@6cd9fce:docs/ACCEPTANCE_CRITERIA.md:108-115` says Definition of Done requires merge to `develop`, build passes CI, deployed preview accessible, QA signed off by developer, PO review; `S2-5` line 45 requires Cloudflare Pages preview deployment. Actual GitHub has no Pages/deployments; `main` CI fails; `docs/QA_CHECKLIST.md:87-90` sign-off only covers launch/content/production deployment, not sprint acceptance. No evidence ledger or acceptance record exists. Feature-branch QA mixes source inspection and local browser tests, with explicit unverified items.
+- **Evidence:** `main@6cd9fce:docs/ACCEPTANCE_CRITERIA.md:108-115` says Definition of Done requires merge to `develop`, build passes CI, deployed preview accessible, QA signed off by developer, PO review; `S2-5` line 45 requires Cloudflare Pages preview deployment. GitHub Pages API returns 404 and GitHub deployment records are `[]`; external Cloudflare Pages configuration and external DNS were not audited. `main` CI fails; `docs/QA_CHECKLIST.md:87-90` sign-off only covers launch/content/production deployment, not sprint acceptance. No evidence ledger or acceptance record exists. Feature-branch QA mixes source inspection and local browser tests, with explicit unverified items.
 - **Risk:** "Done" depends on unavailable deployment gate or can be claimed from local/branch checks; owner approval is bypassed; CI/local pass is misrepresented as acceptance; no traceable evidence per criterion.
 - **Required correction:** Framework §H separates execution, verification, review, acceptance, and deployment states and requires Owner acceptance record; Owner approves future updates to locked acceptance criteria/QA definitions. EXEC-05 does not edit locked acceptance docs.
 - **Enforcement control:** Acceptance record template and gate rules; required evidence ledger; PR/acceptance review; CI required after fix; deploy gates separate in environments.
@@ -217,7 +230,7 @@ Severity scale:
 
 ### F-09 — High — GitHub security, ownership, and deployment controls absent/disabled
 
-- **Evidence:** GitHub API: secret scanning, push protection, non-provider patterns, validity checks, Dependabot security updates disabled; `environments: 0`; `deployments: []`; Pages 404; no `.github/CODEOWNERS`, `.github/dependabot.yml`, `SECURITY.md`, test framework/config; repo allows merge/rebase/squash; `allow_auto_merge=false`; `delete_branch_on_merge=false`.
+- **Evidence:** GitHub API: secret scanning, push protection, non-provider patterns, validity checks, Dependabot security updates disabled; GitHub `environments: 0`; GitHub deployment records `[]`; GitHub Pages API 404; no `.github/CODEOWNERS`, `.github/dependabot.yml`, `SECURITY.md`, test framework/config; repo allows merge/rebase/squash; `allow_auto_merge=false`; `delete_branch_on_merge=false`. External Cloudflare Pages configuration and external DNS were not audited.
 - **Risk:** Credentials/secrets could be pushed without push protection/alerts; dependencies lack automated security updates; no code-owner review routing; no protected staging/production deployment approvals; no deployment audit trail.
 - **Required correction:** Implement roadmap in framework §J via separate Owner-authorized repository settings task; do not claim controls exist until configured and verified. EXEC-05 makes no GitHub changes.
 - **Enforcement control:** Secret scanning/push protection; Dependabot config/alerts; SECURITY.md; CODEOWNERS; protected environments with required reviewers/branch restrictions; least-privilege Actions permissions.
@@ -235,7 +248,7 @@ Severity scale:
 
 ### F-11 — Medium — Actual implementation diverges from documented product/architecture claims
 
-- **Evidence:** `main@6cd9fce:src/pages` has only `index.astro`, `tours.astro`, `tours/[slug].astro` (static sample); Header links `/about` and `/contact` which are absent; no FAQ/privacy/terms/404; components not wired in pages/layouts; no `src/content/tours`; only `content/categories.json`; no PWA manifest/service worker; no deployment. `docs/REPO_STRUCTURE.md` describes planned files not present; `docs/TECHNICAL_ARCHITECTURE.md` describes content collections/static pipeline not fully realized; README/docs claims/minimal scope conflict.
+- **Evidence:** `main@6cd9fce:src/pages` has only `index.astro`, `tours.astro`, `tours/[slug].astro` (static sample); Header links `/about` and `/contact` which are absent; no FAQ/privacy/terms/404. Component source exists for Astro and React components, but only `Header` and `Footer` are imported and rendered through `DefaultLayout` on actual routes; other components are not present on routes and component behavior is untested. No `src/content/tours`; only `content/categories.json`; no PWA manifest/service worker. GitHub records no deployments/environments and Pages API returns 404; external Cloudflare Pages/DNS were not audited. `docs/REPO_STRUCTURE.md` describes planned files not present; `docs/TECHNICAL_ARCHITECTURE.md` describes content collections/static pipeline not fully realized; README/docs claims/minimal scope conflict.
 - **Risk:** Stakeholders may assume navigation/search/PWA/catalogue exist; deploying scaffold creates broken links/404s; acceptance criteria cannot be verified; agents may build on false assumptions about existing components.
 - **Required correction:** Document actual scaffold honestly in root README/audit; no implementation changes in EXEC-05; any Sprint 3/4 build/fix requires separate Owner authorization and verified scope.
 - **Enforcement control:** Preflight file inventory; acceptance criteria require route/link/functional evidence; CI smoke/link tests after authorized hardening; status reporting separates implementation layer.
@@ -269,10 +282,11 @@ Severity scale:
 - **Verification:** Link checker passes on modified docs; no duplicate H2 headings; grep confirms stale claims fixed or documented; remediation table matches actual file content.
 - **Owner approval required:** **Partial** — root fixes under EXEC-05; locked docs require Owner approval.
 
-### F-15 — Low/Medium — Branch topology and hygiene create ancestry/merge confusion
+### F-15 — Medium — Branch topology and hygiene create ancestry/merge confusion
 
 - **Evidence:** Git topology table (§3.1): `develop` 1 behind main; `feature/sprint3-core-ui-navigation` 25 ahead; old `exec/exec-03-ci-sprint3-remediation` (`48a4934`) is 26 ahead with parent `8a87e83` (feature branch), not `main`; `audit/...` 13 ahead; R3 1 ahead; EXEC-04 1 ahead; 7 remote branches plus main. No branch protection, no deletion policy.
 - **Risk:** Agents may branch from wrong base, open PR/merge against unexpected ancestry, treat stale branch docs as current, or lose track of active work. Branch names can imply main-based work incorrectly.
+- **Severity rationale:** Medium — misleading ancestry can cause wrong-base work/merge assumptions and stale-doc reliance, but the topology itself did not mutate the baseline, and exact-SHA preflight plus merge-authority controls mitigate the impact.
 - **Required correction:** Owner/Architect decide branch disposition and canonical baseline; document active branches; archive/merge/delete only with explicit Owner confirmation; every TAC records exact baseline SHA; preflight verifies ancestry.
 - **Enforcement control:** Branch isolation/ancestry check; required baseline SHA in TAC/report; periodic branch inventory; branch protection and optional delete-on-merge decision.
 - **Verification:** `git merge-base --is-ancestor` check for task branch; documented branch inventory matches remote; cleanup merged/deleted only with recorded approval.
@@ -280,7 +294,7 @@ Severity scale:
 
 ### F-16 — Medium — Prior work evidence is branch-scoped/agent-reported and not consolidated; provenance can be overstated
 
-- **Evidence:** PR `#1` body reports local checks PASS for `8a5046b` (agent-reported) and stale pending Actions note; GitHub run `52044240492` success is directly verified on that branch. EXEC-04 guide/visual QA are only on unmerged branch `f69f209` (agent-reported); not in `main`. Feature QA mixes source inspection, local headless browser claims, and not-verified items; no test/Lighthouse/real-device/screen-reader artifacts on `main`; no deployment evidence exists. Audit branch artifacts are unmerged.
+- **Evidence:** PR `#1` body reports local checks PASS for `8a5046b` (agent-reported) and stale pending Actions note; GitHub run `52044240492` success is tool-reported via directly observed GitHub API response on that branch (not independently rebuilt). EXEC-04 guide/visual QA are only on unmerged branch `f69f209` (agent-reported); not in `main`. Feature QA mixes source inspection, local headless browser claims, and not-verified items; no test/Lighthouse/real-device/screen-reader artifacts on `main`; no independently verified deployment evidence exists, and external Cloudflare/DNS were not audited. Audit branch artifacts are unmerged.
 - **Risk:** Local/CI/agent/branch evidence gets cited as main baseline, acceptance, or production readiness. Unmerged docs disappear from main or conflict after merge. Stakeholders overestimate verification coverage.
 - **Required correction:** Require evidence ledger/classification in every task report; keep unmerged branch evidence branch-scoped; consolidate via separate authorized merge/docs task; Owner decides acceptance/merge; do not upgrade agent-reported to verified without reproduction.
 - **Enforcement control:** Framework §G reporting/evidence rules; PR template requires evidence ledger/SHA/class; independent verification where required; acceptance gate checks evidence classes.
@@ -299,7 +313,7 @@ Severity scale:
 | Broken main dependency/Node baseline persists | High | Medium | High | F-02, F-10 | Owner PR #1/CI decision; required check after fix |
 | Sensitive data/secret or vulnerable dependency exposed | Medium | High | High | F-09, F-10 | Enable security features/Dependabot/SECURITY.md after approval |
 | Taxonomy/UI/content/SEO inconsistency ships | Medium | Medium | Medium | F-03, F-05 | Canonical AD-10 cleanup; acceptance check |
-| Security/privacy/performance regression from stale standards | Medium | High | Medium/High | F-13 | Reconcile standards; LCP/CSP/data review gates |
+| Security/privacy/performance regression from stale standards | Medium | High | High | F-13 | Reconcile standards; LCP/CSP/data review gates |
 | Merge confusion from branch ancestry/stale branches | Medium | Medium | Medium | F-15 | Branch inventory/disposition; exact SHA preflight |
 | Documentation trust loss / false remediation claims | High | Medium | Medium | F-14 | Docs link/claim checks; review; evidence ledger |
 
@@ -319,7 +333,7 @@ Maturity scale: **L0 Absent**, **L1 Ad hoc**, **L2 Defined (documented, not enfo
 | CI quality gate | Workflow exists but main failing; no tests/docs check/required status; Node 20 issue | L1–L2 | L3 | F-02, F-10 |
 | PR review / code ownership | Draft PR #1 no reviews; no CODEOWNERS/PR template | L0–L1 | L3 | F-01, F-09 |
 | Security/secret/dependency controls | Secret scanning/push protection/Dependabot disabled; no SECURITY.md | L0 | L3–L4 | F-09 |
-| Environment / deployment controls | No environments/deployments/Pages; Docs describe planned preview/prod gates | L0 (docs L2 planned) | L3–L4 | F-08, F-09 |
+| Environment / deployment controls | No GitHub environments, deployment records, or Pages configuration; external Cloudflare Pages/DNS not audited; docs describe planned preview/prod gates | L0 (docs L2 planned) | L3–L4 | F-08, F-09 |
 | Acceptance / status model | Mixed planning statements; no Owner acceptance record/ledger; claims conflict | L1 | L3–L4 | F-06, F-08 |
 | Evidence ledger / verification classification | Absent before EXEC-05; now defined | L0 → L2 | L3–L4 | F-07, F-16 |
 | Documentation integrity / checks | Stale claims, dead references, duplicate headings, broken remediation claims | L1 | L3 | F-14 |
@@ -340,11 +354,15 @@ Maturity scale: **L0 Absent**, **L1 Ad hoc**, **L2 Defined (documented, not enfo
 | C-07 | Decision register vs actual repo config | D1/D3/D4/M12 Open vs npm/lockfile/ESLint/Prettier/Husky/GitHub repo; `DECISION_LOG.md:185` "None required" | Agents blocked/confused; assumptions | F-12; audit records | Record actual dispositions/resolutions |
 | C-08 | Baseline lock wording/dead path vs actual state | `DECISION_LOG.md:125` `docs/AGENTS.md`, line 146 lock=deploy Cloudflare Pages, line 199 no Git init | Broken reference/wrong gate interpretation | F-12/F-14; root docs fixed; locked docs queued | Approve decision-log/baseline-lock correction |
 | C-09 | Security/performance standard conflict | `SECURITY_STANDARDS.md:41` blanket lazy-load vs `DEVELOPMENT_STANDARDS.md:75-76`/Rule 13 LCP exception; static-only privacy/API claims vs later platform scope | LCP regression; wrong security/privacy requirements | F-13; documented | Approve standards reconciliation |
-| C-10 | Cloudflare preview exit criterion vs no Pages/deployments | `ACCEPTANCE_CRITERIA.md:45` S2-5, `QA_CHECKLIST.md:27` vs GitHub Pages 404/deployments `[]` | Acceptance cannot be verified; false deployment claim | F-08; status model separates deployment | Decide criteria/deployment gate requirements |
+| C-10 | Cloudflare preview exit criterion vs no GitHub Pages configuration/deployment records | `ACCEPTANCE_CRITERIA.md:45` S2-5, `QA_CHECKLIST.md:27` vs GitHub Pages API 404/deployment records `[]` (external Cloudflare/DNS not audited) | Acceptance cannot be verified; false deployment claim | F-08; status model separates deployment | Decide criteria/deployment gate requirements |
 | C-11 | PWA/implementation claims vs actual main | Docs/feature QA mention PWA/SPA etc vs main lacks manifest/SW/icons; feature marks installability unverified | False readiness/installability claims | F-06/F-11/F-13; documented | Approve verification plan/acceptance when authorized |
 | C-12 | Prior work/branch evidence provenance | R3 PR local PASS/CI pending vs CI success; EXEC-04 docs only on unmerged branch; main has no test artifacts | Agent-reported claims cited as verified/main | F-16; evidence ledger framework | Decide merges/acceptance/verification tasks |
 
 **No conflict in this inventory was silently resolved by editing a locked baseline document in EXEC-05.**
+
+**Supersession rule:** No decision in this inventory is treated as superseded by inference. Only an explicit Owner-approved decision or recorded Owner authorization may supersede an earlier decision. Pending decisions (including D19 on `main`) remain pending until an explicit Owner record.
+
+**Deployment boundary:** GitHub deployment records, GitHub environments, and GitHub Pages configuration are distinct from external Cloudflare Pages configuration and external DNS. Absence of GitHub deployment/Pages records is not proof that external deployment or DNS does not exist; neither external system was audited.
 
 ---
 
@@ -355,14 +373,18 @@ Maturity scale: **L0 Absent**, **L1 Ad hoc**, **L2 Defined (documented, not enfo
 | Git topology, branch SHAs, main tree, configs | Directly verified | `git` commands/file reads during EXEC-05 | Snapshot on 2026-12-27; branch tips can change later |
 | GitHub protection/rulesets/environments/deployments/Pages/repo settings/security flags | Directly verified | `gh api` responses during EXEC-05 | Point-in-time API state; audit account permission `ADMIN`; no org-level settings beyond accessible repo data inspected |
 | PR #1 state/body/checks | Directly verified | `gh pr list/view` during EXEC-05 | PR body is a document, not independent proof of its claims |
-| Actions run conclusions | Directly verified via GitHub API | Run IDs `50651910636`, `50707209401`, `52044240492` | Tool-reported CI results; EXEC-05 did not rebuild branch |
+| Actions run conclusions | Tool-reported (GitHub API response directly observed) | Run IDs `50651910636`, `50707209401`, `52044240492` retrieved via GitHub API | Underlying CI results are tool-reported; API observation is direct; EXEC-05 did not independently rebuild the branch |
 | R3 local validation PASS (`npm ci`, lint, tsc, build) | Agent-reported | PR #1 body; EXEC-04 guide | Not independently reproduced in EXEC-05; exact commit `8a5046b` referenced |
 | EXEC-04 local preview/visual QA | Agent-reported | `docs/LOCAL_PREVIEW_TESTING_GUIDE.md`, `docs/VISUAL_QA_CHECKLIST.md` on unmerged `f69f209` | Not merged to main; not independently reproduced; local/branch-scoped |
 | Feature branch QA (Sprint 3/4/PWA) | Agent-reported | `origin/feature/sprint3-core-ui-navigation:docs/QA_CHECKLIST.md` | Unmerged/unaccepted; contains explicit NOT VERIFIED items; no independent reproduction |
 | S3-13 responsive breakpoints at 640/768/1024/1280 | Not verified | Feature QA states only 390×844 and 1280×900 spot-checked | Requires manual browser resize testing when authorized |
 | PWA installability/service-worker runtime | Not verified | Feature QA states icons absent (M16), runtime behavior not verified; main has no manifest/SW | Must not claim install prompt/offline works |
 | Real-device / screen-reader / cross-browser testing | Not verified | No evidence artifacts found in main baseline; docs only plan | Real-device claims prohibited until evidenced |
-| Cloudflare Pages preview/production, DNS, domain binding, secrets | Not verified / absent | GitHub Pages endpoint 404, deployments [], environments 0; no external DNS/Cloudflare audit performed | Absence of GitHub Pages/deployments does not establish whether external DNS exists; do not claim production/DNS status beyond verified API |
+| GitHub deployment records and environments | Directly verified (GitHub API response; rechecked read-only in EXEC-07) | `deployments: []`; `environments.total_count: 0` | Confirms GitHub records only; does not establish external hosting/deployment status |
+| GitHub Pages configuration | Directly verified (GitHub API response; rechecked read-only in EXEC-07) | Pages API HTTP 404 | Confirms no GitHub Pages configuration returned; does not establish external hosting/DNS status |
+| Cloudflare Pages configuration | Not verified | No Cloudflare account/configuration audit performed | Do not claim configured or absent |
+| External DNS / domain binding | Not verified | No DNS/registrar/domain audit performed | Absence of GitHub Pages/deployment records is not proof that external DNS does not exist |
+| Independently verified staging or production deployment | Not verified / none found | No independent deployment verification evidence in repository or GitHub records | Do not claim a deployment exists or that external deployment is absent; only that none is independently verified |
 | Production readiness / paid recovery PITR/RPO/RTO | Not verified / not achieved on Free per recorded docs | Feature DECISION_LOG/TECHNICAL_ARCHITECTURE state recovery objectives not verified achievements and Free lacks automatic backups/PITR | Do not claim recovery capabilities achieved |
 | Business/legal/supplier/contact facts | Not verified / prohibited to invent | No verified Owner-supplied source found on main; pending M/D items | Agents must not fabricate; use placeholders/pending labels |
 
@@ -403,7 +425,7 @@ Final verification checks run before commit; commit/push verification recorded i
 | ID | Criterion | Evidence class | Evidence / source | Result |
 |----|-----------|----------------|-------------------|--------|
 | E-01 | Dedicated branch created from exact authorized baseline `6cd9fce` with no unrelated commits | Directly verified | `git rev-parse HEAD` = `6cd9fce...` at preflight; `git merge-base --is-ancestor`; `git diff --name-only` shows only 4 authorized files | PASS (pre-commit/verified in final report post-commit) |
-| E-02 | Audit actual GitHub state, not just docs | Directly verified | `gh api` protection 404, rulesets `[]`, protected flags `false`, environments 0, deployments `[]`, Pages 404, repo settings/security flags, PRs, Actions runs (§3) | PASS |
+| E-02 | Audit actual GitHub state, not just docs | Directly verified (GitHub API responses); Actions run conclusions Tool-reported (GitHub API responses directly observed) | `gh api` protection 404, rulesets `[]`, protected flags `false`, environments 0, deployments `[]`, Pages 404, repo settings/security flags, PRs, and Actions run metadata/conclusions (§3) | PASS |
 | E-03 | Prior agent reports/evidence classified; no unsupported claims | Directly verified marking | §3.5, §8, findings F-02/F-06/F-16; R3/EXEC-04/feature QA labeled agent-reported/unmerged; real-device/PWA/production not verified | PASS |
 | E-04 | `docs/GOVERNANCE_HARDENING_AUDIT.md` contains findings with ID, severity, evidence, risk, correction, enforcement, verification, Owner-approval flag; risk matrix; conflict inventory | Directly verified | This document §§4–8 | PASS |
 | E-05 | `docs/AGENT_GOVERNANCE_AND_EXECUTION_FRAMEWORK.md` covers Sections A–K including TAC, roles, preflight, scope lock, evidence ledger, statuses `PLANNED`…`SPRINT ACCEPTED`/`SPRINT REJECTED`, GitHub roadmap, separate baseline/target/actual/decision layers | Directly verified | Framework headings A–K and §§B, D, G, H, J | PASS |
@@ -433,4 +455,23 @@ Final verification checks run before commit; commit/push verification recorded i
 
 ---
 
-*End of EXEC-05 governance hardening audit.*
+## 12. EXEC-07 Governance Consistency Remediation Ledger
+
+> **Task:** EXEC-07 — governance consistency remediation only. **Baseline:** `b44bb862cdf6b55c530f51a48133bef22c97bebf` on `exec/exec-05-governance-hardening-2026-12-27`. **Task branch:** `exec/exec-07-governance-consistency-remediation-2026-12-27`. This ledger is self-verified by the implementing agent; independent Owner-side audit remains pending. It does not adopt the framework, approve EXEC-05/EXEC-07, or authorize any subsequent task.
+
+| Finding | Original EXEC-06 issue | Correction applied | Files / sections changed | Status |
+|---------|------------------------|--------------------|--------------------------|--------|
+| **F-01** | Contradictory Coding Agent authority for merge, force-push, shared-history rewrite, branch deletion, and repository protection/security settings | Established one absolute rule: Coding Agents are prohibited from those actions even under a general repository-write TAC; only the Product Owner or an explicitly designated repository maintainer may perform them through separately authorized procedures | `AGENTS.md` §§1, 3, 5; framework §§B.3, C.1, C.2, D.2, E.4, H.4, I.2, J.2; `README.md` §§2, 4, 7; this audit §§1, 2.4, 7 | PASS |
+| **F-02** | GitHub Actions conclusions classified as “Directly verified” while definitions/examples called them tool-reported | Distinguished direct API/CLI observation from the external service result; CI results are now Tool-reported with direct API observation noted, and agent-reported local checks remain Agent-reported | Framework §§G.1, G.3; this audit §§2.2, 3.3, 8, F-16 | PASS |
+| **F-03** | Framework allowed supersession “clearly implied and recorded” | Removed implied supersession; only an explicit Owner-approved decision or recorded Owner authorization expressly identifying the superseded decision may supersede; pending decisions preserved | `AGENTS.md` §1; framework §B.1; this audit §§2.4, 7 | PASS |
+| **F-04** | Roadmap assumed required check name `CI / build` | Requires verifying the actual GitHub Actions check-run/job context before configuring repository protection; no settings changed | Framework §§J.2, J.3; this audit §4 (audit finding F-01 verification) | PASS |
+| **F-05** | Absolute deployment-absence wording exceeded GitHub evidence boundary | Distinguished GitHub deployment records/environments, GitHub Pages configuration, external Cloudflare Pages configuration, external DNS, and independently verified staging/production deployment; documented external systems as Not verified | `AGENTS.md` §3; `README.md` status/§2; framework §§B.3, G.1, H.1, H.4, J.1; this audit §§1, 3.2, 3.4, 4, 7, 8 | PASS |
+| **F-06** | Overbroad “components not wired into layouts/pages” wording | Distinguished component source existence, import, rendering through `DefaultLayout`, presence on actual routes, and tested behavior; only `Header`/`Footer` are wired on actual routes and no component behavior tests exist | `AGENTS.md` §3; `README.md` §2; framework §B.3; this audit §§1, 3.4, 4 | PASS |
+| **F-07** | Hybrid `Low/Medium` audit severity and missing framework severity scale | Standardized Critical / High / Medium / Low / Informational with definitions and required impact explanation; changed audit F-15 to Medium with severity rationale and risk-matrix rating to High | Framework §G.4; this audit §4 (severity scale and F-15), §5 | PASS |
+| **F-08** | README pending-decisions list omitted D19 | Added D19 as PENDING REVIEW on `main` with the unmerged branch recommendation explicitly not final; aligned decision-layer wording without changing any decision status | `README.md` §4; framework §B.3; this audit §§3.5, 7, 12; `AGENTS.md` §4 statuses preserved | PASS |
+
+**Scope and status statement:** Only the four EXEC-07 authorized files were changed. No application source, dependencies/lockfiles, CI workflow, locked baseline, GitHub setting, PR, merge, deployment, or acceptance status was changed. D19 remains pending on `main`; all other pending decisions remain pending. Sprint 3 remains **IN PROGRESS — NOT ACCEPTED**; Sprint 4–6 work remains not accepted; Sprint 7 BUILD MODE remains **NOT AUTHORIZED**. Framework adoption remains a Product Owner decision.
+
+---
+
+*End of EXEC-05 governance hardening audit; amended by EXEC-07 governance consistency remediation.*

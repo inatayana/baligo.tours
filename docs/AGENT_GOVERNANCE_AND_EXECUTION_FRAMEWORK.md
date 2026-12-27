@@ -1,6 +1,6 @@
 # Agent Governance and Execution Framework — BaliGO
 
-> EXEC-05 deliverable (2026-12-27). Normative execution framework for all human and AI agents working on BaliGO.
+> EXEC-05 deliverable (2026-12-27); governance consistency remediation F-01..F-08 applied under EXEC-07 (2026-12-27), self-verified pending independent Owner-side audit. Normative execution framework for all human and AI agents working on BaliGO.
 > Root `AGENTS.md` is the concise mandatory instruction file; this document defines the detailed procedures.
 > Governance and documentation only. This framework does not approve any sprint, merge, deployment, GitHub setting change, or product feature. Sprint 3 remains **IN PROGRESS — NOT ACCEPTED**, and Sprint 7 BUILD MODE remains **NOT AUTHORIZED** unless separately and explicitly approved by the Product Owner.
 
@@ -72,7 +72,7 @@ This framework does not itself authorize any repository change. Authorization co
 When instructions conflict, apply the following order and stop to escalate if the conflict is material:
 
 1. **Explicit current Product Owner authorization for the task**, including recorded Owner-approved decisions and gate approvals that post-date the locked baseline.
-2. **Approved decisions** in `docs/DECISION_LOG.md` and recorded Owner decision records (AD-* / D-*), preserving supersession markers and pending status. A later explicit Owner decision may supersede an earlier one only where the supersession is expressly stated or clearly implied and recorded.
+2. **Approved decisions** in `docs/DECISION_LOG.md` and recorded Owner decision records (AD-* / D-*), preserving explicit supersession markers and pending status. A decision may be superseded only by an explicit Owner-approved decision or recorded Owner authorization that expressly identifies the superseded decision. Agents MUST NOT infer supersession, MUST preserve pending decisions, and MUST escalate material conflicts.
 3. **Locked baseline documents** (product, platform, architecture, design, security, SEO, accessibility, acceptance, QA, sprint plan) to the extent they do not conflict with a later explicit Owner decision.
 4. **Root `AGENTS.md`** and this framework.
 5. **The authorized Task Authorization Contract** for the current task.
@@ -91,10 +91,10 @@ Every status report MUST keep these four layers distinct:
 
 | Layer | Meaning | Current BaliGO examples (as of 2026-12-27) | Authoritative source | What it does NOT prove |
 |-------|---------|--------------------------------------------|----------------------|------------------------|
-| **Approved / pending decisions** | What the Owner has decided, superseded, or left open | AD-1..AD-12 (AD-10 = eight categories), D16..D18 approved; D19 pending on `main` and recorded as recommended resolution on the unmerged feature branch; later AD-13..AD-21 and D20/D21/D25/D30/D34 recorded on the unmerged feature branch; D22/D23/D24/D26–D29/D31–D33/D35 pending; M26/G3/G4 open | `docs/DECISION_LOG.md` and recorded Owner directives, with audit caveats | That anything has been implemented, merged, verified, or accepted |
+| **Approved / pending decisions** | What the Owner has decided, superseded, or left open | AD-1..AD-12 (AD-10 = eight categories), D16..D18 approved; D19 pending on `main` (unmerged feature branch records "Cloudflare retained (recommended), Owner acknowledgment requested"—not final without an Owner record); later AD-13..AD-21 and D20/D21/D25/D30/D34 recorded on the unmerged feature branch; D22/D23/D24/D26–D29/D31–D33/D35 pending; M26/G3/G4 open | `docs/DECISION_LOG.md` and recorded Owner directives, with audit caveats | That anything has been implemented, merged, verified, or accepted |
 | **Technology baseline** | Approved stack and hosting/orientation | Astro + React + TypeScript + Tailwind CSS (AD-6); Cloudflare Pages baseline (AD-7); static-first islands baseline (AD-8); PWA requirement (AD-11); WCAG 2.2 AA (D16) | Locked baseline + approved decisions | That the current repository uses a coherent or working version set, or that the target architecture is reconciled |
 | **Target architecture** | Designed future/complete system described by product and architecture documents | `main` baseline describes a static pre-launch marketing site with AD-9 exclusions; unmerged feature branch records full-platform target under AD-20 (Supabase PostgreSQL/Auth/Storage, Astro Hybrid on Cloudflare Pages, booking/payment/admin/e-voucher), with paid/PITR recovery not achieved on Free and production gates open | PRD/PPS/TECHNICAL_ARCHITECTURE and related design docs; conflict register in audit | That the target is implemented, provisioned, or authorized for build/deployment |
-| **Actual implementation** | What exists in the repository and on GitHub at a specific commit | `main` at `6cd9fce` contains documentation plus a minimal Astro scaffold (3 routes, unused components, no PWA/SW/manifest, no `about`/`contact`/`faq`/legal/404 routes) and failing main CI; `feature/sprint3-core-ui-navigation` is 25 commits ahead and unmerged/unaccepted; no deployment/Pages exists | Git tree, commit SHAs, CI runs, GitHub API | That a feature is approved, accepted, deployed, or production-ready |
+| **Actual implementation** | What exists in the repository and on GitHub at a specific commit | `main` at `6cd9fce` contains documentation plus a minimal Astro scaffold (3 routes; component source exists, but only `Header` and `Footer` are imported and rendered through `DefaultLayout` on actual routes; other components are not present on routes and behavior is untested; no PWA/SW/manifest, no `about`/`contact`/`faq`/legal/404 routes) and failing main CI; `feature/sprint3-core-ui-navigation` is 25 commits ahead and unmerged/unaccepted; GitHub records no deployments or environments and its Pages API returns 404, while Cloudflare Pages configuration and external DNS are not verified | Git tree, commit SHAs, CI runs, GitHub API | That a feature is approved, accepted, deployed, or production-ready |
 
 ### B.4 Current Baseline Reconciliation Notice
 
@@ -118,9 +118,9 @@ These conflicts are documented in `docs/GOVERNANCE_HARDENING_AUDIT.md` and requi
 |------|-----------|------------------------------------------------------|
 | **Product Owner (Owner)** | Highest authority. Owns product vision, scope, priority, decisions, risk acceptance, budgets/paid services, and sprint/phase acceptance. Designates admin identities and authorizes production. | Delegate final acceptance of a sprint to an agent; bypass legal/business facts with invented data; treat an agent claim as acceptance. |
 | **Architect** | Maintains technical architecture; evaluates feasibility, risk, and traceability; reviews technical plans and deliverables; records trade-offs and recommendations; escalates conflicts. | Approve product scope, business policy, paid billing, or final sprint acceptance on behalf of the Owner. |
-| **Coding Agent (Implementer)** | Executes only the authorized Task Authorization Contract; writes scoped changes; runs authorized checks; produces evidence ledger and report. | Expand scope; change locked baselines; create PRs, merge, change GitHub settings, deploy, install dependencies, or alter CI unless explicitly authorized; self-accept a sprint; fabricate facts or verification. |
+| **Coding Agent (Implementer)** | Executes only the authorized Task Authorization Contract; writes scoped changes; runs authorized checks; produces evidence ledger and report. | Expand scope; change locked baselines; merge into `main`/`develop` or other shared integration branches; force-push; rewrite shared Git history; delete shared or task branches; change repository protection, rulesets, security settings, secrets, or environments; self-accept a sprint; fabricate facts or verification. Create/modify PRs, deploy, install dependencies, or alter CI only with separate explicit TAC authorization for that exact action. |
 | **Verifier / Reviewer** | Independently checks changes against the contract and acceptance criteria; validates evidence classification; records findings. May be a separate agent, a human reviewer, or an independent checkout/CI run. | Implement the same change and then self-certify acceptance as the only verifier; mark sprint accepted. |
-| **Repository Maintainer / GitHub Admin** | Applies authorized repository settings, branch protections, rulesets, environments, secrets, and integrations. | Change protection/security settings or deploy without a separately authorized task and Owner approval. |
+| **Repository Maintainer / GitHub Admin** | Owner or explicitly designated repository maintainer. Applies authorized repository protection, rulesets, security settings, secrets, environments, and integrations only through a separately authorized procedure. | Change protection/security settings or deploy without a separately authorized task and Owner approval. |
 | **Release Authority** | Product Owner + Architect jointly authorize production deployment after launch gates. | Treat CI success, local preview, or merged code as deployment authorization. |
 
 ### C.2 Action Authority Matrix
@@ -133,12 +133,14 @@ These conflicts are documented in `docs/GOVERNANCE_HARDENING_AUDIT.md` and requi
 | Commit on dedicated task branch | May | May | Only if TAC permits commit | No | Yes via TAC |
 | Push task branch | May | May | Only if TAC permits push | No | Yes via TAC |
 | Open/modify/close a pull request | Approve | Review | Only if TAC explicitly permits | Review | Yes, explicit PR permission |
-| Merge to `main`/`develop` or any protected branch | Approve | Review | **No** | No | Yes, explicit merge authorization |
+| Merge to `main`/`develop` or any other shared integration branch | Approve; Owner or designated maintainer executes | Review | **No — absolute** | No | Yes — separate merge authorization; Coding Agent prohibited |
 | Change CI workflows, dependencies, or lockfiles | Approve | Review | Only if TAC explicitly includes | Verify | Yes |
-| Change GitHub protections/rulesets/environments/secrets | Approve | Review | **No** | Verify | Yes, separate settings task |
+| Change GitHub protections/rulesets/security settings/secrets/environments | Approve; Owner or designated maintainer executes | Review | **No — absolute** | Verify | Yes — separate settings procedure; Coding Agent prohibited |
 | Deploy preview/staging/production | Approve (production with Architect) | Production co-authority | **No** unless explicit deployment task | Verify | Yes, separate deployment authorization |
 | Accept/reject a sprint | **Sole authority** | Advise | **No** | Provide evidence | Owner record required |
-| Delete/force-push/rewrite shared branches | Approve | Review | **No** | — | Yes |
+| Delete shared/task branches; force-push; rewrite shared Git history | Approve; Owner or designated maintainer executes | Review | **No — absolute** | — | Yes — separate procedure; Coding Agent prohibited |
+
+**Absolute Coding Agent prohibitions:** Regardless of a TAC that generally authorizes repository writes, commits, or pushes, a Coding Agent MUST NOT merge into `main`, `develop`, or any other shared integration branch; force-push; rewrite shared Git history; delete shared or task branches; or change repository protection, rulesets, security settings, secrets, or environments. These actions are reserved to the Product Owner or an explicitly designated repository maintainer and require a separately authorized procedure.
 
 ### C.3 Separation of Duties
 
@@ -171,7 +173,7 @@ Every repo-modifying task MUST record the following in the task plan/report (a c
 | `Goal / deliverables` | Concrete, reviewable outputs. |
 | `In scope` | Explicit allowed paths, files, commands, and actions. |
 | `Out of scope / exclusions` | Explicitly forbidden files, actions, environments, and outcomes. |
-| `Allowed Git/external actions` | Whether commit, push, PR creation/modification, merge, settings changes, deployment, or dependency installation are authorized. Absent permission = not authorized. |
+| `Allowed Git/external actions` | Whether commit, push, PR creation/modification, settings changes, deployment, or dependency installation are authorized. Absent permission = not authorized. A TAC never authorizes a Coding Agent to merge into shared integration branches, force-push, rewrite shared history, delete shared/task branches, or change repository protection/rulesets/security settings/secrets/environments (see §C.2). |
 | `Acceptance criteria` | Measurable criteria for this task (not automatic sprint acceptance). |
 | `Verification required` | Commands, checks, independent verification, and evidence classification required. |
 | `Stop conditions` | Task-specific triggers in addition to Section F. |
@@ -257,10 +259,10 @@ Urgent or unclear changes follow Section F stop-work rather than being implement
 - Agents MUST NOT commit directly to `main` or `develop`.
 - Branch names SHOULD be descriptive and role-prefixed (`feature/...`, `fix/...`, `docs/...`, `audit/...`, `exec/...`) and MUST NOT reuse or overwrite another unmerged task branch without authorization.
 - Agents MUST verify the branch parent/ancestry before committing. A branch name alone does not prove it is based on `main`.
-- Agents MUST NOT force-push, rewrite shared history, delete branches, or merge branches without explicit authorization.
+- Coding Agents MUST NOT merge into `main`, `develop`, or any other shared integration branch; force-push; rewrite shared Git history; delete shared or task branches; or change repository protection, rulesets, security settings, secrets, or environments. A TAC authorizing repository writes, branch creation, commits, pushes, or a pull request does not authorize these actions. They are reserved to the Product Owner or an explicitly designated repository maintainer through separately authorized procedures.
 - Commits SHOULD be atomic and use Conventional Commit format where applicable; commit messages MUST accurately describe the change.
 - Push only when the TAC permits it; verify the remote branch SHA after push.
-- Do not open, modify, close, or merge a pull request unless the TAC explicitly permits that action for that PR.
+- Do not open, modify, or close a pull request unless the TAC explicitly permits that exact PR action for that PR. Merging is governed by the absolute Coding Agent prohibition above.
 
 ---
 
@@ -319,11 +321,11 @@ Every material claim in an agent report MUST be classified as one of:
 
 | Class | Definition | Example | Required handling |
 |-------|------------|---------|-------------------|
-| **Directly verified** | Observed in this task by an executed command, direct file inspection, or observed API response with exact SHA/context. | `git rev-parse HEAD`; reading a file; `gh api` response; running `git diff --check`. | State command/source and result; reproducible where possible. |
-| **Tool-reported** | Reported by an external tool/service output that the agent did not independently reproduce. | GitHub Actions run conclusion/URL; third-party validator; Lighthouse artifact. | Identify tool, run ID/URL, commit SHA, and that it is tool-reported. |
-| **Agent-reported** | A prior or current agent's claim/report without independent reproduction. | PR body claiming local checks passed; prior QA checklist entries. | Attribute to source; do not upgrade to verified without independent evidence. |
-| **Inferred** | A conclusion reasoned from other evidence. | "Because no Pages endpoint exists, deployment is absent." | Label as inferred; state premises. |
-| **Not verified** | Cannot be confirmed from available evidence. | Real-device behavior, screen-reader audit, production DNS. | State explicitly as not verified; never imply pass. |
+| **Directly verified** | Observed in this task by an executed command, direct file inspection, or directly observed API response with exact SHA/context. An API response directly proves what the API returned; it does not independently reproduce a result reported by an external service. | `git rev-parse HEAD`; reading a file; `gh api` response payload (observation of the API response, not independent proof of an external CI result); running `git diff --check`. | State command/source and result; reproducible where possible; do not use direct API observation to upgrade a tool-reported result. |
+| **Tool-reported** | Result reported by an external tool/service that the agent did not independently reproduce, even where the status/URL is retrieved through a directly observed API/CLI response. | GitHub Actions run conclusion/URL; third-party validator result; Lighthouse artifact. | Identify tool, run ID/URL, commit SHA; state that API/CLI observation was direct but the underlying result is tool-reported; do not label the result Directly verified. |
+| **Agent-reported** | A prior or current agent's claim/report without independent reproduction. | PR body claiming local checks passed; prior QA checklist entries. | Attribute to source; do not upgrade to independently verified without reproducing the check. |
+| **Inferred** | A conclusion reasoned from other evidence. | "Because the feature branch is unmerged and the QA items are unverified, Sprint 3 acceptance is unsupported." | Label as inferred; state premises. |
+| **Not verified** | Cannot be confirmed from available evidence. | Real-device behavior, screen-reader audit, production DNS, external Cloudflare Pages configuration. | State explicitly as not verified; never imply pass. |
 
 Local PASS, CI PASS, and acceptance are different things. A green CI run on a branch proves only that workflow result for that commit; it does not prove sprint acceptance, merged state, deployment, or production readiness.
 
@@ -348,7 +350,7 @@ Every task report MUST include an evidence ledger. Where a task is read-only aud
 | Evidence ID | Claim / criterion | Evidence class | Source / command / URL | Commit SHA / environment | Observed result | Verifier / date | Limitations / status |
 |-------------|-------------------|----------------|------------------------|--------------------------|-----------------|-----------------|----------------------|
 | E-01 | Branch based on exact baseline | Directly verified | `git merge-base` / `git rev-parse` | `main` + task branch SHA | `PASS` / `FAIL` | Agent / 2026-12-27 | — |
-| E-02 | CI result | Directly verified (GitHub API) | Actions run URL / run ID | Exact head SHA | `success` / `failure` | Agent / 2026-12-27 | Tool-reported result; not independent rebuild |
+| E-02 | CI result | Tool-reported (API response directly observed) | GitHub Actions run URL / run ID retrieved via GitHub API | Exact head SHA | `success` / `failure` | Agent / 2026-12-27 | Underlying CI result is tool-reported; API observation is direct; not an independent rebuild |
 | E-03 | Local build | Agent-reported | PR body | Branch SHA | `PASS` | Prior agent | Not reproduced in this task |
 
 Rules for the ledger:
@@ -359,6 +361,20 @@ Rules for the ledger:
 - Mark "N/A" only with a reason.
 - Keep raw evidence available where possible (command output summary, file paths, run IDs).
 - Do not edit historical evidence to make it pass; append corrections/supersessions.
+
+### G.4 Finding Severity Classification
+
+Every audit, review, or verification finding MUST use exactly one severity from the following scale and MUST explain its impact:
+
+| Severity | Definition | Required handling |
+|----------|------------|-------------------|
+| **Critical** | Control absence or direct contradiction enabling unauthorized/unreviewed changes to the baseline, or an immediate safety/security risk. | Immediate Owner decision/remediation; adoption blocker where adoption is in scope. |
+| **High** | Material false status/scope/decision claim, failing gate, or serious governance defect likely to cause wrong work, unsafe merge, false acceptance, or significant loss of control. | Planned remediation before adoption or acceptance; adoption blocker where applicable. |
+| **Medium** | Significant governance, documentation, or technical gap requiring planned remediation, with material but bounded impact. | Remediate or explicitly accept with rationale before closure. |
+| **Low** | Limited-impact hygiene, quality, or consistency issue that does not materially weaken authority, safety, or acceptance controls. | Correct in normal documentation/engineering flow. |
+| **Informational** | Observation or editorial improvement with no material governance, safety, or acceptance impact. | Optional follow-up; record for completeness. |
+
+Findings MUST NOT use hybrid labels (for example, `Low/Medium`). Each finding MUST state its severity, impact/risk, expected requirement, observed condition, evidence classification, required correction or Owner decision, and whether it blocks adoption when an adoption decision is in scope.
 
 ---
 
@@ -400,7 +416,7 @@ A task-level handoff may state `TASK COMPLETE` only when the authorized task sco
 
 #### Deployment / environment status
 
-`NOT DEPLOYED` / `PREVIEW OR STAGING` / `PRODUCTION APPROVED` / `PRODUCTION DEPLOYED` — separate from code/CI/acceptance. Never infer live deployment from a build artifact or a workflow file.
+`NOT DEPLOYED` / `PREVIEW OR STAGING` / `PRODUCTION APPROVED` / `PRODUCTION DEPLOYED` — separate from code/CI/acceptance. Never infer live deployment from a build artifact or a workflow file; conversely, absence of GitHub deployment records or a GitHub Pages endpoint does not prove external Cloudflare Pages configuration or external DNS does not exist.
 
 ### H.2 Acceptance Gate Rules
 
@@ -435,7 +451,7 @@ No agent may mark `SPRINT ACCEPTED` or `SPRINT REJECTED`. CI success, local QA, 
 - **Sprint 3 — Core UI & Navigation:** **IN PROGRESS — NOT ACCEPTED**.
 - **Sprint 4–6:** not accepted; do not treat unmerged feature-branch work or agent QA as accepted.
 - **Sprint 7 BUILD MODE:** **NOT AUTHORIZED** per recorded gate G4; M26 and G3 remain open; production excluded.
-- **Main branch:** `main` baseline CI is failing; there is no verified deployment/Pages environment and no verified branch protection.
+- **Main branch:** `main` baseline CI is failing; GitHub records no deployments/environments and no GitHub Pages configuration (API 404), while Cloudflare Pages configuration and external DNS are not verified; there is no independently verified deployment and no verified branch protection.
 - **Sprint acceptance authority:** Product Owner only.
 
 ---
@@ -464,7 +480,7 @@ Every agent task report MUST include:
 - Report failures and partial work honestly; never hide or relabel them.
 - Leave the working tree with only authorized changes; do not leave stray temporary files.
 - If pushing, verify remote branch SHA matches local final SHA.
-- Do not automatically open PRs, merge, deploy, accept sprints, or start follow-up tasks unless separately authorized.
+- Do not automatically open PRs, deploy, accept sprints, or start follow-up tasks unless separately authorized. Coding Agents never merge shared integration branches (see §§C.2 and E.4).
 
 ### I.3 Example Completion Footer
 
@@ -476,7 +492,7 @@ Every agent task report MUST include:
 
 ### J.1 Verified Current State (2026-12-27) — Not Aspirational
 
-The following is directly verified from GitHub API/`gh` during EXEC-05 and must not be described as enforced:
+The following repository/GitHub metadata is directly verified from GitHub API/`gh` responses during EXEC-05 and must not be described as enforced. CI run conclusions are Tool-reported (GitHub API response directly observed), not independently rebuilt:
 
 | Control | Verified current state |
 |---------|-------------------------|
@@ -484,10 +500,10 @@ The following is directly verified from GitHub API/`gh` during EXEC-05 and must 
 | Branch protection — `main` | `GET .../branches/main/protection` → HTTP 404 "Branch not protected" |
 | Protected flags — sampled branches | `main`, `develop`, `feature/sprint3-core-ui-navigation`, R3 branch, audit branch → `protected: false` |
 | Rulesets | `[]` (none) |
-| Required checks | None enforced; `main` CI run `50707209401` failed at `npm ci`; PR #1 branch CI run `52044240492` succeeded once but is unmerged/draft |
+| Required checks | None enforced; `main` CI run `50707209401` failed at `npm ci` and PR #1 branch CI run `52044240492` succeeded once but is unmerged/draft — CI conclusions Tool-reported (GitHub API responses directly observed) |
 | Pull requests | Only PR `#1` (Draft, R3 branch → `main`, open, no reviews/comments, `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`, `autoMergeRequest=null`); body still says Actions validation pending |
-| Environments | `total_count: 0` |
-| Deployments / Pages | `deployments: []`; Pages endpoint HTTP 404 |
+| GitHub environments | `total_count: 0` |
+| GitHub deployment records / GitHub Pages configuration | GitHub `deployments: []`; GitHub Pages API HTTP 404. External Cloudflare Pages configuration and external DNS were not audited. |
 | Repository merge settings | merge commit, squash, rebase allowed; `delete_branch_on_merge=false`; `allow_auto_merge=false` |
 | Security features | secret scanning, push protection, non-provider patterns, validity checks, Dependabot security updates: disabled |
 | Ownership/security/test files | No `.github/CODEOWNERS`, `.github/dependabot.yml`, `SECURITY.md`, test framework/config found |
@@ -499,9 +515,9 @@ The following is a roadmap. EXEC-05 does not change GitHub settings. Each item r
 
 | Priority | Control | Target | Purpose | Owner approval |
 |----------|---------|--------|---------|----------------|
-| P0 | Protect `main` | Require pull request before merge; at least 1 approval; dismiss stale approvals; require conversation resolution; require status check `CI / build`; block force pushes and deletions; enforce for admins; no bypass except documented Owner emergency | Prevent unreviewed/broken direct changes | Yes |
+| P0 | Protect `main` | Require pull request before merge; at least 1 approval; dismiss stale approvals; require conversation resolution; require the verified actual GitHub Actions check context for the workflow (do not assume a combined string such as `CI / build`; confirm the check-run/job name from GitHub API/check run before configuration); block force pushes and deletions; enforce for admins; no bypass except documented Owner emergency | Prevent unreviewed/broken direct changes | Yes |
 | P0 | Protect `develop` or settle branch model | Either apply equivalent protection or formally retire/align `develop`; currently 1 commit behind `main` and unprotected | Remove ambiguous integration branch | Yes |
-| P0 | Fix baseline CI path | Merge approved R3 fix or equivalent so `main` is green; only then require the check | Make required status meaningful | Yes (merge/CI) |
+| P0 | Fix baseline CI path | Owner or designated maintainer merges an approved R3 fix or equivalent under separate authorization so `main` is green; only then require the verified check context | Make required status meaningful | Yes (merge/CI) |
 | P1 | Enable secret/security controls | Secret scanning + push protection + non-provider patterns + validity checks; Dependabot alerts/security updates and dependency update policy; `SECURITY.md` | Detect leaked credentials/dependencies | Yes for repo settings/security policy |
 | P1 | CODEOWNERS / review ownership | Add `.github/CODEOWNERS` for governance, workflows, architecture, locked docs, source areas as agreed | Route required reviews to owners | Yes (ownership model) |
 | P1 | Environments and deployment gates | Create `staging` (restricted secrets, reviewers) and `production` (required Owner + Architect reviewers, branch restricted to `main` or release ref, no auto-deploy); connect Pages/Cloudflare only after hosting decision | Prevent unauthorized deployment | Yes (settings/deploy/hosting) |
@@ -514,7 +530,7 @@ The following is a roadmap. EXEC-05 does not change GitHub settings. Each item r
 ### J.3 Enforcement Activation Sequence
 
 1. **Owner decides** canonical baseline/scope, PR #1 disposition, and settings authorization (separate from EXEC-05).
-2. **Separate authorized task** configures GitHub protections/rulesets/environments/security features and records before/after API evidence.
+2. **Separate authorized task** configures GitHub protections/rulesets/environments/security features and records before/after API evidence. Before requiring any status check, verify the exact GitHub Actions check-run/job context from the actual workflow run; do not assume a combined name such as `CI / build`.
 3. **Verify** enforcement by read-only API checks on all protected branches and required checks; record evidence class and limitations.
 4. **Update documentation** only after verification; do not document planned controls as existing before they are configured and observed.
 5. **Re-audit** at each sprint boundary or material governance change.

@@ -10,7 +10,7 @@
 When sources conflict, apply this order and escalate if the conflict is material:
 
 1. Explicit current Product Owner authorization for the task and recorded Owner-approved decisions/gates.
-2. Approved decisions in `docs/DECISION_LOG.md` and recorded Owner decision records, preserving supersession and pending status.
+2. Approved decisions in `docs/DECISION_LOG.md` and recorded Owner decision records, preserving explicit supersession and pending status. A decision may be superseded only by an explicit Owner-approved decision or recorded Owner authorization; agents MUST NOT infer supersession.
 3. Locked baseline documents (`docs/PRD.md`, `docs/PPS.md`, architecture, design, security, SEO, accessibility, acceptance, QA, sprint, and standards docs) where consistent with later explicit Owner decisions.
 4. This `AGENTS.md` and the execution framework.
 5. The authorized Task Authorization Contract (TAC).
@@ -18,6 +18,7 @@ When sources conflict, apply this order and escalate if the conflict is material
 7. Assumptions, proposals, agent reports, and unmerged branch content—never authoritative unless explicitly approved.
 
 - Agents MUST NOT resolve a material conflict between a locked baseline and a later Owner decision by assumption or by silently rewriting the locked document. Stop and escalate.
+- Agents MUST preserve pending decisions and escalate material conflicts. Never infer that an Owner decision has been superseded.
 - Before proposing or implementing any product feature, consult `docs/PRD.md` and `docs/PPS.md` and cite applicable traceability IDs (`PRD-FR-xxx`, `PRD-NFR-xxx`, `PRD-BR-xxx`, `PPS-MOD-xxx`, `PPS-UI-xxx`, `PPS-PWA-xxx`, etc.).
 - Do not treat unmerged branch code or reports as approved, verified, merged, or accepted.
 
@@ -39,12 +40,12 @@ When sources conflict, apply this order and escalate if the conflict is material
 These facts come from read-only Git/GitHub/file inspection recorded in `docs/GOVERNANCE_HARDENING_AUDIT.md`. Re-verify during preflight; do not assume documentation claims are current.
 
 - `main` baseline: `6cd9fced52d59238ee170f4d98caf91cbea21779`; repository `inatayana/baligo.tours` is public with default branch `main`.
-- Actual `main` implementation is a **minimal Astro scaffold**, not the documented product: only `/`, `/tours`, and `/tours/sample-tour`; missing `about`/`contact`/`faq`/legal/404 routes; components not wired into layouts/pages; no `src/content/tours`; no PWA manifest or service worker.
+- Actual `main` implementation is a **minimal Astro scaffold**, not the documented product: only `/`, `/tours`, and `/tours/sample-tour` routes exist; missing `about`/`contact`/`faq`/legal/404 routes. Component source exists for Astro and React components, but only `Header` and `Footer` are imported and rendered through `DefaultLayout` on actual routes; other components are not present on routes and component behavior is not tested. No `src/content/tours`; no PWA manifest or service worker.
 - `main` CI is **failing** (run `50707209401`, `npm ci` ERESOLVE: Astro `^6.0.0` vs `@astrojs/tailwind@6.0.2` peer range, Node 20). Draft PR `#1` has a successful branch CI run `52044240492` but is unmerged and its body is stale.
 - GitHub branch protection: **none** (`main` protection API returns 404 "Branch not protected"; sampled branches `protected: false`); rulesets `[]`; no required checks/reviews; secret scanning/push protection/Dependabot updates disabled; no CODEOWNERS, Dependabot config, or `SECURITY.md`; environments `0`; deployments `[]`; Pages API 404.
-- No production deployment or verified staging preview exists. No real-device, screen-reader, PWA installability, or production-readiness verification exists on the main baseline.
+- GitHub records no deployments or environments and its Pages API returns 404 (no GitHub Pages configuration). No independently verified staging preview or production deployment exists. Cloudflare Pages configuration and external DNS were not audited; absence of GitHub deployment/Pages records is not proof that external deployment or DNS does not exist. No real-device, screen-reader, PWA installability, or production-readiness verification exists on the main baseline.
 - **Sprint 3: IN PROGRESS — NOT ACCEPTED.** Sprint 4–6 work is not accepted; Sprint 7 BUILD MODE is **NOT AUTHORIZED** (G4 open; M26/G3 open; production excluded).
-- `feature/sprint3-core-ui-navigation` (`8a87e83`, 25 commits ahead) is unmerged and unaccepted; it contains later Owner decision records and Sprint 3–6-era implementation/reports. Do not merge, deploy, or treat it as accepted without explicit authorization.
+- `feature/sprint3-core-ui-navigation` (`8a87e83`, 25 commits ahead) is unmerged and unaccepted; it contains later Owner decision records and Sprint 3–6-era implementation/reports. Coding Agents must not merge, deploy, or treat it as accepted. Any merge requires separate explicit authorization and the Owner or an explicitly designated repository maintainer under §5; any deployment requires separate explicit deployment authorization and applicable production approval gates.
 - Documentation conflicts are unresolved pending Owner reconciliation (AD-10 taxonomy drift, stale Sprint 0/no-code/M12 claims, static AD-9 baseline vs recorded full-platform AD-20, protection claims, acceptance/QA drift). See audit §7.
 
 ## 4. Approved Decisions and Reconciliation Notice
@@ -92,11 +93,11 @@ The unmerged branch `feature/sprint3-core-ui-navigation` records Owner directive
 
 - **Product Owner (Owner)** — highest authority. Owns vision/scope/priorities, approves decisions and gates, resolves missing information, designates admin identities, authorizes budgets/paid services, and is the **sole authority** to mark a sprint/phase `SPRINT ACCEPTED` or `SPRINT REJECTED`.
 - **Architect** — maintains technical architecture, evaluates feasibility/risk/traceability, reviews technical plans and deliverables, records trade-offs, escalates conflicts. Cannot approve product scope/billing/final acceptance.
-- **Coding Agent (Implementer)** — executes only the authorized task scope, follows standards, runs authorized checks, produces evidence ledger/report. Cannot expand scope, edit locked baselines, self-accept, or merge/settings/deploy without explicit authorization.
+- **Coding Agent (Implementer)** — executes only the authorized task scope, follows standards, runs authorized checks, produces evidence ledger/report. Cannot expand scope, edit locked baselines, self-accept, merge into `main`/`develop` or other shared integration branches, force-push, rewrite shared Git history, delete shared or task branches, or change repository protection, rulesets, security settings, secrets, or environments. Deploy, PR actions, dependency installs, and CI changes require separate explicit TAC authorization where applicable.
 - **Verifier / Reviewer** — independently checks changes/evidence. Cannot self-implement and self-certify acceptance; final acceptance remains Owner-only.
-- **Repository Maintainer / GitHub Admin** — applies authorized settings/security/environments only in a separately authorized task.
+- **Repository Maintainer / GitHub Admin** — Owner or explicitly designated repository maintainer. Applies repository protection, rulesets, security settings, secrets, environments, and other GitHub settings only through a separately authorized procedure.
 
-Hard boundaries: no agent may merge, modify GitHub settings/protections/secrets/environments, deploy, force-push/rewrite shared history, delete branches, or open/modify PRs unless the task explicitly authorizes that exact action. Only Owner + Architect jointly authorize production deployment after launch gates.
+Hard boundaries: Coding Agents MUST NOT merge into `main`, `develop`, or other shared integration branches; force-push; rewrite shared Git history; delete shared or task branches; or change repository protection, rulesets, security settings, secrets, or environments, even when a general TAC permits repository writes. These actions are reserved to the Product Owner or an explicitly designated repository maintainer through separately authorized procedures. Coding Agents also MUST NOT deploy or open/modify PRs unless the task explicitly authorizes that exact action; only Owner + Architect jointly authorize production deployment after launch gates.
 
 ## 6. Mandatory Authorization, Preflight, Scope Lock, and Branch Isolation
 
