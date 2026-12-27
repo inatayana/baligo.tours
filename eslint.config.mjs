@@ -3,7 +3,7 @@ import astroParser from 'astro-eslint-parser'
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/', 'mockups/', 'docs/']
+    ignores: ['node_modules/', 'mockups/', 'docs/', '.astro/', 'dist/']
   },
   ...tseslint.configs.recommended,
   {
