@@ -76,10 +76,12 @@
 ## 3. Typography & Hierarchy
 
 ### Font Stack
+> Reconciled under EXEC-09 R-05: D5 superseded; Owner-approved design tokens use Sora headings + Plus Jakarta Sans body (authoritative: `DESIGN_TOKENS.md` / `DESIGN_SYSTEM.md`).
+
 | Role | Font Stack | Rationale |
 |------|------------|-----------|
-| **Display** | `'DM Sans', system-ui, sans-serif` | Modern, readable, good language support |
-| **Body** | System UI stack (`system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`) | Performance, native feel, broad language support |
+| **Display** | `'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` | Owner-approved heading token (D5 superseded) |
+| **Body** | `'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` | Owner-approved body token (D5 superseded) |
 
 ### Type Scale
 | Token | Size | Weight | Line Height | Usage |
@@ -341,7 +343,7 @@
 | Featured Tours | 3 tour cards | PLACEHOLDER | PO |
 | Why BaliGO | 3 feature items | TBD | PO |
 | Footer | Copyright | TBD | PO |
-| Tours Filter | 9 category chips | PLACEHOLDER | PO |
+| Tours Filter | 8 category chips (+ All; AD-10 canonical, EXEC-09 R-02) | PLACEHOLDER | PO |
 | Tour Detail | All fields | TBD | PO |
 | About | Story, mission, values | TBD | PO |
 | Contact Form | Labels, button | PROVIDED | — |

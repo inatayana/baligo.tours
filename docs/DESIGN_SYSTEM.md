@@ -43,16 +43,17 @@ All colors exposed as CSS custom properties in `src/styles/global.css`:
   --color-error: #dc2626;          /* red-600 */
   --color-info: #0284c7;           /* sky-600 */
   
-  /* Category Accents (AD-10 Categories) */
+  /* Category Accents (AD-10 canonical eight categories; EXEC-09 R-02) */
   --color-category-tours: #0f766e;        /* teal-700 */
   --color-category-experiences: #d97706;  /* amber-600 */
   --color-category-activities: #0ea5e9;   /* sky-500 */
   --color-category-culinary: #f97316;     /* orange-500 */
-  --color-category-crafted: #8b5cf6;      /* violet-500 */
-  --color-category-nature: #22c55e;       /* green-500 */
+  --color-category-crafted: #8b5cf6;      /* violet-500 — internal slug for Workshops & Classes */
   --color-category-retreats: #ec4899;     /* pink-500 */
   --color-category-mobility: #64748b;     /* slate-500 */
   --color-category-hospitality: #f59e0b;  /* amber-500 */
+  /* Retained internal token only — Nature is a discovery/filter attribute, not a customer-facing category: */
+  --color-category-nature: #22c55e;       /* green-500 */
   
    /* Typography */
    --font-heading: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

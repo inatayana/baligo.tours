@@ -27,7 +27,7 @@
 | 2 | Home | Uses Search Pill - types "Ubud" in WHERE | Autocomplete suggestions appear | No autocomplete yet (MVP) |
 | 3 | Home | Selects "Cultural" in WHAT | Filter chips update on Explore page | — |
 | 4 | Home | Taps "Explore Tours" CTA | Navigates to /tours with filters applied | — |
-| 5 | Tours | Sees filtered results (Cultural category) | 9 category chips + sort dropdown | Filter chips horizontal scroll on mobile |
+| 5 | Tours | Sees filtered results (Cultural category) | 8 category chips (+ All) + sort dropdown (AD-10 canonical; EXEC-09 R-02) | Filter chips horizontal scroll on mobile |
 | 5 | Tours | Taps "Ubud Rice Terrace Tour" card | Navigates to tour detail | — |
 | 6 | Tour Detail | Reads description, highlights, includes/excludes | Full detail view with sticky CTA | Price shows "Contact for pricing" |
 | 7 | Tour Detail | Taps "Contact for inquiry" | Navigates to /contact with pre-filled subject | — |

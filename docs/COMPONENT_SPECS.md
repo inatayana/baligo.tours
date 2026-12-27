@@ -253,7 +253,7 @@
 | Property | Specification |
 |----------|---------------|
 | **Component Name** | `MegaMenu` |
-| **Description** | Desktop-only expanded navigation dropdown with three primary groups: Places to See, Things to Do, Trip Inspiration. Maps to BaliGO's 9 approved categories. |
+| **Description** | Desktop-only expanded navigation dropdown with three primary groups: Places to See, Things to Do, Trip Inspiration. Maps to BaliGO's 8 approved categories (AD-10 canonical, EXEC-09 R-02; Nature is a discovery/filter attribute, not a ninth category). |
 | **Trigger** | Click or accessible hover on NavTop nav items (Places to See, Things to Do, Trip Inspiration) |
 | **Position** | Full-width dropdown anchored to NavTop, `top: 64px` |
 | **Width** | `var(--mega-menu-width)` (max 1280px, centered) |
@@ -279,7 +279,7 @@
 
 | Group | Maps to BaliGO Categories (AD-10) | Icon |
 |-------|-----------------------------------|------|
-| **Places to See** | Nature, Experiences, Activities | 🏝️ |
+| **Places to See** | Experiences, Activities (Nature is a discovery/filter attribute, not a category) | 🏝️ |
 | **Things to Do** | Culinary, Workshops & Classes, Retreats | 🍜 |
 | **Trip Inspiration** | Mobility, Hospitality, Tours | 🗺️ |
 
@@ -312,7 +312,6 @@
 
 | Mega Menu Group | BaliGO Category | Display Label |
 |-----------------|-----------------|---------------|
-| Places to See → Nature | Nature | Nature & Landscapes |
 | Places to See → Experiences | Experiences | Cultural & Local Journeys |
 | Places to See → Activities | Activities | Adventure & Water Sports |
 | Things to Do → Culinary | Culinary | Flavors of Bali |
@@ -363,9 +362,9 @@
 | Page | Breadcrumb |
 |------|------------|
 | Explore | Home / Explore |
-| Category | Home / Explore / Nature |
-| Location | Home / Explore / Nature / Ubud |
-| Product Detail | Home / Explore / Nature / Ubud / Sunrise Trek Mount Batur |
+| Category | Home / Explore / Activities |
+| Location | Home / Explore / Activities / Ubud |
+| Product Detail | Home / Explore / Activities / Ubud / Sunrise Trek Mount Batur |
 | Contact | Home / Contact |
 
 ### 3.8.4 Mobile Truncation
@@ -543,11 +542,11 @@
 |----------|---------------|
 | **Layout** | Category grid with icons + labels + tour counts |
 | **Default** | `var(--what-default-label)` ("All Experiences") |
-| **Categories** | 8 BaliGO categories (AD-10): Tours & Sightseeing, Culture & Local Experiences, Activities & Adventures, Food & Culinary Experiences, Workshops & Classes, Retreats & Wellness, Transfers & Private Transport, In-Villa & Hotel Services |
+| **Categories** | 8 BaliGO categories (AD-10 canonical): Tours, Experiences, Activities, Culinary, Workshops & Classes, Retreats, Mobility, Hospitality (customer-friendly display labels map to these approved categories; Nature is a discovery/filter attribute, not a category) |
 | **Multi-Select** | `var(--what-multi-select)` (true) — checkboxes, max `var(--what-max-selections)` (3) |
 | **Selection** | Toggle categories. "Apply" button confirms, closes panel |
 | **Clear** | "Clear all" when any selected |
-| **Selected Display** | Single: category name. Multiple: "Nature, Culinary" (truncated with +N) |
+| **Selected Display** | Single: category name. Multiple: "Culinary, Retreats" (truncated with +N) |
 | **Mapping** | Customer-friendly labels → approved AD-10 categories. No new categories without PO approval. |
 
 #### WHO Segment — Guest Counters
@@ -594,7 +593,7 @@ Mobile: DEFAULT (in header) ──► SEGMENT OPEN (bottom sheet, full-width)
 |----------|---------------|
 | **Search Pill** | Sticky at `top: 64px` (below NavTop), same compact single-line as other pages |
 | **Category Filters** | Sticky bar directly below Search Pill at `top: 112px` (64 + 48) |
-| **Filter Layout** | Horizontal scroll: `[All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]` |
+| **Filter Layout** | Horizontal scroll: `[All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]` |
 | **Filter Chips** | `ButtonGhost` variant, `padding: var(--space-2) var(--space-3)`, `border-radius: var(--radius-full)`, active: `background: var(--color-brand-primary)`, `color: var(--color-text-inverse)` |
 | **Active Indicators** | Selected category chips highlighted. Search Pill segments show selected values. |
 | **Clear All** | Button at end of filter bar: "Clear all filters" — resets Search Pill segments + category filter |

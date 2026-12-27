@@ -1,10 +1,12 @@
 # Product UX Decisions — BaliGO.tours
 
+> EXEC-09 reconciliation note (2026-12-27): historical MVP UX record reconciled under R-01/R-02. AD-20 governs platform scope and supersedes AD-9 (AD-9 historical MVP scope retained); AD-10 remains canonical with **eight** categories (Nature is a discovery/filter attribute, not a ninth category). Platform-target auth/accounts (AD-20/D25/D26) are not implemented or authorized for BUILD.
+
 ## PD-20: Saved / Trips / Profile in MVP Without Authentication
 
 ### User Need & Problem
 **Need:** Users expect bottom navigation tabs (Saved, Trips, Profile) to be functional per AD-12 navigation structure.
-**Problem:** No authentication in MVP (AD-9) — these features require user accounts. AD-12 mandates: "Non-functional controls not represented as completed features."
+**Problem (historical MVP):** No authentication in MVP (AD-9 — superseded by AD-20; platform target D25/D26 pending, not implemented) — these features require user accounts. AD-12 mandates: "Non-functional controls not represented as completed features."
 
 ### Recommended Behavior
 **Disabled state with clear visual treatment:**
@@ -87,7 +89,7 @@
 - **Implementation:** `TourCard.astro` with placeholder data; real content Sprint 4
 
 #### Filter Bar (Sprint 3-4)
-- **Chips:** All + 9 categories (single-select per Architect default)
+- **Chips:** All + 8 categories (single-select per Architect default; AD-10 canonical, EXEC-09 R-02)
 - **Sort:** Price low→high, Duration, Name
 - **Logic:** Client-side filter on static collection
 - **Empty state:** "No tours match your criteria" + Clear filters
@@ -125,7 +127,7 @@
 ```
 Home → Search Pill (WHERE/WHEN/WHAT/WHO)
   → Tours Listing (filtered client-side)
-    → Filter Chips (9 categories) + Sort
+    → Filter Chips (8 categories + All) + Sort
       → Tour Card → Tour Detail
         → "Book This Tour" (disabled) → "Contact for inquiry"
           → Contact Form (placeholder) → Toast "This is a demo"
@@ -150,7 +152,7 @@ Home → Search Pill (WHERE/WHEN/WHAT/WHO)
 | Deliverable | UX Focus | Acceptance |
 |-------------|----------|------------|
 | Brand messaging | Hero copy, tagline, voice | S1-1 |
-| Nine categories | Category definitions, filter chips | S1-2 |
+| Eight categories | Category definitions, filter chips (AD-10 canonical; Nature secondary discovery attribute only) | S1-2 |
 | Sitemap | Page hierarchy, AD-12 nav | S1-3 |
 | Wireframes | All pages, AD-12 nav, mobile/desktop | S1-4 |
 | User journeys | Search, discovery, inquiry | S1-5 |

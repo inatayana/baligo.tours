@@ -1,7 +1,8 @@
-# Acceptance Criteria — BaliGO Pre-Launch Website
+# Acceptance Criteria — BaliGO Platform
 
-> Sprint 0 planning document. Acceptance criteria per sprint and per feature.
-> Planning only — no implementation.
+> Sprint 0 planning document retained as acceptance criteria per sprint and per feature, reconciled under **EXEC-09** (2026-12-27, R-01/R-02/R-06/R-07).
+> **Reconciliation notes:** (1) AD-10 is canonical with **eight** BaliGO categories; Nature is a discovery/filter attribute, not a ninth category. (2) AD-20 is the governing platform scope and supersedes AD-9; historical MVP criteria below describe the former static pre-launch website scope and do not authorize platform implementation or Sprint 4–7 BUILD. (3) Acceptance dimensions (code review, CI, merge, deployment, manual QA, accessibility, Owner acceptance) are distinct and must not be conflated; see §9.
+> Historical criteria are preserved; updated rows are marked with EXEC-09 notes.
 
 ## 1. Acceptance Criteria Format
 
@@ -25,7 +26,7 @@ All criteria must be met for a sprint to be considered complete.
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
 | S1-1 | Brand messaging approved | Brand doc | PO reviews | AD-1, AD-2, AD-3, AD-4, AD-12 approved and documented |
-| S1-2 | Product structure defined | Eight categories (AD-10) | PO reviews | BaliGO Tours, Experiences, Activities, Culinary, Workshops & Classes, Nature, Retreats, Mobility, Hospitality documented |
+| S1-2 | Product structure defined | Eight categories (AD-10; EXEC-09 R-02) | PO reviews | Eight BaliGO categories documented: Tours, Experiences, Activities, Culinary, Workshops & Classes, Retreats, Mobility, Hospitality. Nature is a secondary discovery/filter attribute, not a ninth category. |
 | S1-3 | Sitemap approved | Sitemap doc | PO reviews | Page hierarchy matches AD-12 navigation structure |
 | S1-4 | Wireframes approved | Wireframes doc | PO reviews | All page wireframes complete with AD-12 navigation |
 | S1-5 | User journey mapped | Key flows | PO reviews | Search, tour discovery, inquiry flows documented |
@@ -68,7 +69,7 @@ All criteria must be met for a sprint to be considered complete.
 
 | ID | Criterion | Given | When | Then |
 |----|-----------|-------|------|------|
-| S4-1 | Content collection configured | Astro config | `npm run dev` | `src/content/tours/` recognized with nine-category schema |
+| S4-1 | Content collection configured | Astro config | `npm run dev` | `src/content/tours/` recognized with eight-category schema (AD-10; Nature is not a category value) |
 | S4-2 | Tour listing renders | `/tours` | Visit page | All tours from collection display as cards with filters |
 | S4-3 | Tour detail renders | `/tours/[slug]` | Visit valid slug | Correct tour title, description, facts, CTA shown |
 | S4-4 | Filter bar works | Tours listing | Select filters | Results update (client-side for static build) |
@@ -105,14 +106,22 @@ All criteria must be met for a sprint to be considered complete.
 | S6-5 | Launch sign-off | Full QA complete | PO signs off | Written approval for launch |
 | S6-6 | Post-launch monitoring | Production | Verify | Analytics/error tracking (if approved) active |
 
-## 9. Definition of Done (Per Sprint)
+## 9. Definition of Done (Per Sprint) — Reconciled Evidence Dimensions
 
-- All acceptance criteria met
-- Code reviewed and merged to `develop`
-- Build passes in CI
-- Deployed preview accessible
-- QA checklist signed off by developer
-- PO review completed (for content-bearing sprints)
+> **EXEC-09 R-07 separation:** The following are distinct states/dimensions and must be recorded separately; one does not imply another. Local PASS, CI PASS, merge, deployment, manual QA, accessibility validation, and Owner acceptance are not interchangeable.
+
+| Dimension | Requirement / Status |
+|-----------|----------------------|
+| Acceptance criteria | All criteria met and evidenced |
+| Code review | Reviewed; review completion recorded separately |
+| Merge | Merged per separately authorized workflow; **not implied by branch commits or CI** |
+| CI | Build/typecheck/lint checks pass on the exact referenced SHA (Tool-reported CI must be verified by run ID/SHA) |
+| Deployment / preview | Deployed preview accessible — **NOT VERIFIED**; no verified staging/production deployment exists |
+| Manual QA | QA checklist completed with evidence; manual QA does not equal independent verification |
+| Accessibility | WCAG 2.2 AA validated with evidence; **NOT VERIFIED** — no manual accessibility validation evidenced |
+| Owner acceptance | PO/Product Owner review and recorded sign-off — **sole authority** for `SPRINT ACCEPTED`; never inferred from CI, branch labels, agent reports, or commit existence |
+
+- **Current status:** Sprint 3 remains **IN PROGRESS — NOT ACCEPTED**; Sprint 4–6 work is not accepted; Sprint 7 BUILD MODE is **NOT AUTHORIZED** (G4; M26/G3 open). Platform target (AD-20) is not implemented or authorized for BUILD.
 
 ## 10. Decisions Requiring Confirmation
 
@@ -120,4 +129,5 @@ All criteria must be met for a sprint to be considered complete.
 - [ ] Whether accessibility testing uses automated tooling (axe) or manual only
 - [ ] Exact Lighthouse score thresholds
 - [ ] Whether cross-browser testing includes real devices or emulators only
-- [ ] Proposed strategic direction: "BaliGO Curated Standard"
+- [x] BaliGO Curated Standard (D17) — approved as internal quality framework; detailed criteria/scoring/thresholds require framework design and Owner approval; not an external certification
+- [ ] Pending platform decisions/gates per `docs/DECISION_LOG.md` §11.3 (D22–D35, M26, G3/G4, final Free Tier staging setup)

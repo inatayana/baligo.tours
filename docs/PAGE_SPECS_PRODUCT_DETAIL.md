@@ -34,7 +34,7 @@
 │  BaliGO                                    Tours  Experiences  ☾  Contact Us  │  ← ThemeToggle (Moon in Light)
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ BREADCRUMB                                                                  │
-│  Home / Explore / Nature / Sunrise Trek Mount Batur                        │
+│  Home / Explore / Activities / Sunrise Trek Mount Batur                    │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ ┌──────────────────────────────────────────┐  ┌────────────────────────┐   │
 │ │ MAIN CONTENT (flex: 1)                   │  │ STICKY SIDEBAR         │   │
@@ -167,7 +167,7 @@
 │  BaliGO      🔍     │
 ├─────────────────────┤
 │ BREADCRUMB (scrollable)                              │
-│  Home / Explore / Nature / Sunrise Trek...           │
+│  Home / Explore / Activities / Sunrise Trek...       │
 ├─────────────────────┤
 │ HERO IMAGE GALLERY                                     │
 │  [Large Image] ◀ 1/5 ▶                                │
@@ -330,7 +330,7 @@
 | **Mobile Placement** | Hidden — use Search Pill + Category Filters |
 | **Left Column** | Three navigation groups: Places to See, Things to Do, Trip Inspiration |
 | **Right Panel** | Content per group: Featured Destination, Popular Destinations Grid, Activity Highlights, Editorial/Inspiration |
-| **Category Mapping** | Places to See → Nature, Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours |
+| **Category Mapping** | Places to See → Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours (eight AD-10 categories; Nature is a discovery/filter attribute, not a category) |
 | **Width** | Max 1280px centered |
 | **Max Height** | 60vh with internal scroll |
 | **Close** | Click outside / Escape / Focus loss / Click another trigger |

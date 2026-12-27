@@ -585,6 +585,7 @@ Review this framework and the governance audit:
 
 - [ ] Adopt this framework as the normative agent execution standard for all future tasks.
 - [ ] Reconcile main locked baseline with recorded later Owner decisions (AD-13..AD-21, D20+, etc.) and resolve the conflict inventory.
+- [x] **EXEC-09 (2026-12-27) performed the documentation baseline reconciliation** (R-01..R-09): AD-20 recorded as governing platform scope superseding AD-9; AD-10 eight-category taxonomy canonical; D19 resolved (Cloudflare Pages retained; D21 Astro Hybrid direction recorded); R3 toolchain baseline (Astro 5.18.2, Node 24, aligned lockfile) recorded; D1/D3/D4/M12/D5/D9 dispositions recorded; governance framework adoption recorded in principle subject to independent verification. Reconciliation exists on dedicated branch `exec/exec-09-owner-decision-reconciliation-2026-12-27` and is **not merged to `main`**; merge requires separate Owner/authorized-maintainer action.
 - [ ] Decide PR #1 disposition and authorize main CI recovery.
 - [ ] Authorize a separate GitHub enforcement task using the roadmap in Section J.
 - [ ] Define sprint acceptance record location and owner sign-off format.
@@ -592,4 +593,4 @@ Review this framework and the governance audit:
 
 ---
 
-*End of EXEC-05 governance framework. This document does not mark any sprint accepted, authorize any build/release, or change any GitHub setting.*
+*End of EXEC-05 governance framework. This document does not mark any sprint accepted, authorize any build/release, or change any GitHub setting. EXEC-09 reconciliation does not accept any sprint or authorize deployment/BUILD.*

@@ -1,7 +1,7 @@
-# Repository Structure — BaliGO Pre-Launch Website
+# Repository Structure — BaliGO Platform
 
-> Sprint 0 planning document. Planned repository layout and folder organization.
-> No code created yet — structure specification only.
+> Sprint 0 planning document retained as the planned repository layout and folder organization, reconciled under **EXEC-09** (2026-12-27, R-04/R-05/R-08/R-09).
+> **Reconciled status:** A minimal Astro scaffold now exists on `main` (not the full planned tree; `/`, `/tours`, `/tours/sample-tour` only; no `src/content/tours`, no PWA manifest/service worker). The actual repository differs from the planned layout below; this document remains the planning reference, not evidence of conformance. Package manager: **npm** (D1 approved; `package-lock.json`), repository `inatayana/baligo.tours`. Toolchain baseline per R-04: Astro 5.18.2, Node 24, aligned lockfile (R3 recovery baseline, not yet merged to `main`).
 
 ## 1. Root Directory
 
@@ -97,12 +97,14 @@ src/
 
 ## 5. Branch Strategy
 
-| Branch | Purpose | Protection |
+> **Enforcement status (EXEC-09 R-08/R-09):** The Protection column records the **target/intended policy**. Verified GitHub state (2026-12-27): **no protected branches** (`main` protection API 404; sampled branches `protected: false`), rulesets `[]`, no required checks/reviews. Configuring protections requires separate Owner authorization; do not treat these protections as active. `main` is the production baseline target; `develop` currently trails `main` by 1 commit (`f86530c`) and its disposition requires separate Owner authorization. PR #1 remains unmerged pending separate merge authorization. No agent merge/delete/history-rewrite/settings change is authorized.
+
+| Branch | Purpose | Target Protection (Not Currently Configured) |
 |--------|---------|------------|
-| `main` | Production code, deployed to Cloudflare Pages | Protected, PR required |
-| `develop` | Integration branch for sprint work | Protected, PR required |
-| `feature/*` | Individual feature branches | Developer-owned |
-| `release/*` | Release preparation | Protected |
+| `main` | Production code, deployed to Cloudflare Pages | Intended: Protected, PR required — **currently NOT configured; deployment NOT VERIFIED** |
+| `develop` | Integration branch for sprint work | Intended: Protected, PR required — **currently NOT configured; exists at `f86530c`** |
+| `feature/*` | Individual feature branches | Developer-owned; task/branch branches retained/inactive pending separate disposition |
+| `release/*` | Release preparation | Intended: Protected — **not configured** |
 
 ## 6. Commit Convention
 
@@ -130,9 +132,11 @@ Examples:
 
 No secrets stored in frontend. `.env` is gitignored; `.env.example` is committed.
 
-## 8. Decisions Requiring Confirmation
+## 8. Decisions Requiring Confirmation (Reconciled)
 
-- [ ] Repository name and GitHub organization (M12 — blocks **Git initialization only**; Sprint 1 product/design work proceeds in parallel)
+- [x] Repository name and GitHub organization — **M12 resolved (EXEC-09 R-05): existing repository `inatayana/baligo.tours`; Git initialized** (historical "blocks Git initialization only" wording preserved as history)
 - [ ] Whether to use a monorepo structure (currently single repo)
-- [ ] Whether to include `pnpm-lock.yaml` / `yarn.lock` / `package-lock.json` preference (package manager TBD)
+- [x] Package manager / lockfile preference — **D1 approved (EXEC-09 R-05): npm (`package-lock.json`)**; aligned lockfile baseline per R-04 (R3 recovery baseline, not merged to `main`)
 - [ ] Whether to use conventional commits or conventional commits + semantic release
+- [x] Toolchain/runtime baseline — **R-04: Astro 5.18.2, Node 24, aligned lockfile** (R3 recovery baseline); Tailwind v4 evaluation deferred
+- [x] Branch protection/rulesets — **not configured**; target policy above requires separate Owner-authorized GitHub settings task (R-09)

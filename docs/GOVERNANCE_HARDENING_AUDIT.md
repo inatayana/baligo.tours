@@ -474,4 +474,108 @@ Final verification checks run before commit; commit/push verification recorded i
 
 ---
 
-*End of EXEC-05 governance hardening audit; amended by EXEC-07 governance consistency remediation.*
+## 13. EXEC-09 Owner Decision Recording & Locked-Baseline Reconciliation (Task Completion Ledger)
+
+> **Task:** EXEC-09 — Owner Decision Recording & Locked-Baseline Reconciliation. **Mode:** CONTROLLED EXECUTION — DOCS / GOVERNANCE ONLY. **Baseline:** `main` at `6cd9fced52d59238ee170f4d98caf91cbea21779`; task branch `exec/exec-09-owner-decision-reconciliation-2026-12-27` created from EXEC-07 baseline `991b699c9122aa11beb98aa8571c11b89daf5c82`. **Authorization level:** DOCS/GOVERNANCE ONLY. **Allowed actions:** edit/commit/push docs/governance Markdown only. **Exclusions:** application source/UI, `package.json`, `package-lock.json`, CI workflows, runtime settings; merge/PR creation/modification; branch deletion/history rewrite; GitHub settings/protection/rulesets/secrets/environments/security; Cloudflare/DNS/hosting provisioning; deployment/publish; sprint acceptance; Sprint 4–7 BUILD authorization.
+
+### 13.1 Owner-Approved Resolutions Applied (R-01..R-09)
+
+The Product Owner explicitly approved the Architect's recommended reconciliation decisions R-01 through R-09. They are recorded as Owner-approved in `docs/DECISION_LOG.md` §11 (reconciled record) and applied to the documentation baseline on the dedicated EXEC-09 branch. They are **not merged to `main`** by EXEC-09.
+
+| ID | Topic | Owner-Approved Resolution Applied |
+|----|-------|-----------------------------------|
+| R-01 | Platform scope | **AD-20 is the governing platform scope and supersedes AD-9.** AD-9 retained as historical MVP scope record. Platform target, historical MVP delivery scope, and authorized sprint implementation distinguished. Full-platform implementation and Sprint 4–7 BUILD remain **NOT AUTHORIZED**. |
+| R-02 | Product taxonomy | **AD-10 remains canonical: eight** official BaliGO categories (Tours, Experiences, Activities, Culinary, Workshops & Classes, Retreats, Mobility, Hospitality). Nature remains a discovery/filter attribute only, not a ninth category. Conflicting locked-document taxonomy references corrected. |
+| R-03 | Architecture and hosting | **Cloudflare Pages remains the hosting target.** D21 Astro Hybrid direction recorded as approved architectural direction. Adapter implementation, Workers changes, architecture spikes, and provisioning outside this directive; not implemented/authorized. |
+| R-04 | Toolchain | **R3 recovery baseline adopted:** Astro **5.18.2**, Node **24**, aligned lockfile (`package-lock.json`). Recorded as canonical runtime/version baseline. Tailwind v4 evaluation deferred. Application dependencies and CI not modified by EXEC-09. |
+| R-05 | Decision register | Resolved/recorded: D1 npm; D3 ESLint + Prettier; D4 Husky + lint-staged (pre-commit hook activation requires separate implementation verification; no tracked `.husky/pre-commit` on `main`, R3, or feature branch); M12 resolved (existing repo `inatayana/baligo.tours`); D5 superseded (Sora + Plus Jakarta Sans); D9 superseded (AD-14/AD-16 real pricing). Dead `docs/AGENTS.md` reference corrected → `AGENTS.md`. Stale baseline-lock wording corrected. Supersession recognized only as Owner-approved records, not inferred from branch content alone. |
+| R-06 | Phase and status | Obsolete Sprint 0 / no-code / no-Git statements reconciled as historical. Documentation aligned with verified repo/project state. **Sprint 3 remains IN PROGRESS — NOT ACCEPTED.** Unverified QA items preserved. Sprint acceptance never inferred from branch labels, agent reports, or commit existence. |
+| R-07 | Acceptance, QA, and standards | Taxonomy and acceptance-criteria drift corrected. Code review, CI, merge, deployment, manual QA, accessibility, and Owner acceptance separated. All NOT VERIFIED/PENDING items preserved. Security/development standards contradictions reconciled (historical MVP vs AD-20 platform target; Rule 13 LCP prioritization). No external configuration, deployed CSP, PWA installability, service-worker runtime, or manual accessibility validation claimed without evidence. |
+| R-08 | CI, PR, and branch model | Toolchain/CI recovery disposition recorded: R3 baseline selected (R-04). **PR #1 remains unmerged pending separate merge authorization.** No agent may merge, delete branches, rewrite shared history, or change repository settings. Branch inventory/disposition recorded; no branch deletion or merge performed. |
+| R-09 | Governance | **EXEC-05/07 governance framework approved in principle** by Owner, subject to reconciliation and independent verification conditions in EXEC-08-R1. Documented governance is distinct from implemented enforcement. GitHub branch protection, rulesets, security features, environments, deployment controls, and external Cloudflare/DNS verification require separate authorization; not claimed active. |
+
+### 13.2 Scope Layers (Do Not Conflate)
+
+| Layer | Position |
+|-------|----------|
+| **Platform target** | AD-20 / AD-13..AD-21 / D20, D21, D25, D30, D34 / M31 strategy: complete discovery, booking, payment, administration, and e-voucher platform. Architecture/strategy approved; **not implemented, not provisioned, not authorized for BUILD**. |
+| **Historical MVP delivery scope** | AD-9 static pre-launch marketing website, retained as superseded historical record; UI/CTA/content documents remain historical MVP specifications unless and until superseded by an authorized platform update. |
+| **Authorized sprint implementation** | `main` minimal Astro scaffold only (no platform backend/booking/payment/admin/PWA). `feature/sprint3-core-ui-navigation` unmerged/unaccepted. Sprint 3 **IN PROGRESS — NOT ACCEPTED**; Sprint 4–6 not accepted; Sprint 7 BUILD **NOT AUTHORIZED** (G4; M26/G3 open; final Free Tier staging service setup pending; production excluded). |
+
+### 13.3 Changed Files (docs/governance only)
+
+| File | Change summary |
+|------|----------------|
+| `docs/DECISION_LOG.md` | Added EXEC-09 reconciled status + R-01..R-09; marked AD-9 **SUPERSEDED by AD-20**; added AD-13..AD-21; recorded D19 resolved, D20/D21/D25/D30/D34/M31/FREE-TIER-FIRST reconciliation caveats; updated D1/D3/D4/M12/D5/D9 entries; fixed dead `docs/AGENTS.md` → `AGENTS.md`; updated stale baseline-lock/Sprint 0/no-Git wording; preserved historical sections and pending decisions; added §11 EXEC-09 reconciliation record, §11.1 scope layers, §11.2 architecture/CI/governance records, §11.3 pending decisions/gates. |
+| `AGENTS.md` | Added EXEC-09 reconciled status blockquote; AD-9 SUPERSEDED by AD-20; AD-10 canonical eight categories; D19 resolved; D21 Astro Hybrid direction; R3 toolchain baseline; R-05 decision register corrections; R-09 governance in principle; AD-13..AD-21/D20+ platform decisions recognized; updated "conflicts unresolved" wording to "reconciled under EXEC-09"; preserved Sprint 3 NOT ACCEPTED, Sprint 7 NOT AUTHORIZED, PR #1 unmerged, external systems not verified. |
+| `README.md` | EXEC-09 reconciled status + R-01..R-09 in status blockquote; AD-20 governing scope supersedes AD-9; eight categories canonical; D19/D21/toolchain R3 baseline; decision statuses corrected; framework adoption in principle with enforcement gaps explicit; Sprint 3 NOT ACCEPTED, Sprint 7 NOT AUTHORIZED, PR #1 unmerged, external systems not verified; platform target/historical MVP/authorized sprint implementation layers separated; pending decisions/gates listed; change control/no-approval-no-deployment wording preserved. |
+| `docs/PRD.md` | Reconciled status blockquote distinguishing AD-20 platform target vs MVP delivery scope vs authorized sprint implementation; `PRD-US-02`/`PRD-AC-07` now 8 chips (plus All); updated AD-9/AD-20 historical/current context and D19 wording; added historical MVP scope note to business/functional requirements; CTA trace updated; excluded-scope table reconciled; AD traceability table updated. |
+| `docs/PPS.md` | §6 heading renamed from “Nine Approved BaliGO Categories” to eight; WHAT/nine/eight inconsistencies fixed; AD-20/AD-9 historical and D19/D21 direction notes added; hosting/Astro/Tailwind toolchain references updated; `crafted` internal slug note for Workshops & Classes; booking CTA/form treated as historical MVP + AD-18 platform direction; historical MVP exclusions table superseded; platform constraints/limitations reconciled; Section 18 architecture baseline reconciled; document status updated. |
+| `docs/TECHNICAL_ARCHITECTURE.md` | Added reconciled status; D19 resolved Cloudflare Pages retained; D21 Astro Hybrid direction recorded (not implemented/provisioned); canonical toolchain baseline Astro 5.18.2/Node 24/aligned lockfile (R-04); Tailwind v4 evaluation deferred; security considerations split historical MVP vs platform target; hosted architecture comparison section marked resolved with historical comparison retained; data flow section reconciled; CI/CD deployment unverified note added. |
+| `docs/SECURITY_STANDARDS.md` | Added reconciled status; static-only/no-user-data/no-external-API reconciled as historical MVP scope superseded in target by AD-20 while implementation remains unbuilt; pending CSP/caching/PWA details retained; blanket lazy-loading corrected to Rule 13 LCP exception; documented controls vs verified deployment distinguished; historical MVP exclusions table superseded by AD-20; sign-off marked evidence-required/not claimed complete. |
+| `docs/ACCEPTANCE_CRITERIA.md` | Reconciled status blockquote; S1-2 fixed to exactly eight categories (Nature removed as primary category); S4-1 nine-category schema → eight-category; Definition of Done split into separate evidence dimensions (code review, CI, merge, deployment, manual QA, accessibility, Owner acceptance); AD-9/scope statements updated with AD-20 context; EXEC-09 reconciliation note added; pending platform decisions added. |
+| `docs/QA_CHECKLIST.md` | Added reconciled status; Sprint 0 “No code created yet” marked historical; all NOT VERIFIED/PENDING evidence explicit; CI/local/manual/accessibility/deployment/Owner acceptance separated; PWA/CSP/caching pending and install-prompt rule kept; Sprint 3 IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD NOT AUTHORIZED; sign-off Owner-only, not granted. |
+| `docs/DEVELOPMENT_STANDARDS.md` | Added reconciled status; stale no-code header removed/qualified; D1/D3/D4 adopted (npm, ESLint+Prettier, Husky+lint-staged; hook activation pending implementation verification); branch-protection claims corrected to actual unenforced GitHub state (documented target vs verified current state); decisions-confirmation section updated; INP/LCP rules kept intact; testing standards separated; pending decisions reconciled. |
+| `docs/SPRINT_PLAN.md` | Added reconciled status; Sprint 0 marked historical/completed planning phase, not current phase; M12 blocker/current-phase contradiction removed; R3 toolchain baseline and R-08 branch-model disposition recorded (PR #1 unmerged; merge/branch deletion separate authorization); pending decisions/D19 resolved note/R-09 governance update; blockers/gates/risks reconciled; Sprint 3 IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD NOT AUTHORIZED. |
+| `docs/MISSING_INFO_ASSUMPTIONS.md` | M12 resolved; D1/D3/D4 adopted; D19 resolved Cloudflare retained; D5/D9 supersession records per R-05; A3/A4/A9 updated to preserve AD-20 platform target vs MVP historical scope; open questions reconciled; sign-off updated (historical scope exclusions superseded by AD-20); pending platform decisions/gates added (§3a). |
+| `docs/REPO_STRUCTURE.md` | Added reconciled status; “No code created yet” removed as current state; branch-protection table updated to distinguish target vs verified current state; npm package manager and existing repo identity recorded; actual solution differs from planned tree (minimum scope) noted; decisions requiring confirmation reconciled (M12/D1/D4/D4/R-04/D19). |
+| `docs/BASELINE_LOCK_AND_SPRINT_2_OWNER_APPROVAL_PACKAGE.md` | Added EXEC-09 reconciliation note marking stale Sprint 0/no-Git/M12-pending/D19-pending/AD-9 statements historical and pointing to reconciled decisions; historical package preserved; MVP exclusions table superseded context updated; pending decisions section marked historical snapshot; readiness assessment reconciled. |
+| `docs/SITEMAP.md` | Line 44: nine → eight AD-10 categories (WHAT mapped to eight categories; Nature discovery/filter attribute). |
+| `docs/COMPONENT_SPECS.md` | L256 “9 approved categories” → 8; L282 Places to See group Nature removed; L315 Nature mega-menu row removed; L366-368 breadcrumb Nature → Activities; L546 category list → 8 AD-10 canonical with Nature note; L550 selected display example Nature→Culinary; L597 filter layout Nature removed. |
+| `docs/PAGE_SPECS_HOMEPAGE.md` | Discovery cards Nature → Tours (replaced Nature card); L170 “(9 category links)” → “(8 category links — AD-10 canonical; R-02)”; L213 “9 category grid” → “8 category grid”; L413 discovery_card_click Nature removed; category mapping Nature removed. |
+| `docs/PAGE_SPECS_EXPLORE.md` | Filter chips `[All] [Nature] [Culinary]…` → Nature removed (3 instances); L261 priceType AD-9/D9 superseded note added; L310 category mapping Nature removed; L191 `?what=nature` → `?what=activities`. |
+| `docs/PAGE_SPECS_PRODUCT_DETAIL.md` | Breadcrumb Nature → Activities (2 instances); category mapping Nature removed. |
+| `docs/PAGE_SPECS_CONTACT.md` | Category mapping Nature removed. |
+| `docs/USER_JOURNEYS.md` | L30 “9 category chips” → “8 category chips (+ All) + sort dropdown (AD-10 canonical; EXEC-09 R-02)”. |
+| `docs/VISUAL_DIRECTION.md` | Font stack DM Sans → Sora/Plus Jakarta Sans (D5 superseded per R-05); L344 “9 category chips” → “8 category chips (+ All; AD-10 canonical, EXEC-09 R-02)”. |
+| `PRODUCT_UX_DECISIONS.md` | Reconciliation note added; “All + 9 categories” → “All + 8 categories”; “Filter Chips (9 categories)” → “Filter Chips (8 categories + All)”; “Nine categories” row → “Eight categories”; AD-9 MVP problem marked historical MVP (superseded by AD-20). |
+| `MOBILE_FIRST_UX_REVIEW.md` | Reconciliation note added; “Nine Categories (AD-10)” → “Eight Categories (AD-10 — canonical, EXEC-09 R-02)” with Nature removed and Crafted/Workshops & Classes internal-slug note; “All 9 chips” → “All 8 category chips (+ All)”; WHAT Select “9 categories + All” → “8 categories + All”; “All + 9 categories” → “All + 8 categories”. |
+| `docs/DESIGN_SYSTEM.md` | Category accent tokens annotated: `--color-category-crafted` internal slug for Workshops & Classes; `--color-category-nature` marked retained internal token only — Nature not customer-facing category. |
+| `docs/DESIGN_HANDOFF_PACKAGE.md` | Taxonomy consistent (8 categories); no change needed beyond existing AD-10 row (already “8 BaliGO Categories”). |
+| `docs/ACCESSIBILITY_ANNOTATIONS.md` | Breadcrumb/category filter “Nature” references → “Activities”; mega menu item “Nature & Landscapes” → “Cultural & Local Journeys”; breadcrumb current “Nature” → “Activities”. |
+| `docs/TITLE_ENGINEERING_STANDARD.md` | Reviewed: already consistent with eight categories (Nature as secondary discovery dimension); no taxonomy change needed; status blockquote/pending reviewed — no silent rewrite. |
+| `docs/VISUAL_REVIEW_PACKAGE.md` | Reviewed: “Nature” chip present as secondary discovery (consistent with AD-10); no taxonomy change required; D19/M12 statuses left as historical review items (not part of locked baseline taxonomy set). |
+| `docs/GOVERNANCE_HARDENING_AUDIT.md` | This section (13) appended — EXEC-09 task completion ledger with evidence classifications, changed-file scope, checks, no enforcement/deployment/sprint-acceptance claims, remaining unverified items. Historical findings/conflicts preserved except noting EXEC-09 resolution status/remaining gaps. |
+
+### 13.4 Evidence Ledger (Classified)
+
+| Claim | Evidence class | Source / command | Result / limitation |
+|-------|----------------|------------------|---------------------|
+| Branch `exec/exec-09-…` created from EXEC-07 baseline `991b699`; main local/remote match `6cd9fce` | Directly verified | `git status --short --branch`, `git rev-parse HEAD`, `git log -5`, preflight (EXEC-08-R1 confirmed) | Snapshot on 2026-12-27 |
+| All edits limited to docs/governance Markdown files | Directly verified | `git diff --name-status` (staged+modified) | `baligo.tours.code-workspace` untracked and untouched |
+| No application source, `package.json`, `package-lock.json`, CI workflows changed | Directly verified | `git diff --name-status`; scope lock observed | Only docs/ + AGENTS.md + README.md + audit |
+| GitHub state unchanged (no settings/protection/deployment by EXEC-09) | Directly verified | Read-only GitHub state from prior audit (EXEC-05/07); no `.github` edits | No GitHub settings calls made by EXEC-09 |
+| `main` CI failing at `npm ci` (Astro `^6.0.0` vs `@astrojs/tailwind@6.0.2`, Node 20); R3 branch CI success Tool-reported | Tool-reported (GitHub API) | Run `50707209401` (main, fail); run `52044240492` (R3 branch, pass); not merged | Branch run ≠ `main` proof; not independently rebuilt |
+| AD-13..AD-21, D20/D21/D25/D30/D34, M31 from feature branch (Owner directive) | Tool-reported (git show) | `git show origin/feature/sprint3-core-ui-navigation:docs/DECISION_LOG.md` L1–175 | Unmerged/unaccepted; recorded as Owner-approved direction, not inferred from branch content alone per R-05 |
+| Branch protection/rulesets/environments/deployments/Pages absent/disabled | Directly verified | Prior audit EXEC-05/07 (`gh api`: protection 404, rulesets `[]`, environments 0, deployments `[]`, Pages 404) | Point-in-time; not re-audited by EXEC-09 |
+| Sprint 3 IN PROGRESS — NOT ACCEPTED; Sprint 7 BUILD NOT AUTHORIZED | Directly verified | `AGENTS.md`, `README.md`, audit §3; Owner status | Acceptance is Owner-only; not self-accepted |
+
+### 13.5 Checks Performed
+
+- `git status --short --branch`, `git rev-parse HEAD`, `git log -5 --oneline --decorate` — branch/HEAD match TAC baseline; clean worktree except pre-existing untracked `baligo.tours.code-workspace` (left untouched).
+- Focused grep scan across all Markdown for stale `nine`/`9 category`/`Nature primary category`, AD-9 unmarked status conflicts, `docs/AGENTS.md` dead references, Sprint 0 current/no-code/no-Git, protected-branch claim contradictions, D19 pending stale claims, nine-category schema. Affected locked docs corrected where within EXEC-09 scope; historical review-package items (e.g., `mockups/*`, `SPRINT_0_*`, `SPRINT_1_*`, `Sprint0` reports) preserved as historical artifacts and not silently rewritten unless part of the reconciliation set.
+- `git diff --check` — no whitespace/conflict markers introduced (to be re-run pre-commit).
+- `git diff --name-status` — confirms only authorized docs/governance Markdown files changed.
+
+### 13.6 Remaining Unverified / Pending Items (Not Resolved by EXEC-09)
+
+- Later pending business/platform decisions: D22 payment gateway, D23 transactional email, D24 WhatsApp automation, D26 customer accounts, D27 payment policy, D28 cancellation/refund/reschedule, D29 voucher/reminder, D31 analytics/monitoring, D32 business contact/sender identity, D33 data retention/privacy, D35 currency/tax. (Do not implement by assumption.)
+- Legacy pending: D6 dark mode, D7 blog, D8 contact form endpoint, D10 PWA implementation details, D11 CSP details, D12 caching, D13 SEO meta tags implementation, D14 sitemap/robots generation, D15 accessibility audit tooling, M13/M14 legal/trademark, M16/M17/M18.
+- Open gates: M26 admin identity/role designation; G3 staging access; G4 Sprint 7 BUILD MODE **NOT AUTHORIZED**. M31 final Free Tier staging service setup pending; paid upgrades/billing not approved; production excluded until separate launch authorization.
+- External Cloudflare Pages configuration and external DNS not audited/verified. No independently verified staging/production deployment. PWA installability/service-worker runtime not verified. Manual accessibility validation not evidenced.
+- `main` CI failing at `npm ci`; R3 baseline (Astro 5.18.2, Node 24, aligned lockfile) selected but PR #1 unmerged; post-merge CI must be verified on the exact new `main` SHA.
+- Governance documented, not enforced. GitHub protections/rulesets/security features/environments/deployment gates require separate Owner-authorized task.
+
+### 13.7 What EXEC-09 Does NOT Claim
+
+- No sprint acceptance (Sprint 3 remains IN PROGRESS — NOT ACCEPTED; Sprint 4–6 not accepted).
+- No Sprint 4–7 BUILD authorization (G4 open; production excluded).
+- No merge, branch deletion, history rewrite, PR creation/modification, or GitHub settings change.
+- No deployment, Cloudflare/DNS provisioning, or external service change.
+- No application source, dependency, lockfile, or CI workflow modification.
+- No claim of active branch protection, deployed CSP, PWA installability, service-worker runtime, or manual accessibility conformance.
+- Documentation reconciliation ≠ implementation readiness ≠ acceptance ≠ deployment.
+
+---
+
+*End of EXEC-09 Owner Decision Recording & Locked-Baseline Reconciliation ledger. Amends prior audit sections only by noting EXEC-09 resolution status; historical findings and conflicts preserved pending Owner reconciliation/merge of the EXEC-09 branch.*

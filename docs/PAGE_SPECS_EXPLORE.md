@@ -36,7 +36,7 @@
 │  [WHERE ▼] [WHEN ▼] [WHAT ▼] [WHO ▼] [SEARCH]                              │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ CATEGORY FILTERS (sticky, top: 112px) — HORIZONTAL SCROLL                  │
-│  [All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]  [Clear All] │
+│  [All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]  [Clear All] │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ RESULTS TOOLBAR                                                             │
 │  ─────────────────────────────────────────────────────────────────────────  │
@@ -71,7 +71,7 @@
 │  [WHERE ▼] [WHEN ▼] [WHAT ▼] [WHO ▼] [SEARCH]                              │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ CATEGORY FILTERS — Dark chips, active Raspberry Red                        │
-│  [All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
+│  [All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ RESULTS TOOLBAR — Dark background, white text                              │
 │  Showing 24 of 142 tours                                    [Sort ▼] [Map] │
@@ -95,7 +95,7 @@
 │  [WHERE ▼] [WHEN ▼] [WHAT ▼] [WHO ▼] [SEARCH]      │
 ├─────────────────────────────────────────────────────┤
 │ CATEGORY FILTERS (sticky, top: 104px) — HORIZONTAL SCROLL│
-│  [All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
+│  [All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
 ├─────────────────────────────────────────────────────┤
 │ RESULTS TOOLBAR                                     │
 │  Showing 16 of 142 tours              [Sort ▼]      │
@@ -121,7 +121,7 @@
 │  BaliGO  ☀  [WHERE][WHEN][WHAT][WHO][🔍]  │  ← ThemeToggle (Sun in Dark) + Search Pill
 ├─────────────────────┤
 │ CATEGORY FILTERS (sticky, top: 48px) — HORIZONTAL SCROLL│
-│  [All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
+│  [All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours] [Clear All] │
 ├─────────────────────┤
 │ ACTIVE FILTERS BAR (sticky, below filters)         │
 │  ─────────────────────────────────────            │
@@ -188,7 +188,7 @@
 | **Tablet** | Compact single-line: `[WHERE] [WHEN] [WHAT] [WHO] [SEARCH]`, sticky at `top: 56px` |
 | **Mobile** | Compact single-line in HeaderMobile (48px): `[WHERE][WHEN][WHAT][WHO][🔍]` |
 | **Segment Panels** | Desktop/Tablet: Dropdown anchored to segment. Mobile: Full-width bottom sheet. |
-| **Prepopulation** | URL params → segment values on load. `?what=nature` → WHAT segment = "Nature" |
+| **Prepopulation** | URL params → segment values on load. `?what=activities` → WHAT segment = "Activities" (AD-10 canonical; Nature is a discovery/filter attribute, not a category) |
 | **Active Filters Display** | Shown in segment values (concise summaries) + Category Filter chips |
 | **Clear All** | `ButtonGhost` at end of Category Filters bar — clears segments + category filter |
 | **Search Button** | Desktop/Tablet: "SEARCH" (100px). Mobile: Icon-only 🔍 (80px). Triggers navigation to `/explore` with params. |
@@ -198,7 +198,7 @@
 | Property | Specification |
 |----------|---------------|
 | **Component** | `CategoryFilterBar` |
-| **Layout** | Horizontal scroll: `[All] [Nature] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]` |
+| **Layout** | Horizontal scroll: `[All] [Culinary] [Retreats] [Mobility] [Experiences] [Workshops & Classes] [Activities] [Hospitality] [Tours]` |
 | **Chips** | `ButtonGhost` variant, `padding: var(--space-2) var(--space-3)`, `border-radius: var(--radius-full)`, `min-height: 44px` |
 | **Active State** | `background: var(--color-brand-primary)`, `color: var(--color-text-inverse)`, `font-weight: 600` |
 | **Default** | "All" chip active (no category filter) |
@@ -258,7 +258,7 @@
 | `category` | CMS/API | Maps to WHAT segment |
 | `groupSizeMin/Max` | CMS/API | 👥 X-Y people |
 | `difficulty` | CMS/API | 🏋️ Easy/Moderate/Challenging |
-| `priceType` | CMS/API | "Contact for pricing" (AD-9, D9) |
+| `priceType` | CMS/API | "Contact for pricing" (historical MVP; D9 superseded by AD-14/AD-16 real pricing for bookable products under AD-20 — not implemented) |
 | `featured` | CMS/API | 🏷️ "Featured" badge |
 | `popular` | CMS/API | 🏷️ "Popular" badge |
 | `image` | CMS/API | Card image (16:9) — `[PLACEHOLDER]` |
@@ -307,7 +307,7 @@
 | **Mobile Placement** | Hidden — use Search Pill + Category Filters |
 | **Left Column** | Three navigation groups: Places to See, Things to Do, Trip Inspiration |
 | **Right Panel** | Content per group: Featured Destination, Popular Destinations Grid, Activity Highlights, Editorial/Inspiration |
-| **Category Mapping** | Places to See → Nature, Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours |
+| **Category Mapping** | Places to See → Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours (eight AD-10 categories; Nature is a discovery/filter attribute, not a category) |
 | **Width** | Max 1280px centered |
 | **Max Height** | 60vh with internal scroll |
 | **Close** | Click outside / Escape / Focus loss / Click another trigger |

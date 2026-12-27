@@ -282,7 +282,7 @@
 | **Nav Links** | "Tours", "Experiences", "Contact Us" — clear |
 | **Card CTAs** | "View Details" + tour title in heading — clear |
 | **Footer Links** | "Privacy", "Terms", "License" — clear |
-| **Breadcrumb** | "Home / Explore / Nature / Sunrise Trek" — clear |
+| **Breadcrumb** | "Home / Explore / Activities / Sunrise Trek" — clear (AD-10 canonical; Nature is not a category) |
 | **Related Tours** | "View Details" + tour title — clear |
 
 #### 2.4.5 Multiple Ways
@@ -306,7 +306,7 @@
 | **Form Labels** | "Name", "Email", "Tour Interest", "Message" |
 | **Search Pill Segments** | "WHERE, [selected value or 'All locations']", "WHEN, [selected value or 'Any date']", "WHAT, [selected value or 'All Experiences']", "WHO, [selected value or '1 Adult']" |
 | **Search Pill Search Button** | "Search tours" |
-| **Search Pill Category Filters (Explore)** | Category name + "filter" (e.g., "Nature filter, selected") |
+| **Search Pill Category Filters (Explore)** | Category name + "filter" (e.g., "Activities filter, selected") |
 
 #### 2.4.7 Focus Visible
 
@@ -595,7 +595,7 @@
 | **Search Pill Segment Open (Desktop)** | "WHERE, combobox, collapsed, All locations. Popup opened. Listbox, 6 options." |
 | **Search Pill Value Selected** | "WHERE, combobox, Ubud selected." |
 | **Search Pill Search Button** | "Search tours, button." |
-| **Category Filter Selected** | "Nature filter, button, pressed." |
+| **Category Filter Selected** | "Activities filter, button, pressed." |
 | **Theme Toggle (Light Mode)** | "Switch to Dark Mode, switch, not pressed" |
 | **Theme Toggle (Dark Mode)** | "Switch to Light Mode, switch, pressed" |
 | **Theme Toggle Activated (Light→Dark)** | "Switched to Dark Mode" |
@@ -607,11 +607,11 @@
 | **Form Error** | "Error: Email, Enter a valid email address" |
 | **Toast** | "Demo: Form submitted (no actual submission)..." |
 | **Mega Menu Open** | "Places to See, button, expanded. Menu opened." |
-| **Mega Menu Item** | "Nature & Landscapes, menuitem." |
+| **Mega Menu Item** | "Cultural & Local Journeys, menuitem." |
 | **Mega Menu Closed** | "Places to See, button, collapsed." |
 | **Anchor Nav Tab** | "Overview, tab, selected." |
 | **Anchor Nav Tab Switch** | "Experience Details, tab, selected. Panel opened." |
-| **Breadcrumb Current** | "Home, Explore, Nature, Sunrise Trek, current page." |
+| **Breadcrumb Current** | "Home, Explore, Activities, Sunrise Trek, current page." |
 
 ---
 

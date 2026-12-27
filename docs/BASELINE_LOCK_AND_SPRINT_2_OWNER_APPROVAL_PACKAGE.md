@@ -2,6 +2,8 @@
 
 *(Plan Mode / Documentation & Engineering Readiness — documentation baseline **LOCKED** by Owner directive (2026-12-20); no Git init, no production coding, no deployment)*
 
+> **EXEC-09 reconciliation note (2026-12-27):** This package is preserved as the historical Sprint 0/2 baseline-lock record. Its Sprint 0-era statements (`no Git init`, `M12 pending`, `D19 pending review`, `AD-9 exclusions preserved`, `no code`, `main protected`) are **historical**, not current state. Under EXEC-09 Owner-approved resolutions R-01..R-09 (recorded in `docs/DECISION_LOG.md` §11): **AD-20 supersedes AD-9** (platform scope; AD-9 historical MVP record retained); **Cloudflare Pages retained with D21 Astro Hybrid direction recorded** (not implemented/provisioned); **M12 resolved** (existing repository `inatayana/baligo.tours`); **D1 npm, D3 ESLint + Prettier, D4 Husky + lint-staged** approved (hook activation requires separate implementation verification); **D5 superseded** (Sora + Plus Jakarta Sans); **D9 superseded** (AD-14/AD-16 real pricing); **canonical toolchain baseline Astro 5.18.2, Node 24, aligned lockfile** (R3 recovery baseline); **PR #1 unmerged pending separate merge authorization**; **Sprint 3 IN PROGRESS — NOT ACCEPTED; Sprint 7 BUILD MODE NOT AUTHORIZED**; no verified deployment. Current status: `docs/DECISION_LOG.md` §§11–12, `docs/SPRINT_PLAN.md`, `README.md`. This package does not authorize baseline lock deployment, Sprint 2 execution, merge, or Sprint 4–7 BUILD.
+
 ---
 
 ## 1. Accepted Baseline
@@ -9,11 +11,11 @@
 Sprint 0 Documentation Closure is **ACCEPTED** by Owner directive (recorded in `docs/DECISION_LOG.md` Section 6; closure package reference `docs/SPRINT_0_CLOSURE_REPORT.md`). Established direction preserved:
 
 - Brand: BaliGO — Destination & Hospitality (AD-1, AD-2); tagline "Discover Bali Beyond the Ordinary" (AD-3); domain baligo.tours (AD-4); English (AD-5).
-- Stack: Astro + React + TypeScript + Tailwind CSS (AD-6); Cloudflare Pages hosting baseline (AD-7); static-first islands architecture (AD-8).
-- MVP exclusions: no Supabase/Auth, no Midtrans, no booking engine, no user authentication (AD-9).
-- Eight BaliGO-prefixed customer-facing categories (AD-10); mobile-first UX/navigation, Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets (AD-12).
-- WCAG 2.2 AA target (D16); BaliGO Curated Standard internal framework (D17); one-week sprint cadence (D18); Cloudflare Pages baseline, D19 comparison pending review (D19).
-- Product → Offer/Variant → Booking Configuration → Booking → Confirmation → E-Voucher architecture baseline integrated in `docs/PPS.md` Section 18 (not an implemented booking engine; AD-9 exclusions preserved).
+- Stack: Astro + React + TypeScript + Tailwind CSS (AD-6); Cloudflare Pages hosting baseline (AD-7; D19 resolved, Cloudflare Pages retained; D21 Astro Hybrid direction recorded, not implemented); static-first islands architecture (AD-8; public static-first with D21 Hybrid direction).
+- MVP exclusions (historical; **AD-9 superseded by AD-20**): no Supabase/Auth, no Midtrans, no booking engine, no user authentication — retained as historical MVP scope record; platform target includes discovery/booking/payment/admin/e-voucher (not implemented; Sprint 4–7 BUILD not authorized).
+- Eight BaliGO-prefixed customer-facing categories (AD-10; canonical); mobile-first UX/navigation, Global Search Pill, bottom nav, desktop top nav, safe areas, 44px touch targets (AD-12).
+- WCAG 2.2 AA target (D16); BaliGO Curated Standard internal framework (D17); one-week sprint cadence (D18); D19 **resolved** (Cloudflare Pages retained; D21 direction recorded).
+- Product → Offer/Variant → Booking Configuration → Booking → Confirmation → E-Voucher architecture baseline integrated in `docs/PPS.md` Section 18 (not an implemented booking engine; historical MVP AD-9 exclusions superseded by AD-20 platform target; no implementation authorized).
 
 ## 2. Baseline Documents & Governing Authorities
 
@@ -56,6 +58,8 @@ Three material inconsistencies identified between baseline documents; resolved b
 Remaining "Nine"/"9" category-count occurrences in non-baseline sprint artifacts are routine typographical inconsistencies; corrected in core baseline docs above, remainder is a low-risk cleanup item for Sprint 1/Sprint 2. Does not block baseline lock or Sprint 2.
 
 ## 4. Pending Decisions — Classification & Impact Analysis
+
+> **Historical Sprint 2 snapshot (reconciled under EXEC-09):** Since this snapshot, M12 is resolved (existing repo `inatayana/baligo.tours`), D19 is resolved (Cloudflare Pages retained; D21 direction recorded), D1/D3/D4 are approved (npm; ESLint + Prettier; Husky + lint-staged with hook activation verification pending), D5/D9 are superseded, and later platform decisions/gates/D22–D35/M26/G3/G4/M31 remain as recorded in `docs/DECISION_LOG.md` §11.3. The table below is preserved as history and does not claim current pending status.
 
 Review of pending items (M12, D8–D15, D19):
 
@@ -173,10 +177,10 @@ Establish Git baseline, Astro project scaffold, and technical foundation ready f
 | Conflicts resolved | ✅ Resolved | Color/font/category-count fixes applied |
 | Pending decisions | 🟡 Deferred / agent-owned | M12 blocks Git init only; D8–D15/D19 deferred per §4 |
 | Baseline lock | ⏳ Not performed (requires Owner authorization) | Operational definition in §5 |
-| Sprint 2 readiness | ✅ Plan ready | Objective, scope, tasks, acceptance criteria defined |
-| Genuine Owner decisions required | **NONE** | All items resolved as above |
+| Sprint 2 readiness | ✅ Plan ready (historical snapshot) | Objective, scope, tasks, acceptance criteria defined |
+| Genuine Owner decisions required | **Historical: NONE at Sprint 0/2 snapshot** | Reconciled current state: pending platform decisions D22–D35, M26, G3/G4, M31 final staging setup remain open (`docs/DECISION_LOG.md` §11.3); legacy M12/D8–D15/D19 status reconciled (M12/D19 resolved; D1/D3/D4 approved; D5/D9 superseded) |
 
-**Recommendation:** Owner to approve Sprint 2 package → resolve M12 → authorize Baseline Lock → authorize Sprint 2 execution. Approval of this package does NOT authorize baseline lock or Sprint 2 execution; each gate requires separate explicit Owner authorization.
+**Recommendation (historical):** Owner to approve Sprint 2 package → resolve M12 → authorize Baseline Lock → authorize Sprint 2 execution. Approval of this package does NOT authorize baseline lock or Sprint 2 execution; each gate requires separate explicit Owner authorization. **Reconciled current state (EXEC-09):** Sprint 3 IN PROGRESS — NOT ACCEPTED; Sprint 4–7 BUILD NOT AUTHORIZED; PR #1 unmerged; no verified deployment; platform target (AD-20) not implemented.
 
 ---
 

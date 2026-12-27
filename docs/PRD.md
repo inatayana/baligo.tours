@@ -1,7 +1,8 @@
-# Product Requirements Document — BaliGO Pre-Launch Website
+# Product Requirements Document — BaliGO Platform
 
-> Sprint 0 planning document. Authoritative source for product requirements.
-> All requirements trace to approved Product Owner decisions (AD-1..AD-12, D16..D19).
+> Sprint 0 planning document retained as the authoritative source for product requirements, reconciled under **EXEC-09** (2026-12-27, R-01..R-09).
+> All requirements trace to approved Product Owner decisions; original trace was AD-1..AD-12, D16..D19, now including Owner-approved platform decisions AD-13..AD-21, D19 resolved, D20/D21/D25/D30/D34 recognized, and D1/D3/D4/M12/D5/D9 resolved per `docs/DECISION_LOG.md` §§1a, 2, 11/12.
+> **Scope note:** AD-20 is the governing platform scope and supersedes AD-9 (retained as historical MVP scope). Historical MVP requirements below describe the former static website delivery scope; platform-target capabilities are not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED.
 
 ## 1. Product Vision and Positioning
 
@@ -65,6 +66,8 @@
 
 ## 5. Business Requirements
 
+> **Historical MVP scope note (EXEC-09 R-01):** Requirements sourced to AD-9 (PRD-BR-01..04, 11, 12) describe the historical MVP delivery scope and are superseded for platform target by AD-20/AD-13..AD-21 (booking/admin/payment/auth/e-voucher; not implemented). D8/D9 remain/profile accurately as noted; no platform implementation is authorized.
+
 | ID | Requirement | Source | Priority |
 |----|-------------|--------|----------|
 | PRD-BR-01 | No booking engine in MVP | AD-9 | P0 |
@@ -76,12 +79,14 @@
 | PRD-BR-07 | PWA as approved product requirement | AD-11, D17 | P0 |
 | PRD-BR-08 | WCAG 2.2 AA accessibility | D16 | P0 |
 | PRD-BR-09 | One-week sprint cadence | D18 | P0 |
-| PRD-BR-10 | Cloudflare Pages hosting baseline | AD-7, D19 | P0 |
-| PRD-BR-11 | Contact form as non-functional placeholder | AD-9, D8 | P0 |
-| PRD-BR-12 | "Contact for pricing" default | D9 (recommended) | P0 |
+| PRD-BR-10 | Cloudflare Pages hosting baseline; Astro Hybrid direction (D21) recorded but not implemented | AD-7, D19 resolved, D21 | P0 |
+| PRD-BR-11 | Contact form as non-functional placeholder (historical MVP; AD-18 records working-inquiry platform direction) | AD-9 (superseded), D8 | P0 |
+| PRD-BR-12 | "Contact for pricing" historical MVP default; D9 superseded by AD-14/AD-16 real pricing for bookable products | D9 (superseded) | P0 |
 | PRD-BR-13 | BaliGO Curated Standard framework | D17 | P1 |
 
 ## 6. Functional Requirements
+
+> **Historical MVP scope note:** Requirements below describe the Sprint 0-era static pre-launch website specification. Platform-target booking/payment/auth/admin/e-voucher flows are governed by AD-20/AD-13..AD-21 (not implemented; Sprint 4–7 BUILD NOT AUTHORIZED).
 
 ### PRD-FR-001: Global Search Pill
 - **Description**: Four-field search (WHERE, WHEN, WHAT, WHO) on all pages
@@ -112,9 +117,9 @@
 
 ### PRD-FR-005: Tour Detail Page
 - **Content**: Title, location, description, highlights, includes/excludes, key facts (duration, group size, difficulty, price), related tours
-- **CTAs**: Primary "Book This Tour" (disabled, placeholder), Secondary "Contact for inquiry"
-- **Booking**: Disabled in MVP (AD-9)
-- **Trace**: AD-9, AD-10, PPS-MOD-002
+- **CTAs (Historical MVP UI)**: Primary "Book This Tour" (disabled, placeholder), Secondary "Contact for inquiry". Platform target (AD-20/AD-15/AD-16) includes bookable paid products; not implemented.
+- **Booking**: Disabled in historical MVP (AD-9 — superseded by AD-20)
+- **Trace**: AD-9 (historical), AD-10, AD-20, PPS-MOD-002
 
 ### PRD-FR-006: Contact Form (Placeholder)
 - **Fields**: Name, Email, Subject, Message
@@ -166,9 +171,11 @@
 | PRD-NFR-22 | Compatibility | Chrome, Safari, Firefox, Edge | No breakage | ACCEPTANCE |
 | PRD-NFR-23 | Compatibility | iOS Safari, Android Chrome | Touch targets, no scroll | ACCEPTANCE |
 
-## 8. MVP Scope and Prioritization
+## 8. Historical MVP Scope and Prioritization
 
-### In Scope (Sprint 0–6)
+> **Scope reconciliation (EXEC-09 R-01):** This section records the Sprint 0-era static pre-launch website scope (AD-9). AD-20 is the governing platform scope and supersedes AD-9; platform-target booking/payment/auth/admin/e-voucher capabilities are not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED. Business/legal decisions D22/D26/D27/D28/D33/D35 remain pending.
+
+### In Scope (Historical Sprint 0–6 MVP)
 - Documentation, architecture, planning (Sprint 0)
 - Product & Design Readiness: brand, categories, sitemap, wireframes, design system (Sprint 1)
 - Engineering Foundation: Git, Astro, CI/CD, design tokens (Sprint 2)
@@ -177,8 +184,8 @@
 - Content Integration: final copy, SEO, CSP, accessibility, performance (Sprint 5)
 - Launch Readiness: cross-browser, mobile, DNS, deployment (Sprint 6)
 
-### Out of Scope (Future)
-- Booking engine / reservation system
+### Out of Scope (Historical MVP — Platform Target under AD-20)
+- Booking engine / reservation system (platform target under AD-15/AD-20; not implemented)
 - Payment processing (Midtrans)
 - User authentication / accounts (Supabase Auth)
 - Admin / CMS dashboard
@@ -192,24 +199,26 @@
 
 ## 9. Explicit Exclusions and Future Capabilities
 
-| Exclusion | Reason | Future Consideration |
+> **Historical MVP scope table reconciled (EXEC-09 R-01):** AD-9 is superseded by AD-20. Booking, payments, accounts/auth, Supabase backend, admin/CMS, and transactional e-voucher capabilities are in the **platform target** scope recorded by AD-13..AD-21/D20+ (not implemented; Sprint 4–7 BUILD NOT AUTHORIZED). AD-9 rows below are retained as historical MVP scope.
+
+| Exclusion (Historical MVP) | Reason | Future Consideration / Platform Target |
 |-----------|--------|---------------------|
-| Booking engine | AD-9 | Post-MVP |
-| Payments (Midtrans) | AD-9 | Post-MVP |
-| User accounts/auth | AD-9 | Post-MVP |
-| Admin/CMS dashboard | Future scope (not AD-9) | Post-MVP |
-| SSR beyond Astro static | Future scope (not AD-8) | Post-MVP |
-| Analytics (Sentry/Plausible) | Future scope (not AD-9) | Post-MVP |
+| Booking engine | Historical AD-9 (superseded by AD-20/AD-15) | Platform target; not implemented |
+| Payments (Midtrans) | Historical AD-9 (superseded by AD-20/AD-16; D22 gateway pending) | Platform target; not implemented |
+| User accounts/auth | Historical AD-9 (superseded by AD-20/D25; D26 pending) | Platform target; not implemented |
+| Admin/CMS dashboard | Future scope (not AD-9) / platform admin under AD-20/D25 | Platform target; not implemented |
+| SSR beyond Astro static | Historical static MVP (D21 Astro Hybrid direction recognized) | Platform direction; adapter/spike not performed |
+| Analytics (Sentry/Plausible) | Future scope (not AD-9; D31 pending) | Platform target pending decision |
 | Supplier portal | Not approved | Future |
 | Multi-language | A6 pending | Future |
-| PWA full features | Implementation pending (AD-11 approved) | Sprint 4+ |
+| PWA full features | Implementation pending (AD-11 approved) | Details pending; not verified |
 
 ## 10. User Stories
 
 | ID | As a... | I want to... | So that... | Acceptance Criteria |
 |----|---------|-------------|------------|---------------------|
 | PRD-US-01 | Traveler | Search experiences by location, date, activity, travelers | Find relevant tours quickly | Search Pill renders with 4 fields; filters work client-side |
-| PRD-US-02 | Traveler | Browse experiences by category | Discover experiences by interest | 9 category chips filter tour grid |
+| PRD-US-02 | Traveler | Browse experiences by category | Discover experiences by interest | 8 category chips (plus All) filter tour grid |
 | PRD-US-03 | Traveler | View detailed tour information | Make informed decision | Tour detail shows all fields, CTAs visible |
 | PRD-US-04 | Traveler | Submit inquiry for a tour | Get more info or book | Contact form validates, shows placeholder state |
 | PRD-US-05 | Mobile user | Navigate with bottom tabs | Access key sections easily | 5 tabs, 44px targets, safe areas |
@@ -226,12 +235,12 @@ Refer to ACCEPTANCE_CRITERIA.md for sprint-level criteria. Key product-level cri
 | ID | Criterion | Sprint |
 |----|-----------|--------|
 | PRD-AC-01 | All 19 docs exist, cross-references consistent | S0 |
-| PRD-AC-02 | AD-1..AD-12, D16..D19 correctly represented | S0 |
+| PRD-AC-02 | Approved decisions correctly represented (AD-1..AD-21, D16..D19 resolved, D20+ recognized; EXEC-09 reconciliation) | S0 |
 | PRD-AC-03 | Search Pill renders 4 fields on all pages | S3 |
 | PRD-AC-04 | Bottom nav 5 tabs, 44px targets, safe areas | S3 |
 | PRD-AC-05 | Top nav with logo, search, primary links | S3 |
 | PRD-AC-06 | Contact Form placeholder renders with validation | S3 |
-| PRD-AC-07 | 9 category filter chips on Tours page | S4 |
+| PRD-AC-07 | 8 category filter chips (plus All) on Tours page | S4 |
 | PRD-AC-08 | Tour detail shows all fields, disabled booking CTA | S4 |
 | PRD-AC-09 | PWA SW registers, caches assets, offline fallback | S4 |
 | PRD-AC-10 | WCAG 2.2 AA audit passes | S5 |
@@ -256,7 +265,7 @@ Refer to ACCEPTANCE_CRITERIA.md for sprint-level criteria. Key product-level cri
 ## 13. Dependencies, Assumptions, and Unresolved Questions
 
 ### Dependencies
-- M12 (Repo name/GitHub org) → Git initialization (Sprint 2)
+- M12 (Repo name/GitHub org) — **resolved: existing repository `inatayana/baligo.tours`** → Git initialization already occurred
 - M2 (Tour catalog) → Sprint 4 content
 - M3, M4, M5, M6 (Contact, FAQ, Legal) → Sprint 5 content
 - M8, M9, M10, M11 (Brand assets) → Sprint 1 design
@@ -265,7 +274,7 @@ Refer to ACCEPTANCE_CRITERIA.md for sprint-level criteria. Key product-level cri
 - M18 (Search URL params) → Sprint 4 search sync
 - D8 (Contact endpoint) → Contact form activation
 - D11, D12 (CSP, Caching) → Sprint 4/5
-- D19 (Hosting comparison) → Sprint 2 review
+- D19 (Hosting comparison) — **resolved: Cloudflare Pages retained; Astro Hybrid direction D21 recorded (not implemented)**
 
 ### Assumptions (A1–A10)
 See MISSING_INFO_ASSUMPTIONS.md §2. Key: A7 1-week sprints → Approved (D18); A10 PWA approved (AD-11).
@@ -291,13 +300,15 @@ See MISSING_INFO_ASSUMPTIONS.md §2. Key: A7 1-week sprints → Approved (D18); 
 | AD-4 Domain | Deployment target, PRD-OBJ-01 |
 | AD-5 Language | PRD-UN-01..10, content |
 | AD-6 Tech Stack | All implementation |
-| AD-7 Hosting | PRD-BR-10, D19 |
-| AD-8 Architecture | All NFRs, TECH_ARCH |
-| AD-9 Exclusions | PRD-BR-01..04, 11, 12 |
-| AD-10 Categories | PRD-FR-004, PRD-BR-06 |
+| AD-7 Hosting | PRD-BR-10, D19 resolved (Cloudflare Pages retained) |
+| AD-8 Architecture | All NFRs, TECH_ARCH (public static-first; D21 Astro Hybrid direction recorded) |
+| AD-9 Exclusions | **Historical MVP scope only — superseded by AD-20**; PRD-BR-01..04, 11, 12 retained as historical records |
+| AD-10 Categories | PRD-FR-004, PRD-BR-06 (eight categories; Nature discovery attribute only) |
 | AD-11 PWA | PRD-FR-007, PRD-NFR-20,21 |
 | AD-12 Navigation | PRD-FR-001,002,003, PRD-NFR-07,08 |
+| AD-13..AD-21 Platform | Governing platform target per AD-20 (supersedes AD-9); not implemented; no Sprint 4–7 BUILD authorization |
 | D16 WCAG 2.2 AA | PRD-NFR-06, PRD-AC-09 |
 | D17 Curated Standard | PRD-BR-13, positioning |
 | D18 Sprint Cadence | PRD-BR-09, SPRINT_PLAN |
-| D19 Hosting Comparison | PRD-BR-10, Sprint 2 task |
+| D19 Hosting Comparison | **Resolved** — Cloudflare Pages retained; D21 Astro Hybrid direction recognized (EXEC-09 R-03) |
+| D20/D21/D25/D30/D34 | Recorded Owner-approved architecture decisions recognized (DECISION_LOG §2a); not implemented/provisioned |

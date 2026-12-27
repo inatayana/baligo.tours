@@ -1,17 +1,18 @@
-# Product & Platform Specification — BaliGO Pre-Launch Website
+# Product & Platform Specification — BaliGO Platform
 
-> Sprint 0 planning document. Authoritative specification of product behavior and platform capabilities.
-> All specifications trace to PRD requirements and approved Product Owner decisions (AD-1..AD-12, D16..D19).
+> Sprint 0 planning document retained as the authoritative specification of product behavior and platform capabilities, reconciled under **EXEC-09** (2026-12-27, R-01..R-09).
+> All specifications trace to PRD requirements and approved Product Owner decisions (original trace AD-1..AD-12, D16..D19; reconciled with AD-13..AD-21, D19 resolved, D20/D21/D25/D30/D34 recognized, and D1/D3/D4/M12/D5/D9 resolved per `docs/DECISION_LOG.md` §§11–12).
+> **Scope note:** AD-20 is the governing platform scope and supersedes AD-9 (historical MVP scope retained). Platform-target capabilities are not implemented and Sprint 4–7 BUILD is NOT AUTHORIZED.
 
 ## 1. Product and Platform Overview
 
-**Product**: BaliGO Pre-Launch Marketing Website  
-**Platform**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS)  
-**Hosting Baseline**: Cloudflare Pages (AD-7) — D19 comparison pending Sprint 2  
+**Product (Historical MVP)**: BaliGO Pre-Launch Marketing Website; **Platform Target (AD-20)**: complete tourism discovery, booking, payment, administration, and e-voucher platform
+**Platform**: Static-first, islands architecture (Astro + React + TypeScript + Tailwind CSS); D21 records Astro Hybrid on Cloudflare Pages as approved direction (not implemented)
+**Hosting Baseline**: Cloudflare Pages retained (AD-7; D19 resolved by EXEC-09 R-03)
 **Domain**: baligo.tours (AD-4)  
-**Architecture**: Static-first, islands (AD-8)  
+**Architecture**: Static-first public content/islands (AD-8); D21 Astro Hybrid direction recognized
 **Primary Language**: English (AD-5)  
-**MVP Exclusions**: Supabase/Auth, Midtrans, booking engine, user auth (AD-9)  
+**Historical MVP Exclusions (AD-9 — SUPERSEDED by AD-20)**: Supabase/Auth, Midtrans, booking engine, user auth
 **PWA Status**: Approved product requirement (AD-11), implementation details pending  
 **Accessibility**: WCAG 2.2 AA approved (D16)
 
@@ -205,9 +206,9 @@ Home (/)
 - Current: In-memory state only, no URL params
 - Future: `?where=&when=&what=&who=` for shareable links
 
-## 6. Product Catalogue and Nine Approved BaliGO Categories
+## 6. Product Catalogue and Eight Approved BaliGO Categories
 
-### Category Definitions (AD-10)
+### Category Definitions (AD-10 — canonical eight categories; Nature is a secondary discovery attribute, not a ninth category)
 
 | Category | Description | Filter Chip Label |
 |----------|-------------|-------------------|
@@ -237,6 +238,8 @@ group_size: string
 difficulty: enum [easy, moderate, challenging]
 images: string[] (paths)
 ```
+
+> **AD-10 taxonomy note (EXEC-09 R-02):** `crafted` is the internal slug retained for the **Workshops & Classes** category; Nature is a secondary discovery/filter attribute, not a category value.
 
 ### Filter Bar Behavior
 - **Chips**: All + 8 categories (single-select or multi-select TBD)
@@ -293,11 +296,11 @@ images: string[] (paths)
    - Secondary: "Contact for inquiry" → `/contact` with pre-filled subject
 7. **Related Tours**: 3 cards, horizontal scroll (mobile) / grid (desktop)
 
-### Booking CTA Treatment (MVP)
-- **State**: Disabled placeholder
+### Booking CTA Treatment (Historical MVP UI)
+- **State**: Disabled placeholder (historical MVP; AD-20 platform target includes booking/payment flows via AD-15/AD-16, not implemented)
 - **Visual**: Muted background, not-allowed cursor, "Coming soon" tooltip
 - **Accessibility**: `aria-disabled="true"`, not in tab order or clearly announced
-- **Rationale**: AD-9 excludes booking engine; non-functional controls not represented as completed (AD-12)
+- **Rationale (historical)**: AD-9 excluded booking engine in the MVP; AD-12 non-functional controls not represented as completed. AD-9 is superseded by AD-20.
 
 ## 9. Content Model and Taxonomy
 
@@ -489,9 +492,10 @@ Root
 | Error (Validation) | Inline field errors, focus first invalid |
 | Error (Network) | Toast: "Unable to submit. Please try later." (future) |
 
-### Form Behavior (MVP)
-- **No endpoint** (D8 pending)
-- **No storage** (AD-9, SECURITY_STANDARDS)
+### Form Behavior (Historical MVP; Platform Target AD-18/AD-20)
+> Historical MVP contact form is a non-functional placeholder; AD-18 records working inquiry CTAs/endpoint direction for the platform target, subject to D8/pending decisions and separate BUILD authorization. Not implemented.
+- **No endpoint** (historical MVP; D8 pending; AD-18 direction noted)
+- **No storage** (historical MVP AD-9, SECURITY_STANDARDS; platform target requires privacy/retention decisions D33/M5/M6)
 - **No delivery** (no email, no CRM)
 - **Placeholder only**: Success toast simulates submission
 - **Pre-fill**: Tour detail "Contact for inquiry" → pre-fills Subject + Message with tour reference
@@ -512,26 +516,28 @@ Root
 ### External (Third-Party)
 | Dependency | Purpose | Status |
 |------------|---------|--------|
-| Cloudflare Pages | Hosting, CSP, headers, previews | AD-7, Approved |
-| Cloudflare Workers | D19 comparison | Pending Review |
+| Cloudflare Pages | Hosting, CSP, headers, previews | AD-7, Approved; D19 resolved Cloudflare Pages retained |
+| Cloudflare Workers / Pages Functions | D19/D21 hosting/rendering implementation | Resolved direction only (Cloudflare Pages retained; Astro Hybrid on Cloudflare Pages per D21); adapter/Workers changes not implemented/authorized |
 | GitHub | Git, CI/CD, Issues | Approved |
 | Astro Framework | SSG, Islands, Assets | AD-6, Approved |
 | React | Islands (forms, nav, accordion) | AD-6, Approved |
 | Tailwind CSS | Styling, tokens | AD-6, v4 review Sprint 2 |
 
-### Excluded (AD-9)
-| Service | Reason |
-|---------|--------|
-| Supabase (Auth, DB, Edge) | Excluded (AD-9) |
-| Midtrans (Payments) | Excluded (AD-9) |
-| Booking Engine | Excluded (AD-9) |
-| User Authentication | Excluded (AD-9) |
+### Historical MVP Exclusions (AD-9 — Superseded by AD-20)
+> Retained as historical MVP scope; under AD-20 these services are platform-target scope (D20/D25/D30/D34; not implemented/provisioned; pending gates/decisions apply).
 
-### Future Scope (Not AD-9)
-| Service | Reason |
+| Service | Historical MVP Status |
+|---------|-----------------------|
+| Supabase (Auth, DB, Edge) | Historical AD-9 exclusion (superseded by AD-20/D20) |
+| Midtrans / payment gateway | Historical AD-9 exclusion (superseded by AD-16/AD-20; D22 gateway pending) |
+| Booking Engine | Historical AD-9 exclusion (superseded by AD-15/AD-20) |
+| User Authentication | Historical AD-9 exclusion (superseded by AD-20/D25; D26 pending) |
+
+### Future/Pending Platform Scope
+| Service | Status |
 |---------|--------|
-| Sentry/Analytics | Future scope |
-| CMS/Admin | Future scope |
+| Sentry/Analytics | Platform target pending D31 |
+| CMS/Admin | Platform admin under AD-20/D25; not implemented |
 
 ## 16. Empty, Error, Loading, and Offline States
 
@@ -568,9 +574,11 @@ Root
 | Offline fallback page | Cached tour list, contact info, "You're offline" |
 | Form submit offline | Disabled, "Submit when online" (future: background sync) |
 
-## 17. Platform Constraints and MVP Limitations
+## 17. Platform Constraints and Historical MVP Limitations
 
-### Technical Constraints
+> **Scope reconciliation (EXEC-09 R-01):** The constraints/limitations below describe the historical static MVP (AD-9). AD-20 is the governing platform target; Supabase/Auth/payment/admin/booking/e-voucher, Astro Hybrid (D21), and SSR/transactional routes are platform-target capabilities not yet implemented or authorized for BUILD. No CSP/deployment/PWA claim is verified beyond recorded evidence.
+
+### Technical Constraints (Historical MVP)
 | Constraint | Impact | Mitigation |
 |------------|--------|------------|
 | Static-only (Astro) | No server-side logic | Client-side filtering, placeholder forms |
@@ -580,20 +588,20 @@ Root
 | Cloudflare Pages limits | 25MB asset, 1000 files | Optimize images, lazy-load |
 | iOS Safari PWA limits | No background sync, limited SW | Progressive enhancement |
 
-### MVP Limitations (Explicit)
-| Limitation | AD Reference | Future Resolution |
+### Historical MVP Limitations (AD-9 — Superseded by AD-20)
+| Limitation (Historical MVP) | AD Reference | Platform Target / Resolution |
 |------------|--------------|-------------------|
-| No booking engine | AD-9 | Post-MVP |
-| No payments | AD-9 | Post-MVP |
-| No user accounts | AD-9 | Post-MVP |
-| No admin/CMS | Future scope (not AD-9) | Post-MVP |
-| No analytics | Future scope (not AD-9) | Post-MVP |
-| No SSR | Future scope (not AD-8) | Post-MVP |
-| Saved/Trips/Profile non-functional | AD-12 | Requires auth |
-| Contact form placeholder | D8 | Real endpoint |
-| PWA details pending | AD-11 | Sprint 4 |
-| CSP/caching pending | D11/D12 | Sprint 4/5 |
-| Hosting comparison | D19 | Sprint 2 |
+| No booking engine | AD-9 (superseded) | Platform target AD-15/AD-20; not implemented |
+| No payments | AD-9 (superseded) | Platform target AD-16/AD-20; D22 pending; not implemented |
+| No user accounts | AD-9 (superseded) | Platform target AD-20/D25; D26 pending; not implemented |
+| No admin/CMS | Future scope (not AD-9) | Platform admin under AD-20/D25; not implemented |
+| No analytics | Future scope (not AD-9) | Pending D31 |
+| No SSR | Future scope (not AD-8) | D21 Astro Hybrid direction recognized; adapter/spike not performed |
+| Saved/Trips/Profile non-functional | AD-12 | Requires auth/implementation; not implemented |
+| Contact form placeholder | D8 | Platform target AD-18; D8 pending; not implemented |
+| PWA details pending | AD-11 | Details pending; no installability/runtime claim |
+| CSP/caching pending | D11/D12 | Pending; deployed headers not verified |
+| Hosting comparison | D19 | **Resolved: Cloudflare Pages retained (EXEC-09 R-03)** |
 
 ### Content Limitations
 - All copy TBD (M1–M6, M7–M11)
@@ -603,7 +611,7 @@ Root
 
 ## 18. Product → Offer / Variant → Booking Configuration → Booking → Confirmation → E-Voucher Architecture (Architecture Baseline)
 
-**Status**: Architecture baseline for post-MVP booking expansion. **NOT** an implemented booking engine. MVP limits remain (AD-9): no booking engine, no payments, no auth in MVP.
+**Status**: Architecture baseline for booking expansion. **NOT** an implemented booking engine. Reconciled under EXEC-09 R-01: AD-20 is the governing platform scope and supersedes AD-9; this architecture baseline is retained as platform architecture reference, not implementation authorization. Historical MVP limits under AD-9 (no booking engine, no payments, no auth) are retained only as historical scope record; platform target implementation remains NOT AUTHORIZED and not provisioned.
 
 ### Hierarchy
 ```
@@ -685,6 +693,6 @@ Product (Tour / Experience)
 
 ---
 
-**Document Status**: Draft for Product Owner review. All specifications align with AD-1..AD-12, D16..D19. Pending items marked per D8, D11, D12, D19, M2, M3–M6, M8–M11, M13–M18.
+**Document Status**: Reconciled under EXEC-09 (2026-12-27) against Owner-approved R-01..R-09. Specifications align with AD-1..AD-21, D16..D19 resolved, D20/D21/D25/D30/D34 recognized, and pending items marked per `docs/DECISION_LOG.md` §11.3 (including D6–D8, D10–D15, D22–D35, M2–M6, M8–M11, M13–M18, M26, G3/G4).
 
 **Governance**: Any conflict with approved Product Owner decisions must be escalated. Agents must consult PRD and PPS before proposing or implementing product features.

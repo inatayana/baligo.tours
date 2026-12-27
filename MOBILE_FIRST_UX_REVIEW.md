@@ -1,5 +1,7 @@
 # Mobile-First UX Review — BaliGO.tours
 
+> EXEC-09 reconciliation note (2026-12-27): historical review reconciled under R-02 (AD-10 canonical eight categories; Nature is a discovery/filter attribute, not a ninth category). AD-20 supersedes AD-9 for platform target; platform features are not implemented or authorized for BUILD.
+
 ## 1. Mobile Navigation Clarity and Hierarchy
 
 ### Current State (Per WIREFRAMES.md, SITEMAP.md, PPS.md)
@@ -36,24 +38,25 @@
 
 ## 2. Discoverability of Content
 
-### Nine Categories (AD-10)
+### Eight Categories (AD-10 — canonical, EXEC-09 R-02)
 | Category | Filter Chip | Tour Detail Access |
 |----------|-------------|-------------------|
 | BaliGO Tours | Tours | ✅ |
 | BaliGO Experiences | Experiences | ✅ |
 | BaliGO Activities | Activities | ✅ |
 | BaliGO Culinary | Culinary | ✅ |
-| BaliGO Crafted | Crafted | ✅ |
-| BaliGO Nature | Nature | ✅ |
+| BaliGO Workshops & Classes | Workshops & Classes (internal slug `crafted` retained) | ✅ |
 | BaliGO Retreats | Retreats | ✅ |
 | BaliGO Mobility | Mobility | ✅ |
 | BaliGO Hospitality | Hospitality | ✅ |
+
+> Nature is a secondary discovery/filter attribute, not a customer-facing primary category (not a filter chip value).
 
 ### Discoverability Assessment
 
 | Aspect | Finding | Severity |
 |--------|---------|----------|
-| **Category visibility** | All 9 chips visible in filter bar (WIREFRAMES §3) | ✅ Good |
+| **Category visibility** | All 8 category chips (+ All) visible in filter bar (WIREFRAMES §3; AD-10 canonical) | ✅ Good |
 | **Tour card info** | Image, title, location, duration, price placeholder (WIREFRAMES §2.3) | ✅ Good |
 | **Filter + Sort** | Chips + Sort dropdown (Price, Duration, Name) | ✅ Good |
 | **Search integration** | Global Search Pill filters WHERE/WHEN/WHAT/WHO | ✅ Good |
@@ -71,7 +74,7 @@
 |-------|------|-----------------|
 | WHERE | Text/Autocomplete | Collapsed to icon/single-line |
 | WHEN | Date/Range | Native date picker |
-| WHAT | Select (9 categories + All) | Dropdown |
+| WHAT | Select (8 categories + All) | Dropdown |
 | WHO | Number Select (1-10+) | Stepper |
 
 ### Current Mobile Behavior (WIREFRAMES §2.2)
@@ -147,7 +150,7 @@
 | CTA | Link → Tour Detail | ✅ |
 
 ### Filter Bar (PPS §6.3, WIREFRAMES §3)
-- **Chips**: All + 9 categories (single-select per Architect default)
+- **Chips**: All + 8 categories (single-select per Architect default; AD-10 canonical)
 - **Sort**: Price low→high, high→low; Duration; Name
 - **Mobile**: Horizontal scroll or stack vertically
 

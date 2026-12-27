@@ -47,11 +47,11 @@
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ DISCOVERY SECTION                                                           │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐       │
-│  │   🏝️        │  │   🍜        │  │   🧘        │  │   🚗        │       │
-│  │  Nature     │  │  Culinary   │  │  Retreats   │  │  Mobility   │       │
+│  │   🧭        │  │   🍜        │  │   🧘        │  │   🚗        │       │
+│  │  Tours      │  │  Culinary   │  │  Retreats   │  │  Mobility   │       │
 │  │  Explore    │  │  Discover   │  │  Unwind     │  │  Travel     │       │
 │  │  Bali's     │  │  Flavors    │  │  & Recharge │  │  Easy       │       │
-│  │  Landscapes │  │  of Bali    │  │             │  │             │       │
+│  │  Journeys   │  │  of Bali    │  │             │  │             │       │
 │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘       │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐       │
 │  │   🏛️        │  │   🎨        │  │   🌊        │  │   🏨        │       │
@@ -113,7 +113,7 @@
 │  [WHERE ▼] [WHEN ▼] [WHAT ▼] [WHO ▼] [SEARCH]      │
 ├─────────────────────────────────────────────────────┤
 │ DISCOVERY — 2 columns × 4 rows                      │
-│  🏝️ Nature      🍜 Culinary                         │
+│  🧭 Tours       🍜 Culinary                         │
 │  🧘 Retreats    🚗 Mobility                         │
 │  🏛️ Experiences  🎨 Workshops & Classes                         │
 │  🌊 Activities  🏨 Hospitality                      │
@@ -142,9 +142,9 @@
 ├─────────────────────┤
 │ DISCOVERY — Single column, 8 cards                │
 │  ┌─────────────────┐                              │
-│  │ 🏝️  Nature      │  ← FeatureCard               │
+│  │ 🧭  Tours       │  ← FeatureCard               │
 │  │  Explore Bali's │                              │
-│  │  Landscapes     │                              │
+│  │  Journeys       │                              │
 │  └─────────────────┘                              │
 │  ┌─────────────────┐                              │
 │  │ 🍜  Culinary    │                              │
@@ -167,7 +167,7 @@
 │  Tours • Experiences • Activities • Contact       │
 │  ─────────────────                                │
 │  Categories                                       │
-│  (9 category links)                               │
+│  (8 category links — AD-10 canonical; R-02)        │
 │  ─────────────────                                │
 │  Contact [PLACEHOLDER]                            │
 │  ─────────────────                                │
@@ -210,7 +210,7 @@
 |-------------|----------|
 | **Tap WHERE** | Opens bottom sheet panel: Search input + Popular destinations + All locations list |
 | **Tap WHEN** | Opens bottom sheet panel: Calendar + Quick selects (Today, Tomorrow, This Weekend, Next Week) |
-| **Tap WHAT** | Opens bottom sheet panel: 9 category grid with checkboxes (multi-select, max 3) |
+| **Tap WHAT** | Opens bottom sheet panel: 8 category grid with checkboxes (multi-select, max 3; Nature is a discovery/filter attribute, not a category) |
 | **Tap WHO** | Opens bottom sheet panel: Adults/Children counters with +/- buttons + Quick presets |
 | **Tap SEARCH (🔍)** | Navigates to `/explore` with all segment values as query params |
 | **Panel Close** | Swipe down / Backdrop tap / Escape / Close button → Focus returns to triggering segment |
@@ -303,7 +303,7 @@
 | **Mobile Placement** | Hidden — use Search Pill + Category Filters |
 | **Left Column** | Three navigation groups: Places to See, Things to Do, Trip Inspiration |
 | **Right Panel** | Content per group: Featured Destination, Popular Destinations Grid, Activity Highlights, Editorial/Inspiration |
-| **Category Mapping** | Places to See → Nature, Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours |
+| **Category Mapping** | Places to See → Experiences, Activities; Things to Do → Culinary, Workshops & Classes, Retreats; Trip Inspiration → Mobility, Hospitality, Tours (eight AD-10 categories; Nature is a discovery/filter attribute, not a category) |
 | **Width** | Max 1280px centered |
 | **Max Height** | 60vh with internal scroll |
 | **Close** | Click outside / Escape / Focus loss / Click another trigger |
@@ -410,7 +410,7 @@
 | `search_pill_opened` | Mobile: tap pill / header icon | `trigger: "pill\|header_icon"` |
 | `search_pill_segment_changed` | Segment value changed | `segment: "where\|when\|what\|who"`, `value: string` |
 | `search_submitted` | Search button clicked | `where, when, what, who` values |
-| `discovery_card_click` | Category card clicked | `category: "nature\|culinary\|..."`, `destination: "/explore?what=..."` |
+| `discovery_card_click` | Category card clicked | `category: "tours\|culinary\|..."` (AD-10 canonical categories), `destination: "/explore?what=..."` |
 | `trust_signal_click` | Trust signal link clicked | `signal: "rating\|curated\|sustainable"` |
 
 ---

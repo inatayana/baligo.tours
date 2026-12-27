@@ -1,7 +1,7 @@
-# Development Standards — BaliGO Pre-Launch Website
+# Development Standards — BaliGO Platform
 
-> Sprint 0 planning document. Coding and workflow standards for the implementation phase.
-> No implementation code created yet — standards specification only.
+> Sprint 0 planning document retained as coding and workflow standards, reconciled under **EXEC-09** (2026-12-27, R-04/R-05/R-07/R-08).
+> A minimal Astro scaffold now exists on `main` (not the full platform). AD-20 governs platform scope and supersedes AD-9; Sprint 3 remains IN PROGRESS — NOT ACCEPTED and Sprint 4–7 BUILD is NOT AUTHORIZED. Toolchain baseline: Astro 5.18.2, Node 24, aligned lockfile (R3 recovery baseline; not merged to `main`).
 
 ## 1. Language Standards
 
@@ -83,16 +83,18 @@
 
 ## 7. Git & Workflow Standards
 
+> **Enforcement status (EXEC-09 R-08/R-09):** The controls below are the **target/intended workflow standard**. GitHub currently has **no branch protection/ruleset/required reviews/required checks** (`main` protection API 404; rulesets `[]`; sampled branches `protected: false`), and security controls are absent/disabled. Configuring protections requires a separate Owner-authorized GitHub settings task; do not describe them as active until configured and verified.
+
 ### Branching
-- `main` = production (protected)
-- `develop` = integration (protected)
-- `feature/<ticket>-<short-description>` = feature work
+- `main` = production baseline target (protection **not configured**; requires separate authorization)
+- `develop` = existing integration branch (`f86530c`, 1 commit behind `main`; disposition pending separate Owner authorization; not aligned/deleted by EXEC-09)
+- Task branches (`exec/<task>-<date>`, feature branches) created from an exact authorized SHA; short-lived preferred
+- Current stale branches remain retained/inactive; no branch deletion, merge, or history rewrite without separate Owner authorization
 
 ### Pull Requests
-- PR required for all changes to `main` and `develop`
-- At least one approval before merge
-- CI checks must pass (build, typecheck, lint)
-- Squash merge on completion
+- PR target requirement: PR + at least one approval before merge to `main`/`develop` (currently **not enforced**; PR #1 remains open draft/unmerged pending separate merge authorization)
+- CI checks target: build, typecheck, lint; `main` CI currently fails at `npm ci`; R3 baseline (Astro 5.18.2, Node 24, aligned lockfile) selected but unmerged
+- Squash merge target on completion (repository currently allows merge/squash/rebase; auto-merge disabled)
 
 ### Commits
 - Conventional Commits format (see `REPO_STRUCTURE.md`)
@@ -101,14 +103,17 @@
 
 ## 8. Testing Standards (Planned, Not Implemented)
 
-- No test framework installed in Sprint 0
-- Future: Vitest + Playwright or similar
-- Manual QA checklist per sprint (see `ACCEPTANCE_CRITERIA.md`)
+- No test framework is configured on `main`
+- Future: Vitest + Playwright or similar; selection remains pending (not approved by EXEC-09)
+- Manual QA checklist per sprint (see `ACCEPTANCE_CRITERIA.md` / `QA_CHECKLIST.md`) with classified evidence; manual QA does not equal independent verification or Owner acceptance
+- CI result, merge, deployment, manual QA, accessibility, and Owner acceptance are separate evidence dimensions
 
-## 9. Decisions Requiring Confirmation
+## 9. Decisions Requiring Confirmation (Reconciled)
 
-- [ ] Package manager: npm vs pnpm vs yarn
-- [ ] Linter: ESLint + Prettier configuration
-- [ ] Pre-commit hooks: Husky + lint-staged (recommended)
-- [ ] Test framework selection (deferred to Sprint 1 or later)
-- [ ] Whether to use path aliases (`@/components`, `@/lib`) or relative imports
+- [x] Package manager: **npm** (D1 approved, EXEC-09 R-05; `package-lock.json` exists)
+- [x] Linter: **ESLint + Prettier** (D3 approved, EXEC-09 R-05; configs exist)
+- [x] Pre-commit hooks: **Husky + lint-staged** (D4 approved, EXEC-09 R-05); **pre-commit hook activation requires separate implementation verification** — no tracked `.husky/pre-commit` file was found on `main`, R3, or feature branch
+- [ ] Test framework selection (deferred/pending)
+- [ ] Whether to use path aliases (`@/components`, `@/lib`) or relative imports (pending)
+- [x] Toolchain/runtime: **Astro 5.18.2, Node 24, aligned lockfile** (R3 baseline adopted, R-04); Tailwind v4 evaluation deferred; application dependencies/CI not modified by EXEC-09
+- [x] Hosting/architecture direction: Cloudflare Pages retained (D19 resolved), D21 Astro Hybrid direction recognized (not implemented/authorized)
