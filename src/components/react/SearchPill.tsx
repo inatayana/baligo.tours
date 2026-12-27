@@ -97,14 +97,14 @@ export function SearchPill() {
           defaultValue=""
         >
           <option value="">What?</option>
-          <option value="tours">Tours</option>
-          <option value="experiences">Experiences</option>
-          <option value="activities">Activities</option>
-          <option value="culinary">Culinary</option>
-          <option value="workshops">Workshops & Classes</option>
-          <option value="retreats">Retreats</option>
-          <option value="mobility">Mobility</option>
-          <option value="hospitality">Hospitality</option>
+          <option value="tours-sightseeing">Tours & Sightseeing</option>
+          <option value="culture-local-experiences">Culture & Local Experiences</option>
+          <option value="activities-adventures">Activities & Adventures</option>
+          <option value="food-culinary-experiences">Food & Culinary Experiences</option>
+          <option value="workshops-classes">Workshops & Classes</option>
+          <option value="retreats-wellness">Retreats & Wellness</option>
+          <option value="transfers-private-transport">Transfers & Private Transport</option>
+          <option value="in-villa-hotel-services">In-Villa & Hotel Services</option>
         </select>
         <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2 min-h-[44px]" aria-label="Who" />
         <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340] min-h-[44px] min-w-[44px]">Search</button>
