@@ -32,21 +32,21 @@ Source-code inspection and local CI checks (`npm ci`, `npm run lint`, `npx tsc -
 
 | ID | Criterion | Status | File/Route | Test Method | Browser/Env | Viewport | Observed Result | Evidence Reference | Remaining Limitation |
 |----|-----------|--------|------------|-------------|-------------|----------|-----------------|-------------------|---------------------|
-| S3-1 | Global Search Pill renders WHERE, WHEN, WHAT, WHO | **PASS** (source) | `src/components/react/SearchPill.tsx`, `src/components/astro/Header.astro`, `/` | Source inspection + `tsc --noEmit` + `npm run build` | N/A (build-time) | N/A | SearchPill imported in Header with `client:load`; all 4 fields present; WHAT is AD-10 category select with 8 exact labels | Build output: `SearchPill.CRck6AZe.js` (2.97 kB) | Browser rendering not manually tested |
-| S3-2 | Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile) | **PASS** (source) | `src/components/react/MobileBottomNav.tsx`, `src/layouts/DefaultLayout.astro`, `/` | Source inspection + build pass | N/A | N/A | MobileBottomNav imported in DefaultLayout with `client:idle`; all 5 tabs present | Build output: `MobileBottomNav.Dut7-sFF.js` (3.54 kB) | Browser rendering not manually tested |
-| S3-3 | Desktop Top Navigation renders | **PASS** (source) | `src/components/astro/Header.astro`, `/` | Source inspection + build pass | N/A | N/A | Logo + About/Tours/Contact nav links; SearchPill inline | Build output: 4 pages built | Browser rendering not manually tested |
-| S3-4 | iOS/Android safe areas handled | **PARTIALLY VERIFIED** | `src/components/react/MobileBottomNav.tsx` | Source inspection | N/A | N/A | `pb-[env(safe-area-inset-bottom)]` on MobileBottomNav | Source code | No top safe-area padding on Header; no device testing |
-| S3-5 | Touch targets ≥ 44px | **PARTIALLY VERIFIED** | `SearchPill.tsx` (all inputs + button), `MobileBottomNav.tsx` (all tabs) | Source inspection | N/A | N/A | `min-h-[44px]`/`min-w-[44px]` on SearchPill WHERE/WHEN/WHAT/WHO inputs + Search button; all 5 BottomNav tabs | Source code | FilterBar buttons have `py-1` (~24px); no automated measurement |
-| S3-6 | Search flow unobstructed | **NOT VERIFIED** | `SearchPill.tsx` | Source inspection | N/A | N/A | No modal/overlay in code; explicit placeholder consumer (`console.log`) with comment | Source code | Requires real-browser interaction testing |
-| S3-7 | Booking flow does not present fake completed controls | **NOT VERIFIED** | None on R7 baseline | N/A | N/A | N/A | No booking flow implemented on R7 baseline | Source inspection | Requires manual browser testing |
-| S3-8 | Non-functional controls clearly distinct & accessible | **PARTIALLY VERIFIED** | `MobileBottomNav.tsx` | Source inspection + build pass | N/A | N/A | Saved/Trips/Profile: `aria-disabled="true"`, `tabIndex={0}`, `cursor-not-allowed`, `title` tooltip, toast on click | Build output + source inspection | Full UI review not completed; BottomNav.astro (dead code) has invalid `tabindex="-1"` on `<a>` |
-| S3-9 | Header/Footer consistency across pages | **PASS** (source) | `Header.astro`, `Footer.astro`, `DefaultLayout.astro` | Source inspection + build pass | N/A | N/A | Header+Footer imported in DefaultLayout; Footer has internal links; consistent across `/`, `/tours`, `/tours/[slug]`, `/contact` | Build output: 4 pages built | Rendering consistency not manually verified |
-| S3-10 | Contact form fields, validation, no-send placeholder | **PASS** (source) | `src/pages/contact.astro`, `src/components/react/ContactForm.tsx` | Source inspection + build pass | N/A | N/A | Contact page builds; ContactForm has Name/Email/Subject/Message (all required); submit prevents default; placeholder state after submit; accessible validation with `aria-describedby`, `aria-invalid` | Build output: `/contact/index.html` built | Form not integrated with backend (Sprint 4+); no submission; not browser-tested |
-| S3-11 | Saved/Trips/Profile tabs non-functional state | **PASS** (source) | `MobileBottomNav.tsx` | Source inspection + build pass | N/A | N/A | `aria-disabled="true"`, `tabIndex={0}`, `title` tooltip ("This feature requires an account. Coming in a future release."), toast on click | Build output + source inspection | Toast/click behavior not manually browser-tested |
-| S3-12 | Search Pill mobile collapsed/expanded | **PASS** (source) | `SearchPill.tsx` | Source inspection + build pass | N/A | N/A | Collapsed/expanded toggle button, click-outside collapse, Escape collapse, focus management (not on initial mount) | Build output + source inspection | Mobile viewport behavior not manually tested |
-| S3-13 | Responsive breakpoints | **NOT VERIFIED** | None | N/A | N/A | N/A | Tailwind responsive classes present (`md:flex`, `md:hidden`) | Source inspection | Requires manual browser testing at 640/768/1024/1280px |
+| S3-1 | Global Search Pill renders WHERE, WHEN, WHAT, WHO | **NOT VERIFIED** | `src/components/react/SearchPill.tsx`, `src/components/astro/Header.astro`, `/` | Source inspection + `tsc --noEmit` + `npm run build` | No browser available | N/A | SearchPill imported in Header with `client:load`; all 4 fields present; WHAT is AD-10 category select with 8 exact labels | Build output: `SearchPill.CRck6AZe.js` (2.97 kB) | Browser rendering and interaction not tested — source shows correct implementation but runtime behavior unverified |
+| S3-2 | Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile) | **NOT VERIFIED** | `src/components/react/MobileBottomNav.tsx`, `src/layouts/DefaultLayout.astro`, `/` | Source inspection + build pass | No browser available | N/A | MobileBottomNav imported in DefaultLayout with `client:idle`; all 5 tabs present | Build output: `MobileBottomNav.Dut7-sFF.js` (3.54 kB) | Browser rendering and mobile viewport not tested |
+| S3-3 | Desktop Top Navigation renders | **NOT VERIFIED** | `src/components/astro/Header.astro`, `/` | Source inspection + build pass | No browser available | N/A | Logo + About/Tours/Contact nav links; SearchPill inline | Build output: 4 pages built | Browser rendering and desktop viewport not tested |
+| S3-4 | iOS/Android safe areas handled | **PARTIALLY VERIFIED** | `src/components/react/MobileBottomNav.tsx` | Source inspection | No device available | N/A | `pb-[env(safe-area-inset-bottom)]` on MobileBottomNav | Source code | No top safe-area padding on Header; no device testing |
+| S3-5 | Touch targets ≥ 44px | **PARTIALLY VERIFIED** | `SearchPill.tsx` (all inputs + button), `MobileBottomNav.tsx` (all tabs) | Source inspection | No browser available | N/A | `min-h-[44px]`/`min-w-[44px]` on SearchPill WHERE/WHEN/WHAT/WHO inputs + Search button; all 5 BottomNav tabs | Source code | FilterBar buttons have `py-1` (~24px); no automated measurement; actual rendered hit targets not measured |
+| S3-6 | Search flow unobstructed | **NOT VERIFIED** | `SearchPill.tsx` | Source inspection | No browser available | N/A | No modal/overlay in code; explicit placeholder consumer (`console.log`) with comment | Source code | Requires real-browser interaction testing |
+| S3-7 | Booking flow does not present fake completed controls | **NOT VERIFIED** | None on R7 baseline | N/A | No browser available | N/A | No booking flow implemented on R7 baseline | Source inspection | Requires manual browser testing |
+| S3-8 | Non-functional controls clearly distinct & accessible | **PARTIALLY VERIFIED** | `MobileBottomNav.tsx` | Source inspection + build pass | No browser available | N/A | Saved/Trips/Profile: `aria-disabled="true"`, `tabIndex={0}`, `cursor-not-allowed`, `title` tooltip, toast on click | Build output + source inspection | Full UI review not completed; BottomNav.astro (dead code) has invalid `tabindex="-1"` on `<a>`; actual visual distinction not browser-tested |
+| S3-9 | Header/Footer consistency across pages | **NOT VERIFIED** | `Header.astro`, `Footer.astro`, `DefaultLayout.astro` | Source inspection + build pass | No browser available | N/A | Header+Footer imported in DefaultLayout; Footer has internal links; consistent across `/`, `/tours`, `/tours/[slug]`, `/contact` | Build output: 4 pages built | Rendering consistency not browser-tested |
+| S3-10 | Contact form fields, validation, no-send placeholder | **NOT VERIFIED** | `src/pages/contact.astro`, `src/components/react/ContactForm.tsx` | Source inspection + build pass | No browser available | N/A | Contact page builds; ContactForm has Name/Email/Subject/Message (all required); submit prevents default; placeholder state after submit; accessible validation with `aria-describedby`, `aria-invalid` | Build output: `/contact/index.html` built | Form not integrated with backend (Sprint 4+); no submission; not browser-tested |
+| S3-11 | Saved/Trips/Profile tabs non-functional state | **PARTIALLY VERIFIED** | `MobileBottomNav.tsx` | Source inspection + build pass | No browser available | N/A | `aria-disabled="true"`, `tabIndex={0}`, `title` tooltip ("This feature requires an account. Coming in a future release."), toast on click | Build output + source inspection | Toast/click behavior not manually browser-tested |
+| S3-12 | Search Pill mobile collapsed/expanded | **NOT VERIFIED** | `SearchPill.tsx` | Source inspection + build pass | No browser available | N/A | Collapsed/expanded toggle button, click-outside collapse, Escape collapse, focus management (not on initial mount) | Build output + source inspection | Mobile viewport behavior not browser-tested |
+| S3-13 | Responsive breakpoints | **NOT VERIFIED** | None | N/A | No browser available | N/A | Tailwind responsive classes present (`md:flex`, `md:hidden`) | Source inspection | Requires manual browser testing at 640/768/1024/1280px |
 
-**Summary: 7 PASS (source), 3 PARTIALLY VERIFIED, 3 NOT VERIFIED**
+**Summary: 0 PASS, 4 PARTIALLY VERIFIED, 9 NOT VERIFIED**
 
 **Important:** All "PASS" statuses above reflect source-code inspection and build verification only. Criteria S3-1 through S3-13 that depend on browser behavior (rendering, interaction, touch targets, responsive layout, visual layout) are supported by source inspection but NOT browser-verified. No browser was available in this execution environment.
 
@@ -142,10 +142,17 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 
 | Item | Status | Required To Resolve |
 |------|--------|-------------------|
+| S3-1 Search Pill renders | NOT VERIFIED | Manual browser testing at `/` viewport |
+| S3-2 Mobile Bottom Navigation renders | NOT VERIFIED | Manual browser testing at mobile viewport |
+| S3-3 Desktop Top Navigation renders | NOT VERIFIED | Manual browser testing at desktop viewport |
 | S3-4 Safe areas (full coverage) | PARTIALLY VERIFIED | Add `env(safe-area-inset-*)` to Header; manual device testing |
 | S3-5 Full touch target coverage | PARTIALLY VERIFIED | Apply `min-h-[44px]` to FilterBar buttons; automated measurement |
 | S3-6 Search flow unobstructed | NOT VERIFIED | Manual browser interaction testing |
 | S3-7 Booking flow unobstructed | NOT VERIFIED | Manual browser testing (no booking flow in Sprint 3) |
+| S3-9 Header/Footer consistency | NOT VERIFIED | Manual browser testing across multiple routes |
+| S3-10 Contact form behavior | NOT VERIFIED | Manual browser testing at `/contact/` |
+| S3-11 Saved/Trips/Profile tabs state | PARTIALLY VERIFIED | Manual browser testing of toast/click behavior |
+| S3-12 Search Pill mobile collapsed/expanded | NOT VERIFIED | Manual browser testing at mobile viewport |
 | S3-13 Responsive breakpoints | NOT VERIFIED | Manual browser testing at 640/768/1024/1280px |
 | GitHub Actions CI run | NOT VERIFIED | Trigger workflow via PR/push to main (outside authorized scope) |
 
@@ -159,18 +166,19 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 |------|-------|
 | Starting branch | `exec/exec-03-r6-sprint3-acceptance-verification-2026-12-27` |
 | Starting SHA | `7ed1c10f5307769dd938c75a8506715ba0b80679` |
-| New branch | `exec/exec-03-r7-sprint3-browser-qa-2026-12-27` |
+| Recovery baseline | `exec/exec-03-r3-clean-ci-recovery-2026-12-27` @ `8a5046b8db610931b1d70f2fb655b206ce93cb17` |
+| New branch | `exec/exec-03-r8-sprint3-browser-qa-remediation-2026-12-27` |
 | Final commit SHA | *(to be recorded after commit)* |
 | Remote SHA (origin) | *(to be recorded after push)* |
 | `origin/main` | `6cd9fced52d59238ee170f4d98caf91cbea21779` (untouched) |
 
-### Changed files (R7 commit):
+### Changed files (R8 commit):
 
 | File | Change | Defect Addressed |
 |------|--------|-----------------|
 | `src/components/react/SearchPill.tsx` | WHAT options updated to exact AD-10 category labels; value extraction fixed via `form.elements.namedItem(key)` | Defect A (S3-1) |
 | `src/components/react/ContactForm.tsx` | Added Subject + Message fields; accessible validation feedback with `aria-describedby`/`aria-invalid`; submit handler with placeholder state | Defect B (S3-10) |
-| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | New — this evidence document | N/A |
+| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | Updated evidence matrix — browser-dependent criteria marked NOT VERIFIED (no browser testing tools available) | N/A |
 
 ---
 
@@ -178,10 +186,10 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 
 **NOT READY FOR OWNER REVIEW**
 
-Rationale: 7 of 13 Sprint 3 acceptance criteria PASS via source-code inspection, and all local CI checks pass. However, 4 criteria remain NOT VERIFIED (S3-6, S3-7, S3-13, plus S3-4 partial) requiring manual browser/device testing that has not been performed because no browser automation tooling is available in this environment. Additionally, S3-5 and S3-8 are PARTIALLY VERIFIED with known gaps.
+Rationale: 0 of 13 Sprint 3 acceptance criteria PASS via browser verification. All local CI checks pass (`npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`), and source-code inspection confirms correct implementation of SearchPill, MobileBottomNav, ContactForm, Header, Footer, and DefaultLayout. However, no browser testing was possible in this environment (no browser testing framework available — no Playwright, Cypress, Puppeteer, Jest, or Vitest installed; no browser executable available). All browser-dependent criteria (S3-1, S3-2, S3-3, S3-6, S3-7, S3-9, S3-10, S3-12, S3-13) are NOT VERIFIED. S3-4, S3-5, S3-8, S3-11 are PARTIALLY VERIFIED via source inspection only.
 
 The Owner should not make an acceptance decision until:
-1. Manual browser testing verifies S3-6, S3-7, S3-13
+1. Manual browser testing verifies S3-1, S3-2, S3-3, S3-6, S3-7, S3-9, S3-10, S3-12, S3-13
 2. Manual device testing verifies S3-4 safe areas
 3. Automated or manual touch-target measurement verifies S3-5 full coverage (including FilterBar)
 4. GitHub Actions CI is verified on the exact final SHA (requires PR/push to main, outside current authorization)
