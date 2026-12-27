@@ -2,16 +2,16 @@
 
 > **Status:** Sprint 3 — IN PROGRESS — NOT ACCEPTED
 > **Repository:** `inatayana/baligo.tours`
-> **Branch:** `exec/exec-03-r7-sprint3-browser-qa-2026-12-27`
-> **Final commit:** `7ed1c10f5307769dd938c75a8506715ba0b80679` (R6 baseline) + R7 fixes
-> **Directive:** EXEC-03-R7 Sprint 3 Browser QA & Acceptance Evidence Closure
+> **Branch:** `exec/exec-03-r8-sprint3-browser-qa-remediation-2026-12-27`
+> **Final commit:** `232d0f9a8fecfc1939696f7bc5afc9fdbfd00f22` (R8 baseline)
+> **Directive:** EXEC-03-R8 Sprint 3 Browser QA & Acceptance Remediation Closure
 > **Date:** 2026-12-27
 
 ## 1. Scope & Source Criteria
 
 This evidence pack covers Sprint 3 acceptance criteria S3-1 through S3-13 from `docs/ACCEPTANCE_CRITERIA.md` §5.
 
-Criteria are evaluated against the R7 branch implementation (`exec/exec-03-r7-sprint3-browser-qa-2026-12-27`, commit `7ed1c10f5307769dd938c75a8506715ba0b80679` plus R7 fixes).
+Criteria are evaluated against the R8 branch implementation (`exec/exec-03-r8-sprint3-browser-qa-remediation-2026-12-27`, commit `232d0f9a8fecfc1939696f7bc5afc9fdbfd00f22`).
 
 ## 2. Browser QA Environment & Limitations
 
