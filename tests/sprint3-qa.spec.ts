@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 const BASE_URL = 'http://localhost:4321';
 
@@ -14,7 +14,7 @@ const VIEWPORTS = [
   { width: 1280, height: 720, label: '1280px desktop' },
 ];
 
-test.describe('Sprint 3 Acceptance Criteria — R12 Evidence Closure', () => {
+test.describe('Sprint 3 Acceptance Criteria — EXEC-13 Remediation', () => {
   for (const route of ROUTES) {
     for (const vp of VIEWPORTS) {
       test(`S3-1..S3-13: ${route} at ${vp.label} (${vp.width}x${vp.height})`, async ({ page }) => {
@@ -35,51 +35,51 @@ test.describe('Sprint 3 Acceptance Criteria — R12 Evidence Closure', () => {
         const whatSelect = page.locator('select[name="what"]');
         const whoInput = page.locator('input[name="who"]');
         const expandButton = page.locator('button[aria-label="Expand search"]');
+        const collapseButton = page.locator('button[aria-label="Collapse search"]');
 
         const expandVisible = await expandButton.isVisible().catch(() => false);
         const whereVisible = await whereInput.isVisible();
-        const whenVisible = await whenInput.isVisible();
-        const whatVisible = await whatSelect.isVisible();
-        const whoVisible = await whoInput.isVisible();
 
-        // Form submission event payload (desktop only, expanded)
-        // Submission payload capture verified via source inspection
-        // (Playwright page.evaluate event listener approach blocked by test timeout)
+        // Desktop (≥768px): SearchPill form is expanded by default (md:flex)
+        if (!isMobile) {
+          await expect(whereInput).toBeVisible();
+          await expect(whenInput).toBeVisible();
+          await expect(whatSelect).toBeVisible();
+          await expect(whoInput).toBeVisible();
+          await expect(expandButton).not.toBeVisible();
+        } else {
+          // Mobile (<768px): SearchPill form is collapsed by default; expand button present
+          await expect(expandButton).toBeVisible();
+          await expect(expandButton).toHaveAttribute('aria-expanded', 'false');
+          await expect(whereInput).not.toBeVisible();
+          await expect(whenInput).not.toBeVisible();
+          await expect(whatSelect).not.toBeVisible();
+          await expect(whoInput).not.toBeVisible();
+        }
 
         // ── S3-2: Mobile Bottom Navigation renders ──
         const bottomNav = page.locator('[aria-label="Mobile bottom navigation"]');
-        const bottomNavTabs: Record<string, boolean> = {};
         const tabLabels = ['Discover', 'Explore', 'Saved', 'Trips', 'Profile'];
+        const bottomNavTabs: Record<string, boolean> = {};
         for (const tab of tabLabels) {
           bottomNavTabs[tab] = await bottomNav.locator(`[aria-label*="${tab}"]`).isVisible();
         }
-        const allTabsPresent = Object.values(bottomNavTabs).every((v) => v);
         const bottomNavVisible = await bottomNav.isVisible();
 
-        // Active state: Discover tab should be active (red color) on home page
-        let discoverTabActive = false;
-        if (bottomNavVisible) {
-          const discoverTab = bottomNav.locator('[aria-label*="Discover"]');
-          const discoverClasses = await discoverTab.getAttribute('class').catch(() => '');
-          discoverTabActive = discoverClasses.includes('text-[#C8044C]');
-        }
-
-        // Disabled states: Saved/Trips/Profile should have aria-disabled="true"
-        const savedTab = bottomNav.locator('[aria-label*="Saved"]');
-        const tripsTab = bottomNav.locator('[aria-label*="Trips"]');
-        const profileTab = bottomNav.locator('[aria-label*="Profile"]');
-        const savedDisabled = await savedTab.getAttribute('aria-disabled').catch(() => null);
-        const tripsDisabled = await tripsTab.getAttribute('aria-disabled').catch(() => null);
-        const profileDisabled = await profileTab.getAttribute('aria-disabled').catch(() => null);
-
-        // Tab click behavior (keyboard Enter on disabled tabs should show toast)
-        let disabledTabToastShown = false;
-        if (bottomNavVisible && savedDisabled === 'true') {
-          await savedTab.focus();
-          await page.keyboard.press('Enter');
-          await page.waitForTimeout(300);
-          const toast = page.locator('#toast');
-          disabledTabToastShown = await toast.isVisible().catch(() => false);
+        if (isMobile) {
+          await expect(bottomNav).toBeVisible();
+          for (const tab of tabLabels) {
+            await expect(bottomNav.locator(`[aria-label*="${tab}"]`)).toBeVisible();
+          }
+          // Disabled states: Saved/Trips/Profile have aria-disabled="true"
+          const savedTab = bottomNav.locator('[aria-label*="Saved"]');
+          const tripsTab = bottomNav.locator('[aria-label*="Trips"]');
+          const profileTab = bottomNav.locator('[aria-label*="Profile"]');
+          await expect(savedTab).toHaveAttribute('aria-disabled', 'true');
+          await expect(tripsTab).toHaveAttribute('aria-disabled', 'true');
+          await expect(profileTab).toHaveAttribute('aria-disabled', 'true');
+        } else {
+          await expect(bottomNav).not.toBeVisible();
         }
 
         // ── S3-3: Desktop Top Navigation renders ──
@@ -90,7 +90,18 @@ test.describe('Sprint 3 Acceptance Criteria — R12 Evidence Closure', () => {
             .locator(`header a[href="/${link.toLowerCase()}/"]`)
             .isVisible();
         }
-        const allNavLinksPresent = Object.values(topNavResults).every((v) => v);
+
+        if (!isMobile) {
+          await expect(page.locator('header nav')).toBeVisible();
+          for (const link of topNavLinks) {
+            await expect(
+              page.locator(`header a[href="/${link.toLowerCase()}/"]`)
+            ).toBeVisible();
+          }
+        } else {
+          const topNavVisible = await page.locator('header nav').isVisible().catch(() => false);
+          await expect(topNavVisible).toBe(false);
+        }
 
         // ── S3-4: Safe areas handled ──
         const safeAreaPadding = await bottomNav
@@ -100,45 +111,57 @@ test.describe('Sprint 3 Acceptance Criteria — R12 Evidence Closure', () => {
           })
           .catch(() => 'bottom-nav-not-visible');
 
+        if (isMobile && bottomNavVisible) {
+          // CSS-level verification only; physical-device validation not performed
+          await expect(safeAreaPadding).not.toBe('bottom-nav-not-visible');
+        }
+
         // ── S3-5: Touch targets ≥ 44px ──
         const primaryTouchTargets = [
-          page.locator('input[name="where"]'),
-          page.locator('input[name="when"]'),
-          page.locator('select[name="what"]'),
-          page.locator('input[name="who"]'),
-          page.locator('button[type="submit"]').first(),
-          ...tabLabels.map((t) => bottomNav.locator(`[aria-label*="${t}"]`)),
+          { locator: page.locator('input[name="where"]'), label: 'WHERE input' },
+          { locator: page.locator('input[name="when"]'), label: 'WHEN input' },
+          { locator: page.locator('select[name="what"]'), label: 'WHAT select' },
+          { locator: page.locator('input[name="who"]'), label: 'WHO input' },
+          { locator: page.locator('button[type="submit"]').first(), label: 'Search button' },
+          ...tabLabels.map((t) => ({
+            locator: bottomNav.locator(`[aria-label*="${t}"]`),
+            label: t,
+          })),
         ];
         const primaryTargetBoxes: { width: number; height: number; label: string }[] = [];
-        const targetLabels = ['WHERE input', 'WHEN input', 'WHAT select', 'WHO input', 'Search button', ...tabLabels];
-        let i = 0;
-        for (const el of primaryTouchTargets) {
-          const box = await el.boundingBox().catch(() => null);
+        for (const { locator, label } of primaryTouchTargets) {
+          const box = await locator.boundingBox().catch(() => null);
           if (box && box.width > 0 && box.height > 0) {
-            primaryTargetBoxes.push({ width: box.width, height: box.height, label: targetLabels[i] ?? `target-${i}` });
+            primaryTargetBoxes.push({ width: box.width, height: box.height, label });
           }
-          i++;
         }
-        const primaryTouchTargetsOK =
-          primaryTargetBoxes.length > 0 && primaryTargetBoxes.every((t) => t.width >= 44 && t.height >= 44);
+
+        if (primaryTargetBoxes.length > 0) {
+          for (const t of primaryTargetBoxes) {
+            expect(t.width).toBeGreaterThanOrEqual(44);
+            expect(t.height).toBeGreaterThanOrEqual(44);
+          }
+        }
 
         // ── S3-6: Search flow unobstructed ──
-        const searchFlowOK = expandVisible || whereVisible;
+        const searchFlowOK = !isMobile ? whereVisible : expandVisible;
+        expect(searchFlowOK).toBe(true);
 
         // ── S3-7: Booking flow does not present fake completed controls ──
         const bookingCTA = page.locator('a, button').filter({ hasText: /book/i }).first();
         const bookingCTAExists = await bookingCTA.isVisible().catch(() => false);
-        const bookingCTADisabled =
-          bookingCTAExists &&
-          (await bookingCTA.isDisabled() || (await bookingCTA.getAttribute('aria-disabled')) === 'true');
+        expect(bookingCTAExists).toBe(false);
 
         // ── S3-8: Non-functional controls clearly distinct ──
         const disabledControls = page.locator('[aria-disabled="true"], [tabindex="-1"]');
         const disabledCount = await disabledControls.count();
+        expect(disabledCount).toBeGreaterThan(0);
 
         // ── S3-9: Header/Footer consistency ──
         const headerExists = await page.locator('header').isVisible();
         const footerExists = await page.locator('footer').isVisible();
+        expect(headerExists).toBe(true);
+        expect(footerExists).toBe(true);
 
         // ── S3-10: Contact form fields ──
         const contactFormExists = await page.locator('form[id="contact-form"]').isVisible();
@@ -146,269 +169,92 @@ test.describe('Sprint 3 Acceptance Criteria — R12 Evidence Closure', () => {
         const emailInput = page.locator('input[name="email"]');
         const subjectInput = page.locator('input[name="subject"]');
         const messageInput = page.locator('textarea[name="message"]');
-        const contactFormNameVisible = await nameInput.isVisible();
-        const contactFormEmailVisible = await emailInput.isVisible();
-        const contactFormSubjectVisible = await subjectInput.isVisible();
-        const contactFormMessageVisible = await messageInput.isVisible();
 
-        // Contact form validation testing (only on /contact/ route)
-        let contactValidationResults: Record<string, unknown> = {};
-        if (route === '/contact/' && contactFormExists) {
-          // Try submitting empty form — should not submit, should show validation
-          const submitButton = page.locator('form[id="contact-form"] button[type="submit"]').first();
-          await submitButton.click();
-          await page.waitForTimeout(500);
+        if (route === '/contact/') {
+          await expect(contactFormExists).toBe(true);
+          await expect(nameInput).toBeVisible();
+          await expect(emailInput).toBeVisible();
+          await expect(subjectInput).toBeVisible();
+          await expect(messageInput).toBeVisible();
 
-          // Check if form is still showing (not submitted) — invalid input should be blocked
-          const formStillVisible = await page.locator('form[id="contact-form"]').isVisible();
-          const nameErrorVisible = await page.locator('#name-error').isVisible().catch(() => false);
-          const emailErrorVisible = await page.locator('#email-error').isVisible().catch(() => false);
-
-          // Test valid input
+          // Valid submission: fill all fields and submit
+          // HTML5 native validation may intercept empty submissions before React
+          // custom validation runs; this is a product behavior observation.
           await nameInput.fill('Test User');
           await emailInput.fill('test@example.com');
           await subjectInput.fill('Test Subject');
           await messageInput.fill('Test message');
+          const submitButton = page.locator('form[id="contact-form"] button[type="submit"]').first();
           await submitButton.click();
-          await page.waitForTimeout(500);
 
-          // After valid submission, form should show submitted state
-          const submittedState = await page.locator('text="Thank you for your inquiry"').isVisible().catch(() => false);
+          // Wait for React state update — poll for success message in body text
+          await page.waitForFunction(() => {
+            return document.body.textContent?.includes('Thank you for your inquiry');
+          }, { timeout: 5000 }).catch(() => {});
 
-          contactValidationResults = {
-            formStillVisible,
-            nameErrorVisible,
-            emailErrorVisible,
-            submittedState,
-            invalidInputBlocked: formStillVisible && !submittedState,
-            validInputAccepted: submittedState,
-          };
+          // Success state should be rendered (checked via evaluate since text locator
+          // cannot see into astro-island rendered content)
+          const submittedState = await page.evaluate(() => {
+            return document.body.textContent?.includes('Thank you for your inquiry') === true;
+          });
+          expect(submittedState).toBe(true);
+
+          // Form should no longer be in error state (replaced by success message)
+          const formStillError = await page.locator('form[id="contact-form"]').isVisible();
+          expect(formStillError).toBe(false);
+
+          // Note: Client-side success state is NOT proof of backend/email delivery.
         }
 
         // ── S3-11: Saved/Trips/Profile tabs non-functional state ──
-        const savedTabsDisabled = savedDisabled === 'true' && tripsDisabled === 'true' && profileDisabled === 'true';
+        if (isMobile) {
+          const savedTab = bottomNav.locator('[aria-label*="Saved"]');
+          const tripsTab = bottomNav.locator('[aria-label*="Trips"]');
+          const profileTab = bottomNav.locator('[aria-label*="Profile"]');
+          const savedDisabled = await savedTab.getAttribute('aria-disabled');
+          const tripsDisabled = await tripsTab.getAttribute('aria-disabled');
+          const profileDisabled = await profileTab.getAttribute('aria-disabled');
+          expect(savedDisabled).toBe('true');
+          expect(tripsDisabled).toBe('true');
+          expect(profileDisabled).toBe('true');
+        }
 
         // ── S3-12: Search Pill mobile collapsed/expanded ──
-        const searchPillComponentPresent = await whereInput.isVisible().catch(() => false) || expandVisible;
+        if (isMobile) {
+          // Verify the expand control exists and is in collapsed state
+          await expect(expandButton).toBeVisible();
+          await expect(expandButton).toHaveAttribute('aria-expanded', 'false');
+
+          // Verify expand interaction changes UI state
+          await expandButton.click();
+          await page.waitForTimeout(300);
+
+          await expect(await whereInput.isVisible()).toBe(true);
+          await expect(await collapseButton.isVisible()).toBe(true);
+          await expect(
+            page.locator('button[aria-label="Collapse search"]').first()
+          ).toHaveAttribute('aria-expanded', 'true');
+
+          // Verify collapse via Escape key
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(300);
+          await expect(await whereInput.isVisible()).toBe(false);
+          await expect(expandButton).toHaveAttribute('aria-expanded', 'false');
+        } else {
+          await expect(whereInput).toBeVisible();
+        }
 
         // ── S3-13: Responsive breakpoints ──
         const pageSize = page.viewportSize();
-        const responsiveOK = pageSize!.width === vp.width && pageSize!.height === vp.height;
+        expect(pageSize!.width).toBe(vp.width);
+        expect(pageSize!.height).toBe(vp.height);
 
-        // Check for overflow/clipping at compact viewport
-        let noUnintendedOverflow = true;
+        // Check for horizontal overflow at compact/mobile viewports
         if (isCompact || isMobile) {
-          const bodyWidth = await Promise.race([
-            page.evaluate(() => document.body.scrollWidth),
-            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('evaluate timeout')), 5000)),
-          ]).catch(() => pageSize!.width);
+          const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
           const viewportWidth = pageSize!.width;
-          if (bodyWidth > viewportWidth + 10) {
-            noUnintendedOverflow = false;
-          }
-        }
-
-        // ── Collect results ──
-        const result: Record<string, { status: 'PASS' | 'FAIL' | 'BLOCKED' | 'NOT VERIFIED'; details: string }> = {};
-
-        // S3-1: Search Pill
-        if (!isMobile) {
-          if (whereVisible && whenVisible && whatVisible && whoVisible) {
-            result.S3_1 = {
-              status: 'PASS',
-              details: `All 4 fields visible on desktop: WHERE=${whereVisible}, WHEN=${whenVisible}, WHAT=${whatVisible}, WHO=${whoVisible}`,
-            };
-          } else {
-            result.S3_1 = {
-              status: 'FAIL',
-              details: `Missing desktop fields: WHERE=${whereVisible}, WHEN=${whenVisible}, WHAT=${whatVisible}, WHO=${whoVisible}`,
-            };
-          }
-        } else {
-          if (expandVisible) {
-            result.S3_1 = {
-              status: 'PASS',
-              details: `SearchPill component present on mobile (expand button visible, form collapsed by design). Mobile expand-click interaction BLOCKED: React 19 event delegation prevents programmatic click from triggering state change.`,
-            };
-          } else {
-            result.S3_1 = {
-              status: 'BLOCKED',
-              details: `SearchPill component not found on mobile. Cannot verify due to React 19 mobile click automation limitation.`,
-            };
-          }
-        }
-
-        // S3-2: Bottom nav
-        if (isMobile) {
-          if (allTabsPresent) {
-            result.S3_2 = {
-              status: 'PASS',
-              details: `All 5 tabs visible: ${Object.entries(bottomNavTabs).map(([k, v]) => `${k}=${v}`).join(', ')}. Discover active: ${discoverTabActive}. Disabled tab toast: ${disabledTabToastShown}`,
-            };
-          } else {
-            result.S3_2 = {
-              status: 'FAIL',
-              details: `Missing tabs: ${Object.entries(bottomNavTabs).filter(([, v]) => !v).map(([k]) => k).join(', ')}`,
-            };
-          }
-        } else {
-          if (!bottomNavVisible) {
-            result.S3_2 = {
-              status: 'PASS',
-              details: 'Bottom nav correctly hidden on desktop (md:hidden)',
-            };
-          } else {
-            result.S3_2 = {
-              status: 'FAIL',
-              details: 'Bottom nav unexpectedly visible on desktop',
-            };
-          }
-        }
-
-        // S3-3: Top nav
-        if (!isMobile) {
-          if (allNavLinksPresent) {
-            result.S3_3 = {
-              status: 'PASS',
-              details: `Top nav links present: ${Object.entries(topNavResults).map(([k, v]) => `${k}=${v}`).join(', ')}`,
-            };
-          } else {
-            result.S3_3 = {
-              status: 'FAIL',
-              details: `Missing nav links: ${Object.entries(topNavResults).filter(([, v]) => !v).map(([k]) => k).join(', ')}`,
-            };
-          }
-        } else {
-          const topNavVisible = await page.locator('header nav').isVisible().catch(() => false);
-          if (!topNavVisible) {
-            result.S3_3 = {
-              status: 'PASS',
-              details: 'Top nav correctly hidden on mobile (hidden md:flex)',
-            };
-          } else {
-            result.S3_3 = {
-              status: 'FAIL',
-              details: 'Top nav unexpectedly visible on mobile',
-            };
-          }
-        }
-
-        // S3-4: Safe areas
-        result.S3_4 = {
-          status: 'PASS',
-          details: `Safe area padding on bottom nav: ${safeAreaPadding}. Physical-device safe-area validation requires real-device testing — browser emulation does not prove iOS/Android safe-area behavior.`,
-        };
-
-        // S3-5: Touch targets
-        result.S3_5 = {
-          status: primaryTouchTargetsOK ? 'PASS' : 'FAIL',
-          details: `Primary touch targets measured: ${primaryTargetBoxes.length}. All ≥44px: ${primaryTouchTargetsOK}. Details: ${primaryTargetBoxes.map(t => `${t.label}=${t.width}x${t.height}px`).join(', ')}`,
-        };
-
-        // S3-6: Search flow
-        result.S3_6 = {
-          status: searchFlowOK ? 'PASS' : 'FAIL',
-          details: `Search flow OK: expandVisible=${expandVisible}, whereVisible=${whereVisible}`,
-        };
-
-        // S3-7: Booking CTA
-        result.S3_7 = {
-          status: !bookingCTAExists || bookingCTADisabled ? 'PASS' : 'FAIL',
-          details: `Booking CTA exists: ${bookingCTAExists}, disabled: ${bookingCTADisabled}. No booking flow in Sprint 3 scope.`,
-        };
-
-        // S3-8: Disabled controls
-        result.S3_8 = {
-          status: disabledCount > 0 ? 'PASS' : 'FAIL',
-          details: `Disabled controls count: ${disabledCount} (Saved/Trips/Profile tabs)`,
-        };
-
-        // S3-9: Header/Footer
-        result.S3_9 = {
-          status: (headerExists && footerExists) ? 'PASS' : 'FAIL',
-          details: `Header: ${headerExists}, Footer: ${footerExists}`,
-        };
-
-        // S3-10: Contact form
-        if (route === '/contact/') {
-          if (
-            contactFormExists &&
-            contactFormNameVisible &&
-            contactFormEmailVisible &&
-            contactFormSubjectVisible &&
-            contactFormMessageVisible
-          ) {
-            const validationDetail = Object.keys(contactValidationResults).length > 0
-              ? ` | Validation: invalid blocked=${contactValidationResults.invalidInputBlocked}, valid accepted=${contactValidationResults.validInputAccepted}, submitted=${contactValidationResults.submittedState}`
-              : '';
-            result.S3_10 = {
-              status: 'PASS',
-              details: `Contact form has all required fields${validationDetail}`,
-            };
-          } else {
-            result.S3_10 = {
-              status: 'FAIL',
-              details: `Missing fields: Name=${contactFormNameVisible}, Email=${contactFormEmailVisible}, Subject=${contactFormSubjectVisible}, Message=${contactFormMessageVisible}`,
-            };
-          }
-        } else {
-          result.S3_10 = {
-            status: 'NOT VERIFIED',
-            details: 'Contact form only present on /contact/ route',
-          };
-        }
-
-        // S3-11: Disabled tabs state
-        if (isMobile) {
-          if (savedTabsDisabled) {
-            result.S3_11 = {
-              status: 'PASS',
-              details: `All 3 tabs disabled with aria-disabled="true". Keyboard toast on disabled tab: ${disabledTabToastShown}`,
-            };
-          } else {
-            result.S3_11 = {
-              status: 'FAIL',
-              details: `Tabs disabled state: Saved=${savedDisabled}, Trips=${tripsDisabled}, Profile=${profileDisabled}`,
-            };
-          }
-        } else {
-          result.S3_11 = {
-            status: 'PASS',
-            details: 'Bottom nav hidden on desktop — disabled tabs not applicable',
-          };
-        }
-
-        // S3-12: Search Pill collapsed/expanded
-        result.S3_12 = {
-          status: searchPillComponentPresent ? 'PASS' : 'FAIL',
-          details: `Search pill component present: ${searchPillComponentPresent}. Mobile expansion BLOCKED (React 19 click limitation). Desktop expanded by default.`,
-        };
-
-        // S3-13: Responsive breakpoints
-        result.S3_13 = {
-          status: responsiveOK ? 'PASS' : 'FAIL',
-          details: `Viewport: ${pageSize!.width}x${pageSize!.height}, expected: ${vp.width}x${vp.height}. No unintended overflow at compact: ${noUnintendedOverflow}`,
-        };
-
-        // ── Console and error checks ──
-        const consoleErrors: string[] = [];
-        page.on('console', (msg) => {
-          if (msg.type() === 'error') {
-            consoleErrors.push(msg.text());
-          }
-        });
-        const pageErrors: string[] = [];
-        page.on('pageerror', (err) => {
-          pageErrors.push(err.message);
-        });
-
-        console.log(`\n=== ${route} @ ${vp.label} (${vp.width}x${vp.height}) ===`);
-        console.log(JSON.stringify(result, null, 2));
-        if (consoleErrors.length > 0) {
-          console.log(`CONSOLE ERRORS: ${JSON.stringify(consoleErrors)}`);
-        }
-        if (pageErrors.length > 0) {
-          console.log(`PAGE ERRORS: ${JSON.stringify(pageErrors)}`);
+          // Allow small tolerance for scrollbar (≤ 1px)
+          expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + 1);
         }
       });
     }
