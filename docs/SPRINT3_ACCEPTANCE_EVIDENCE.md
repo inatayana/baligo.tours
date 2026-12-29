@@ -3,7 +3,7 @@
 > **Status:** Sprint 3 — IN PROGRESS — NOT ACCEPTED
 > **Repository:** `inatayana/baligo.tours`
 > **Branch:** `exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29`
-> **Final commit:** `3c4f1a2` *(recorded after commit)*
+> **Final commit:** `27681dbe83850649f8b2f4b0d20bf1705ab8d417`
 > **Directive:** EXEC-13 Sprint 3 Test Integrity & Acceptance Evidence Remediation
 > **Date:** 2026-12-29
 
@@ -170,8 +170,8 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 | Starting branch | `exec/exec-03-r12-sprint3-qa-evidence-adaptive-closure-2026-12-29` |
 | Starting SHA | `1a58e74d9cbb218114c1c01887044426f5b6770a` |
 | New branch | `exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29` |
-| Final commit SHA | *(to be recorded after commit)* |
-| Remote SHA (origin) | *(to be recorded after push)* |
+| Final commit SHA | `27681dbe83850649f8b2f4b0d20bf1705ab8d417` |
+| Remote SHA (origin) | `27681dbe83850649f8b2f4b0d20bf1705ab8d417` (matches local HEAD) |
 | `origin/main` | `6cd9fced52d59238ee170f4d98caf91cbea21779` (untouched) |
 
 ### Changed files (R13 commit):
