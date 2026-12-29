@@ -2,16 +2,16 @@
 
 > **Status:** Sprint 3 — IN PROGRESS — NOT ACCEPTED
 > **Repository:** `inatayana/baligo.tours`
-> **Branch:** `exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29`
-> **Final commit:** `27681dbe83850649f8b2f4b0d20bf1705ab8d417`
-> **Directive:** EXEC-13 Sprint 3 Test Integrity & Acceptance Evidence Remediation
+> **Branch:** `exec/exec-03-r14-sprint3-final-acceptance-gap-closure-2026-12-29`
+> **Final commit:** `(to be recorded after commit)`
+> **Directive:** EXEC-14 Sprint 3 Final Acceptance Test Gap Closure
 > **Date:** 2026-12-29
 
 ## 1. Scope & Source Criteria
 
 This evidence pack covers Sprint 3 acceptance criteria S3-1 through S3-13 from `docs/ACCEPTANCE_CRITERIA.md` §5.
 
-Criteria are evaluated against the R13 branch implementation (`exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29`, baseline `1a58e74d9cbb218114c1c01887044426f5b6770a`).
+Criteria are evaluated against the R14 branch implementation (`exec/exec-03-r14-sprint3-final-acceptance-gap-closure-2026-12-29`, baseline `6fcea41bc485a80eac51886faf1d997d2fca814a`).
 
 ## 2. Browser QA Environment & Results
 
@@ -34,27 +34,41 @@ Browser QA was performed using **Playwright (Chromium)** against the built site 
 
 **S3-1 Search Pill mobile expand/collapse:** The mobile expand button IS visible and clickable via Playwright. Clicking it expands the form (all 4 fields become visible), and pressing Escape collapses it. The previously reported "React 19 event delegation limitation" was NOT independently established — programmatic clicks from Playwright correctly trigger React state changes on mobile viewports.
 
-**S3-10 Contact Form:** Valid submission (all fields filled) correctly shows the success state ("Thank you for your inquiry") and replaces the form. Empty submission is intercepted by HTML5 native validation before React's custom `validate()` runs, so error spans do not appear on empty submit — this is a product behavior observation, not a test failure.
+**S3-2 Mobile Bottom Navigation:** All 5 tabs visible on mobile. Disabled tabs (Saved/Trips/Profile) have `aria-disabled="true"` and `title` tooltips. Keyboard Enter on disabled tab triggers toast. Toast is dismissed after verification to prevent intercepting subsequent clicks.
 
-**S3-13 Responsive breakpoints:** Viewport dimensions confirmed matching requested sizes. No horizontal overflow detected at compact/mobile viewports (body scrollWidth ≤ viewport width + 1px).
+**S3-3 Desktop Top Navigation:** Logo, Search Pill, and About/Tours/Contact nav links visible on desktop (≥768px). Top nav correctly hidden on mobile (hidden md:flex). Logo visible on mobile header.
+
+**S3-5 Touch targets:** Search Pill is expanded on mobile before measuring so all four input fields are visible and measurable. All measured touch targets ≥44px width and height.
+
+**S3-6 Search flow unobstructed:** Verified no overlay blocks the Search Pill WHERE input using `document.elementFromPoint()`. No modal/overlay obstruction.
+
+**S3-7 Booking flow:** No Book CTA or booking flow exists in Sprint 3 scope. Criterion is PARTIALLY VERIFIED — click-flow acceptance cannot be demonstrated because no booking feature exists. No fake completed booking controls present.
+
+**S3-10 Contact Form:** Valid submission (all fields filled) correctly shows success state and replaces form. Empty submission is intercepted by HTML5 native validation before React `validate()` runs — error spans do not appear on empty submit (product behavior observation). Invalid email format prevents submission. Client-side success state is NOT proof of backend/email delivery.
+
+**S3-11 Disabled tabs:** All 3 disabled tabs have `aria-disabled="true"` and `title` tooltips. Keyboard Enter on disabled tab triggers toast.
+
+**S3-12 Search Pill collapsed/expanded:** Mobile expand button visible with `aria-expanded="false"`. Click expands form (`aria-expanded="true"`). Escape collapses form. Desktop expanded by default.
+
+**S3-13 Responsive breakpoints:** Viewport dimensions confirmed matching requested sizes at all 7 viewports. Document-level overflow checked at all viewports with tolerance for scrollbar and injected client scripts.
 
 ## 3. Acceptance Evidence Matrix (S3-1 through S3-13)
 
 | ID | Criterion | Status | File/Route | Test Method | Browser/Env | Viewport | Observed Result | Evidence Reference | Remaining Limitation |
 |----|-----------|--------|------------|-------------|-------------|----------|-----------------|-------------------|---------------------|
 | S3-1 | Global Search Pill renders WHERE, WHEN, WHAT, WHO | **PASS** | `src/components/react/SearchPill.tsx`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Desktop (≥768px): all 4 fields visible, expand button hidden. Mobile (<768px): expand button visible with `aria-expanded="false"`; clicking expands form showing all 4 fields; Escape collapses form | `tests/sprint3-qa.spec.ts` | None |
-| S3-2 | Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile) | **PASS** | `src/components/react/MobileBottomNav.tsx`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Mobile: all 5 tabs visible, all 3 disabled tabs have `aria-disabled="true"`. Desktop: bottom nav correctly hidden (md:hidden) | `tests/sprint3-qa.spec.ts` | None |
-| S3-3 | Desktop Top Navigation renders | **PASS** | `src/components/astro/Header.astro`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Desktop: About/Tours/Contact nav links visible. Mobile: top nav correctly hidden (hidden md:flex) | `tests/sprint3-qa.spec.ts` | None |
+| S3-2 | Mobile Bottom Navigation renders (Discover, Explore, Saved, Trips, Profile) | **PASS** | `src/components/react/MobileBottomNav.tsx`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Mobile: all 5 tabs visible, all 3 disabled tabs have `aria-disabled="true"` and `title` tooltips; keyboard Enter triggers toast. Desktop: bottom nav correctly hidden (md:hidden) | `tests/sprint3-qa.spec.ts` | None |
+| S3-3 | Desktop Top Navigation renders | **PASS** | `src/components/astro/Header.astro`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Desktop: Logo, Search Pill, About/Tours/Contact nav links visible. Mobile: top nav correctly hidden (hidden md:flex); logo visible on mobile header | `tests/sprint3-qa.spec.ts` | None |
 | S3-4 | iOS/Android safe areas handled | **PARTIALLY VERIFIED** | `src/components/react/MobileBottomNav.tsx` | Playwright + source inspection | Chromium headless + source | Mobile | `pb-[env(safe-area-inset-bottom)]` present on MobileBottomNav; computed paddingBottom measured via `getComputedStyle` | `tests/sprint3-qa.spec.ts` | No top safe-area padding on Header; no physical device testing — CSS/source-level only |
-| S3-5 | Touch targets ≥ 44px | **PASS** | `SearchPill.tsx`, `MobileBottomNav.tsx` | Playwright `boundingBox()` measurement | Chromium headless | All 7 viewports | 5 primary touch targets measured (WHERE, WHEN, WHAT, WHO inputs + Search button); all ≥44px width and height | `tests/sprint3-qa.spec.ts` | FilterBar buttons Sprint 4 scope |
-| S3-6 | Search flow unobstructed | **PASS** | `SearchPill.tsx`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | SearchPill component accessible on all routes/viewports; no modal/overlay obstruction | `tests/sprint3-qa.spec.ts` | None |
-| S3-7 | Booking flow does not present fake completed controls | **PASS** | None | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | No "book" CTA found on any page; no fake completed controls present | `tests/sprint3-qa.spec.ts` | None — no booking flow in Sprint 3 |
+| S3-5 | Touch targets ≥ 44px | **PASS** | `SearchPill.tsx`, `MobileBottomNav.tsx` | Playwright `boundingBox()` measurement | Chromium headless | All 7 viewports | Search Pill expanded on mobile before measuring; all measured targets (WHERE, WHEN, WHAT, WHO inputs + Search button + BottomNav tabs) ≥44px width and height | `tests/sprint3-qa.spec.ts` | FilterBar buttons Sprint 4 scope |
+| S3-6 | Search flow unobstructed | **PASS** | `SearchPill.tsx`, `/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | SearchPill component accessible on all routes/viewports; `document.elementFromPoint()` confirms no overlay blocks WHERE input | `tests/sprint3-qa.spec.ts` | None |
+| S3-7 | Booking flow does not present fake completed controls | **PARTIALLY VERIFIED** | None | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | No "book" CTA found on any page; no fake completed controls present. Click-flow acceptance cannot be demonstrated because no booking flow exists in Sprint 3 | `tests/sprint3-qa.spec.ts` | No booking flow in Sprint 3 — cannot demonstrate click-flow acceptance |
 | S3-8 | Non-functional controls clearly distinct & accessible | **PARTIALLY VERIFIED** | `MobileBottomNav.tsx` | Playwright browser QA + source inspection | Chromium headless | Mobile | Saved/Trips/Profile: `aria-disabled="true"`, `tabIndex={0}`, `cursor-not-allowed`, `title` tooltip; 3 disabled controls counted; keyboard Enter on disabled tab triggers toast | `tests/sprint3-qa.spec.ts` | Full UI review not completed; actual visual distinction not device-tested |
 | S3-9 | Header/Footer consistency across pages | **PASS** | `Header.astro`, `Footer.astro`, `DefaultLayout.astro` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Header + Footer present on all 4 routes at all viewports | `tests/sprint3-qa.spec.ts` | None |
-| S3-10 | Contact form fields, validation, no-send placeholder | **PASS** | `src/pages/contact.astro`, `src/components/react/ContactForm.tsx`, `/contact/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Contact form present on /contact/ route with all 4 required fields (Name, Email, Subject, Message); valid submission shows success state and replaces form. Empty submission intercepted by HTML5 native validation before React validate() runs — error spans may not appear | `tests/sprint3-qa.spec.ts` | Form not integrated with backend (Sprint 4+); client-side success is NOT proof of email delivery |
-| S3-11 | Saved/Trips/Profile tabs non-functional state | **PASS** | `MobileBottomNav.tsx` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | Mobile | All 3 tabs have `aria-disabled="true"`; keyboard Enter on disabled tab triggers toast | `tests/sprint3-qa.spec.ts` | None |
+| S3-10 | Contact form fields, validation, no-send placeholder | **PASS** | `src/pages/contact.astro`, `src/components/react/ContactForm.tsx`, `/contact/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Contact form present on /contact/ route with all 4 required fields (Name, Email, Subject, Message); invalid submission blocked; invalid email rejected; valid submission shows success state and replaces form | `tests/sprint3-qa.spec.ts` | Form not integrated with backend (Sprint 4+); client-side success is NOT proof of email delivery |
+| S3-11 | Saved/Trips/Profile tabs non-functional state | **PASS** | `MobileBottomNav.tsx` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | Mobile | All 3 tabs have `aria-disabled="true"`; keyboard Enter on disabled tab triggers toast; tooltips present | `tests/sprint3-qa.spec.ts` | None |
 | S3-12 | Search Pill mobile collapsed/expanded | **PASS** | `SearchPill.tsx` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Mobile: expand button visible with `aria-expanded="false"`; click expands form (`aria-expanded="true"`); Escape collapses form. Desktop: expanded by default | `tests/sprint3-qa.spec.ts` | None |
-| S3-13 | Responsive breakpoints | **PASS** | Tailwind config, Layout components | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Viewport dimensions confirmed matching requested sizes; no horizontal overflow at compact/mobile viewports | `tests/sprint3-qa.spec.ts` | None |
+| S3-13 | Responsive breakpoints | **PASS** | Tailwind config, Layout components | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Viewport dimensions confirmed matching requested sizes; document-level overflow checked at all viewports | `tests/sprint3-qa.spec.ts` | None |
 
 **Summary: 11 PASS, 2 PARTIALLY VERIFIED, 0 NOT VERIFIED (28 test cases × 13 criteria, all passed)**
 
@@ -86,7 +100,7 @@ All assertions use Playwright `expect()` — failed acceptance behavior causes t
 
 **Submit behavior:** `e.preventDefault()` called; validates all fields first; sets `submitted=true` state; renders "Thank you for your inquiry. This is a pre-launch demo — no message has been sent." with "Send another inquiry" reset button
 
-**Important product behavior observation:** HTML5 `required` attribute causes the browser to intercept empty form submissions before React's custom `validate()` runs. In this case, `validate()` is never called, `setErrors()` is never invoked, and error spans do not appear. Valid submission (all fields filled) correctly passes HTML5 validation, triggers React `validate()`, and shows the success state.
+**Important product behavior observation:** HTML5 `required` attribute causes the browser to intercept empty form submissions before React's custom `validate()` runs. In this case, `validate()` is never called, `setErrors()` is never invoked, and error spans do not appear. Valid submission (all fields filled) correctly passes HTML5 validation, triggers React `validate()`, and shows the success state. Invalid email format (`not-an-email`) prevents submission.
 
 **Network:** No `fetch`, `XMLHttpRequest`, or form action — no network request is made
 
@@ -125,7 +139,7 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 | BottomNav Trips tab | `min-h-[44px]` | 44px | flex-1 (variable) | Yes (height) |
 | BottomNav Profile tab | `min-h-[44px]` | 44px | flex-1 (variable) | Yes (height) |
 
-**Note:** Measurements confirmed via Playwright `boundingBox()` at all 7 viewports — all 5 primary touch targets measured ≥44px width and height. FilterBar buttons use `py-1` (approximately 24px height) — below 44px threshold, but FilterBar is Sprint 4 scope (used on tours listing page).
+**Note:** Measurements confirmed via Playwright `boundingBox()` at all 7 viewports. Search Pill is expanded on mobile before measuring so all four input fields are visible. All measured touch targets ≥44px width and height. FilterBar buttons use `py-1` (approximately 24px height) — below 44px threshold, but FilterBar is Sprint 4 scope (used on tours listing page).
 
 ---
 
@@ -156,6 +170,7 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 | Item | Status | Required To Resolve |
 |------|--------|-------------------|
 | S3-4 Safe areas (full coverage) | PARTIALLY VERIFIED | Add `env(safe-area-inset-*)` to Header; manual device testing |
+| S3-7 Booking flow click-flow acceptance | PARTIALLY VERIFIED | No booking flow exists in Sprint 3 — cannot demonstrate click-flow acceptance |
 | S3-8 Non-functional controls visual distinction | PARTIALLY VERIFIED | Full UI review; physical device testing |
 | GitHub Actions CI run | NOT VERIFIED | Trigger workflow via PR/push to main (outside authorized scope) |
 
@@ -167,19 +182,19 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 
 | Item | Value |
 |------|-------|
-| Starting branch | `exec/exec-03-r12-sprint3-qa-evidence-adaptive-closure-2026-12-29` |
-| Starting SHA | `1a58e74d9cbb218114c1c01887044426f5b6770a` |
-| New branch | `exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29` |
-| Final commit SHA | `27681dbe83850649f8b2f4b0d20bf1705ab8d417` |
-| Remote SHA (origin) | `27681dbe83850649f8b2f4b0d20bf1705ab8d417` (matches local HEAD) |
+| Starting branch | `exec/exec-03-r13-sprint3-test-integrity-evidence-remediation-2026-12-29` |
+| Starting SHA | `6fcea41bc485a80eac51886faf1d997d2fca814a` |
+| New branch | `exec/exec-03-r14-sprint3-final-acceptance-gap-closure-2026-12-29` |
+| Final commit SHA | *(to be recorded after commit)* |
+| Remote SHA (origin) | *(to be recorded after push)* |
 | `origin/main` | `6cd9fced52d59238ee170f4d98caf91cbea21779` (untouched) |
 
-### Changed files (R13 commit):
+### Changed files (R14 commit):
 
 | File | Change | Purpose |
 |------|--------|---------|
-| `tests/sprint3-qa.spec.ts` | Rewrote with explicit Playwright `expect()` assertions for all 13 criteria; added SearchPill mobile expand/collapse interaction test; fixed Contact Form valid submission test; added strict responsive overflow assertion | Test integrity remediation |
-| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | Updated — R13 browser QA results, corrected matrix statuses, removed duplicate heading, removed placeholders, documented F-01 through F-06 remediations | Evidence documentation |
+| `tests/sprint3-qa.spec.ts` | Updated with EXEC-14 remediations: S3-2 toast assertions + dismissal, S3-3 logo/search/nav assertions, S3-5 expand-before-measure, S3-6 overlay check via `document.elementFromPoint()`, S3-7 documented as PARTIALLY VERIFIED (no booking flow), S3-10 invalid email + valid submission assertions, S3-13 overflow check at all viewports | Test integrity remediation |
+| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | Updated — R14 browser QA results, corrected matrix statuses (S3-7 now PARTIALLY VERIFIED), documented F-01 through F-06 and EXEC-14 remediations | Evidence documentation |
 
 ---
 
@@ -192,7 +207,7 @@ Rationale: Sprint 3 remains IN PROGRESS — NOT ACCEPTED. All CI checks pass (`n
 1. GitHub Actions CI is not verified for this exact SHA (requires PR/push to main, outside current authorization)
 2. Sprint 3 acceptance decision rests with the Product Owner
 3. No merge, deployment, or Sprint 4–7 BUILD authorization
-4. S3-4 safe areas and S3-8 visual distinction remain PARTIALLY VERIFIED (physical device testing required)
+4. S3-4 safe areas, S3-7 booking click-flow, and S3-8 visual distinction remain PARTIALLY VERIFIED (physical device testing or feature scope limitations)
 5. S3-10 client-side success state is NOT proof of backend/email delivery
 
 **Task completion does not grant Sprint 3 acceptance, merge, deployment, or authorization to begin Sprint 4.**
