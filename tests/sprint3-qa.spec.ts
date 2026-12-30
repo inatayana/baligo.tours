@@ -14,7 +14,7 @@ const VIEWPORTS = [
   { width: 1280, height: 720, label: '1280px desktop' },
 ];
 
-test.describe('Sprint 3 Acceptance Criteria — EXEC-15 Remediation', () => {
+test.describe('Sprint 3 Acceptance Criteria — EXEC-16 Remediation', () => {
   for (const route of ROUTES) {
     for (const vp of VIEWPORTS) {
       test(`S3-1..S3-13: ${route} at ${vp.label} (${vp.width}x${vp.height})`, async ({ page }) => {
@@ -88,6 +88,31 @@ test.describe('Sprint 3 Acceptance Criteria — EXEC-15 Remediation', () => {
             'title',
             'This feature requires an account. Coming in a future release.'
           );
+
+          // Actual click (not keyboard Enter) on disabled tab triggers toast
+          // Playwright won't click aria-disabled elements, so we use page.evaluate()
+          // to call .click() on the DOM element directly.
+          const toastTriggered = await page.evaluate((selector) => {
+            const el = document.querySelector(selector) as HTMLElement | null;
+            if (!el) return false;
+            const toastBefore = document.getElementById('toast');
+            const toastVisibleBefore = toastBefore ? toastBefore.style.display !== 'none' : false;
+            el.click();
+            return new Promise<boolean>((resolve) => {
+              setTimeout(() => {
+                const toastAfter = document.getElementById('toast');
+                const toastVisibleAfter = toastAfter ? toastAfter.style.display !== 'none' : false;
+                resolve(toastVisibleAfter && !toastVisibleBefore);
+              }, 300);
+            });
+          }, '[aria-label*="Saved"]');
+          expect(toastTriggered).toBe(true);
+
+          // Dismiss toast so it does not intercept subsequent clicks
+          await page.evaluate(() => {
+            const el = document.getElementById('toast');
+            if (el) el.remove();
+          });
         } else {
           await expect(bottomNav).not.toBeVisible();
         }
@@ -322,17 +347,15 @@ test.describe('Sprint 3 Acceptance Criteria — EXEC-15 Remediation', () => {
             'This feature requires an account. Coming in a future release.'
           );
 
-          // Actual DOM click on disabled tab triggers toast
+          // Actual click (not keyboard Enter) on disabled tab triggers toast
           // Playwright won't click aria-disabled elements, so we use page.evaluate()
           // to call .click() on the DOM element directly.
           const toastTriggered = await page.evaluate((selector) => {
             const el = document.querySelector(selector) as HTMLElement | null;
             if (!el) return false;
-            // Capture toast state before click
             const toastBefore = document.getElementById('toast');
             const toastVisibleBefore = toastBefore ? toastBefore.style.display !== 'none' : false;
             el.click();
-            // Wait briefly for React state update
             return new Promise<boolean>((resolve) => {
               setTimeout(() => {
                 const toastAfter = document.getElementById('toast');
@@ -420,10 +443,10 @@ test.describe('Sprint 3 Acceptance Criteria — EXEC-15 Remediation', () => {
         expect(pageSize!.height).toBe(vp.height);
 
         // Strict overflow check: document scroll width must not exceed viewport width
-        // Allow tolerance for scrollbar (~15px) and minor fixed-position elements
+        // Allow tolerance for scrollbar (~15px)
         const bodyWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         const viewportWidth = pageSize!.width;
-        const overflowTolerance = 100;
+        const overflowTolerance = 15;
         expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + overflowTolerance);
 
         // On all viewports, verify key content containers are present and not clipped

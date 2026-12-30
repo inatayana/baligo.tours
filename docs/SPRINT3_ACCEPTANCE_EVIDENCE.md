@@ -15,7 +15,7 @@ Criteria are evaluated against the R15 branch implementation (`exec/exec-03-r15-
 
 ## 2. Browser QA Environment & Results
 
-Browser QA was performed using **Playwright (Chromium)** against the built site served via `astro preview` on `http://localhost:4321`.
+Browser QA was performed using **Playwright (Chromium)** against the built site served via `astro preview` on `http://localhost:4322`.
 
 28 browser QA tests executed across **7 viewports × 4 routes**. All 28 test cases passed (0 failures, 0 skipped).
 
