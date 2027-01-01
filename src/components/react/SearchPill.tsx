@@ -45,7 +45,7 @@ export function SearchPill() {
   }, [expanded]);
 
   return (
-    <div ref={rootRef} className="w-full max-w-md md:max-w-lg lg:max-w-3xl mx-auto p-4 border rounded-lg">
+    <div ref={rootRef} className="w-full max-w-sm md:max-w-md lg:max-w-xl mx-auto p-4 border rounded-lg">
       <div className="flex items-center justify-between gap-2">
         <label className="block text-sm font-medium">Search for Bali experiences</label>
         <button

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const BASE_URL = 'http://localhost:4321';
+const BASE_URL = 'http://localhost:4324';
 
 const ROUTES = ['/', '/tours/', '/tours/sample-tour/', '/contact/'];
 
