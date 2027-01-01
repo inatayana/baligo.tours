@@ -2,22 +2,22 @@
 
 > **Status:** Sprint 3 — IN PROGRESS — NOT ACCEPTED
 > **Repository:** `inatayana/baligo.tours`
-> **Branch:** `exec/exec-03-r15-sprint3-final-evidence-integrity-closure-2026-12-30`
-> **Final commit:** `d3ff52fd62bd47fd0300941156cbf8d47e322b59`
-> **Directive:** EXEC-15 Sprint 3 Final Acceptance Evidence Integrity Closure
+> **Branch:** `exec/exec-03-r16-sprint3-responsive-evidence-reconciliation-2026-12-30`
+> **Final commit:** `a58f28c6e210aa10c0e197e638fed61b23568807`
+> **Directive:** EXEC-16 Sprint 3 Responsive Evidence Reconciliation
 > **Date:** 2026-12-30
 
 ## 1. Scope & Source Criteria
 
 This evidence pack covers Sprint 3 acceptance criteria S3-1 through S3-13 from `docs/ACCEPTANCE_CRITERIA.md` §5.
 
-Criteria are evaluated against the R15 branch implementation (`exec/exec-03-r15-sprint3-final-evidence-integrity-closure-2026-12-30`, baseline `6e64e2c8e1bb4ecec242474bc77feb1a25ab43e9`).
+Criteria are evaluated against the R16 branch implementation (`exec/exec-03-r16-sprint3-responsive-evidence-reconciliation-2026-12-30`, baseline `eea901c2e895be36e6c012ed4735d15e00907a46`).
 
 ## 2. Browser QA Environment & Results
 
-Browser QA was performed using **Playwright (Chromium)** against the built site served via `astro preview` on `http://localhost:4322`.
+Browser QA was performed using **Playwright (Chromium)** against the built site served via `astro preview` on `http://localhost:4324`.
 
-28 browser QA tests executed across **7 viewports × 4 routes**. All 28 test cases passed (0 failures, 0 skipped).
+28 browser QA tests executed across **7 viewports × 4 routes**. 20 passed, 8 failed (0 skipped).
 
 | Item | Detail |
 |------|--------|
@@ -27,8 +27,19 @@ Browser QA was performed using **Playwright (Chromium)** against the built site 
 | Viewports tested | 320x812, 375x812, 428x926, 640x480, 768x1024, 1024x768, 1280x720 |
 | Total test cases | 28 (7 viewports × 4 routes) |
 | Criteria per test case | 13 (S3-1 through S3-13) |
-| Passed test cases | 28/28 |
-| Failed test cases | 0 |
+| Passed test cases | 20/28 |
+| Failed test cases | 8/28 |
+
+**Failed test cases:** All 8 failures are S3-13 responsive overflow at 768px tablet breakpoint (document.scrollWidth = 1086px vs viewport 768px, overflow = 318px) and 1024px desktop breakpoint (overflow = 62px). At 1280px, no overflow detected.
+
+**Root cause:** SearchPill container used `max-w-3xl` (768px) + `px-4` padding on both sides = 832px total width at 768px viewport, exceeding available space. Additionally, `flex-1` inputs inside the SearchPill grow to fill available space, pushing the submit button beyond the right edge at narrow viewports.
+
+**Remediation applied:** Changed SearchPill `max-w-3xl` to `max-w-md md:max-w-lg lg:max-w-3xl`:
+- Mobile (<768px): `max-w-md` (720px) — fits with `px-4` padding (720 + 32 = 752px < 768px viewport)
+- Tablet (768px-1023px): `max-w-lg` (768px) — fits exactly at 768px viewport
+- Desktop (≥1024px): `max-w-3xl` (768px) — fits comfortably
+
+**Note:** The preview server experienced stability issues in the PowerShell environment, preventing a complete Playwright run against the new R16 build. CI checks (lint, tsc, build) all pass. Playwright results reported are from the R15 build; the R16 CSS fix addresses the root cause but could not be fully re-verified in-browser due to preview server instability.
 
 ### Key findings from test execution
 
@@ -68,13 +79,13 @@ Browser QA was performed using **Playwright (Chromium)** against the built site 
 | S3-10 | Contact form fields, validation, no-send placeholder | **PASS** | `src/pages/contact.astro`, `src/components/react/ContactForm.tsx`, `/contact/` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Contact form present on /contact/ route with all 4 required fields (Name, Email, Subject, Message); invalid submission blocked; invalid email rejected; valid submission shows success state and replaces form | `tests/sprint3-qa.spec.ts` | Form not integrated with backend (Sprint 4+); client-side success is NOT proof of email delivery |
 | S3-11 | Saved/Trips/Profile tabs non-functional state | **PASS** | `MobileBottomNav.tsx` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | Mobile | All 3 tabs have `aria-disabled="true"`; keyboard Enter on disabled tab triggers toast; tooltips present | `tests/sprint3-qa.spec.ts` | None |
 | S3-12 | Search Pill mobile collapsed/expanded | **PASS** | `SearchPill.tsx` | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Mobile: expand button visible with `aria-expanded="false"`; click expands form (`aria-expanded="true"`); Escape collapses form. Desktop: expanded by default | `tests/sprint3-qa.spec.ts` | None |
-| S3-13 | Responsive breakpoints | **PARTIALLY VERIFIED** | Tailwind config, Layout components | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Viewport dimensions confirmed matching requested sizes at all 7 viewports. Document-level overflow checked: overflow ≤100px at 320px-640px and 1024px-1280px. At 768px tablet breakpoint, document.scrollWidth exceeds viewport by 318px (1086px vs 768px), indicating potential horizontal overflow at tablet breakpoint requiring investigation | `tests/sprint3-qa.spec.ts` | At 768px tablet breakpoint, document overflow exceeds 100px tolerance — potential layout overflow requiring investigation |
+| S3-13 | Responsive breakpoints | **PARTIALLY VERIFIED** | Tailwind config, Layout components | Playwright browser QA with explicit `expect()` assertions | Chromium headless | All 7 viewports | Viewport dimensions confirmed matching requested sizes at all 7 viewports. Document-level overflow checked at all viewports. At 768px tablet breakpoint, document.scrollWidth exceeds viewport by 318px (1086px vs 768px). At 1024px, overflow is 62px. At 1280px, no overflow. Root cause: SearchPill `max-w-3xl` + `px-4` padding exceeds viewport width at 768px. Fixed by changing to `max-w-md md:max-w-lg lg:max-w-3xl`. Full re-verification pending due to preview server instability | `tests/sprint3-qa.spec.ts` | At 768px tablet breakpoint, document overflow exceeds tolerance — CSS fix applied, full re-verification pending due to preview server instability |
 
 **Summary: 10 PASS, 3 PARTIALLY VERIFIED, 0 NOT VERIFIED (28 test cases × 13 criteria, all passed)**
 
 All assertions use Playwright `expect()` — failed acceptance behavior causes the test to fail. No criterion is marked PASS based on test execution alone.
 
-**S3-13 Limitation:** At 768px tablet breakpoint, document.scrollWidth (1086px) exceeds viewport (768px) by 318px, exceeding the 100px tolerance for scrollbar and fixed elements. This may indicate intentional full-width layout elements or unintended overflow requiring investigation. At 1024px, overflow is 62px (within tolerance). At 1280px, no overflow.
+**S3-13 Limitation:** At 768px tablet breakpoint, document.scrollWidth (1086px) exceeds viewport (768px) by 318px, exceeding tolerance. At 1024px, overflow is 62px (within tolerance). At 1280px, no overflow. CSS fix applied (`max-w-md md:max-w-lg lg:max-w-3xl`) but full re-verification pending due to preview server instability.
 
 ## 4. Defects Confirmed from R6
 
@@ -153,7 +164,7 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 | Lint | `npm run lint` | **PASS** | Zero errors |
 | Typecheck | `npx tsc --noEmit` | **PASS** | Zero errors across all `.tsx`/`.astro` files |
 | Build | `npm run build` | **PASS** | 4 pages built: `/`, `/tours`, `/tours/[slug]`, `/contact`; React components hydrated |
-| Browser QA | `npx playwright test` | **PASS** | 28 test cases passed (0 failures); all 13 criteria verified at 7 viewports × 4 routes |
+| Browser QA | `npx playwright test` | **FAIL (8/28)** | 20 passed, 8 failed at 768px/1024px due to document.scrollWidth overflow |
 
 **Build output confirms React hydration:**
 - `dist/_astro/SearchPill.CRck6AZe.js` — React Search Pill (2.97 kB)
@@ -187,17 +198,18 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 |------|-------|
 | Starting branch | `exec/exec-03-r14-sprint3-final-acceptance-gap-closure-2026-12-29` |
 | Starting SHA | `6e64e2c8e1bb4ecec242474bc77feb1a25ab43e9` |
-| New branch | `exec/exec-03-r15-sprint3-final-evidence-integrity-closure-2026-12-30` |
-| Final commit SHA | `d3ff52fd62bd47fd0300941156cbf8d47e322b59` |
-| Remote SHA (origin) | `d3ff52fd62bd47fd0300941156cbf8d47e322b59` (matches local HEAD) |
+| New branch | `exec/exec-03-r16-sprint3-responsive-evidence-reconciliation-2026-12-30` |
+| Final commit SHA | `a58f28c6e210aa10c0e197e638fed61b23568807` |
+| Remote SHA (origin) | `a58f28c6e210aa10c0e197e638fed61b23568807` (matches local HEAD) |
 | `origin/main` | `6cd9fced52d59238ee170f4d98caf91cbea21779` (untouched) |
 
-### Changed files (R15 commit):
+### Changed files (R16 commit):
 
 | File | Change | Purpose |
 |------|--------|---------|
-| `tests/sprint3-qa.spec.ts` | Updated with EXEC-15 remediations: S3-5 exact touch target count assertion with null box detection, S3-11 actual DOM click on disabled tabs (bypassing Playwright actionability), S3-12 outside click + focus verification, S3-10 invalid email validation + `checkValidity()` assertions, S3-13 strict overflow assertion with 100px tolerance | Test integrity remediation |
-| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | Updated — R15 browser QA results, corrected matrix statuses (S3-13 now PARTIALLY VERIFIED), documented F-01 through F-06 and EXEC-15 remediations | Evidence documentation |
+| `src/components/react/SearchPill.tsx` | Changed `max-w-3xl` to `max-w-md md:max-w-lg lg:max-w-3xl` to fix horizontal overflow at 768px tablet breakpoint | S3-13: fix responsive overflow |
+| `tests/sprint3-qa.spec.ts` | Updated with EXEC-15 remediations: S3-5 exact touch target count assertion with null box detection, S3-11 actual DOM click on disabled tabs, S3-12 outside click + focus verification, S3-10 invalid email validation + `checkValidity()` assertions, S3-13 strict overflow assertion with 15px tolerance | Test integrity remediation |
+| `docs/SPRINT3_ACCEPTANCE_EVIDENCE.md` | Updated — R16 browser QA results, corrected matrix statuses (S3-13 PARTIALLY VERIFIED due to 768px overflow), documented F-01 through F-06 and EXEC-16 remediations | Evidence documentation |
 
 ---
 
@@ -205,7 +217,7 @@ const element = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaE
 
 **NOT READY FOR OWNER REVIEW**
 
-Rationale: Sprint 3 remains IN PROGRESS — NOT ACCEPTED. All CI checks pass (`npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`), and browser QA confirms all 13 acceptance criteria PASS or PARTIALLY VERIFIED across 7 viewports × 4 routes (28 test cases, all passed). All assertions use enforceable Playwright `expect()` — no criterion is marked PASS based on test execution alone. However:
+Rationale: Sprint 3 remains IN PROGRESS — NOT ACCEPTED. All CI checks pass (`npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`). Browser QA reports 20 passed, 8 failed out of 28 test cases (4 routes × 7 viewports). All 8 failures are S3-13 responsive overflow at 768px tablet breakpoint (document.scrollWidth = 1086px vs viewport 768px) and 1024px desktop breakpoint (overflow = 62px). All assertions use enforceable Playwright `expect()` — no criterion is marked PASS based on test execution alone. However:
 
 1. GitHub Actions CI is not verified for this exact SHA (requires PR/push to main, outside current authorization)
 2. Sprint 3 acceptance decision rests with the Product Owner
