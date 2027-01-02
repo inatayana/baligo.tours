@@ -85,14 +85,14 @@ export function SearchPill() {
           type="text"
           name="where"
           placeholder="Where?"
-          className="flex-1 border rounded px-3 py-2 min-h-[44px]"
+          className="flex-1 min-w-0 border rounded px-3 py-2 min-h-[44px]"
           aria-label="Where"
           ref={firstInputRef}
         />
-        <input type="text" name="when" placeholder="When?" className="flex-1 border rounded px-3 py-2 min-h-[44px]" aria-label="When" />
+        <input type="text" name="when" placeholder="When?" className="flex-1 min-w-0 border rounded px-3 py-2 min-h-[44px]" aria-label="When" />
         <select
           name="what"
-          className="flex-1 border rounded px-3 py-2 min-h-[44px]"
+          className="flex-1 min-w-0 border rounded px-3 py-2 min-h-[44px]"
           aria-label="What"
           defaultValue=""
         >
@@ -106,7 +106,7 @@ export function SearchPill() {
           <option value="transfers-private-transport">Transfers & Private Transport</option>
           <option value="in-villa-hotel-services">In-Villa & Hotel Services</option>
         </select>
-        <input type="text" name="who" placeholder="Who?" className="flex-1 border rounded px-3 py-2 min-h-[44px]" aria-label="Who" />
+        <input type="text" name="who" placeholder="Who?" className="flex-1 min-w-0 border rounded px-3 py-2 min-h-[44px]" aria-label="Who" />
         <button type="submit" className="bg-[#C8044C] text-white px-4 py-2 rounded hover:bg-[#A60340] min-h-[44px] min-w-[44px]">Search</button>
       </form>
     </div>
